@@ -169,6 +169,8 @@
             animateSections : true,
             // how fast each section fades in and out (per frame)
             phaseSpeed : 0.06,
+            // how fast new sections are drawn: 1 = one section per frame
+            drawSpeed : 1,
         };
         this._onDraw   = this._onDraw.bind( this );
         this._onResize = this._onResize.bind( this );
@@ -332,7 +334,7 @@
 
                     if( this._options.animateSections )
                     {
-                        var mod = ( Math.sin( 1 + section.phase * Math.PI / 2 ) * 0.15 ); // Increased animation intensity (was 0.1)
+                        var mod = ( Math.sin( 1 + section.phase * Math.PI / 2 ) * 0.15 ) * ( this._options.phaseSpeed / 0.06 ); // drift scaled so total drift doesn't grow when fading slower
 
                         if( section.dir === "right" )
                         {
@@ -349,7 +351,7 @@
                         section.point3.add( 0, mod );
                     }
                 }
-                else { section.delay -= 1.0; } // Even faster delay reduction
+                else { section.delay -= this._options.drawSpeed; }
 
                 var s = this._options.colorSaturation,
                     l = this._options.colorBrightness,
