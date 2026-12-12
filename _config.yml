@@ -47,6 +47,7 @@ exclude:
 include:
   - photos
   - resume
+  - Harshil_Modi_Resume.pdf
 
 lang: en_US
 timezone: America/New_York
