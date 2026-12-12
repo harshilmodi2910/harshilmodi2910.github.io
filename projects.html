@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Projects"
-description: "Explore my portfolio of AI/ML projects, software engineering work, and open-source tools"
+description: "Security tools, detection labs, and GRC work by Harshil Modi"
 ---
 
 <section class="blog-index">
@@ -12,11 +12,9 @@ description: "Explore my portfolio of AI/ML projects, software engineering work,
 
         <div class="project-filters">
             <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="ai/ml">AI / ML</button>
-            <button class="filter-btn" data-filter="swe">SWE</button>
-            <button class="filter-btn" data-filter="nlp">NLP</button>
-            <button class="filter-btn" data-filter="data">Data Science</button>
-            <button class="filter-btn" data-filter="games">Games</button>
+            <button class="filter-btn" data-filter="detection">Detection &amp; SOC</button>
+            <button class="filter-btn" data-filter="network">Network Security</button>
+            <button class="filter-btn" data-filter="grc">GRC &amp; Hardening</button>
         </div>
 
         <div class="projects-grid" id="projects-grid">
@@ -59,29 +57,19 @@ description: "Explore my portfolio of AI/ML projects, software engineering work,
 
 <script>
 (function () {
-    var swe   = ['full-stack','web development','javascript','ios','mobile','cloud computing','desktop simulation','language design','compiler','ui/ux','wordpress','graph theory','client work','swe'];
-    var data  = ['data science','data analytics','data visualization','business intelligence','healthcare'];
-    var games = ['game ai','gaming','web game','game design','games'];
-
     var filterMap = {
-        'ai/ml': function(c) { return c.indexOf('ai/ml') !== -1; },
-        'swe':   function(c) { return swe.some(function(k)  { return c.indexOf(k) !== -1; }); },
-        'nlp':   function(c) { return c.indexOf('nlp') !== -1; },
-        'data':  function(c) { return data.some(function(k) { return c.indexOf(k) !== -1; }); },
-        'games': function(c) { return games.some(function(k){ return c.indexOf(k) !== -1; }); }
+        'detection': ['soc','detection','blue team','email security'],
+        'network':   ['network security','red team'],
+        'grc':       ['grc','hardening','academic']
     };
-
     document.querySelectorAll('.filter-btn').forEach(function(btn) {
         btn.addEventListener('click', function() {
             document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
             btn.classList.add('active');
-
-            var filter = btn.dataset.filter;
-            var fn = filterMap[filter];
-
+            var keys = filterMap[btn.dataset.filter];
             document.querySelectorAll('#projects-grid .project-card').forEach(function(card) {
                 var cats = card.dataset.cats || '';
-                var show = filter === 'all' || (fn && fn(cats));
+                var show = !keys || keys.some(function(k) { return cats.indexOf(k) !== -1; });
                 card.style.display = show ? '' : 'none';
             });
         });
