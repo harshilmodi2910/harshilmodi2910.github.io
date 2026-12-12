@@ -161,7 +161,7 @@
 
     <!-- Scripts -->
     {% unless page.layout == 'blog' or page.layout == 'project' %}
-    <script src="{{ '/ribbons.js' | relative_url }}"></script>
+    <script src="{{ '/ribbons.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             if (typeof Ribbons !== 'undefined') {
