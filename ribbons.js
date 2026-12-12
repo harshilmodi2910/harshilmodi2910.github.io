@@ -167,6 +167,8 @@
             parallaxAmount : -0.3,
             // add animation effect to each ribbon section over time - ENHANCED
             animateSections : true,
+            // how fast each section fades in and out (per frame)
+            phaseSpeed : 0.06,
         };
         this._onDraw   = this._onDraw.bind( this );
         this._onResize = this._onResize.bind( this );
@@ -323,7 +325,7 @@
                 }
                 if( section.delay <= 0 )
                 {
-                    section.phase += 0.06; // Maximum phase increment for continuous smooth animation
+                    section.phase += this._options.phaseSpeed; // fade in/out speed per frame
                     section.alpha = Math.sin( section.phase ) * 1;
                     section.alpha = ( section.alpha <= 0 ) ? 0 : section.alpha;
                     section.alpha = ( section.alpha >= 1 ) ? 1 : section.alpha;
