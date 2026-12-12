@@ -4,75 +4,31 @@ title: "Projects"
 description: "Security tools, detection labs, and GRC work by Harshil Modi"
 ---
 
-<section class="blog-index">
-    <div class="container">
-        <div class="section-header">
-            <h1 class="section-title">Projects</h1>
+<div class="cv">
+    <header class="cv-head">
+        <div>
+            <h1 class="cv-name">Projects</h1>
+            <p class="cv-role">Security tools, detection labs, and GRC work</p>
         </div>
+    </header>
 
-        <div class="project-filters">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="detection">Detection &amp; SOC</button>
-            <button class="filter-btn" data-filter="network">Network Security</button>
-            <button class="filter-btn" data-filter="grc">GRC &amp; Hardening</button>
-        </div>
-
-        <div class="projects-grid" id="projects-grid">
+    <section class="cv-block" aria-labelledby="h-all">
+        <h2 id="h-all">All work</h2>
+        <div class="cv-body">
             {% assign all_projects = site.projects | sort: 'rank' %}
             {% for project in all_projects %}
-            {% assign cats = project.categories | join: ',' | downcase %}
-            <div class="project-card" data-cats="{{ cats }}">
-                <div class="project-header">
-                    <h3>{{ project.title }}</h3>
-                    <div class="project-links">
-                        {% if project.github_url %}
-                        <a href="{{ project.github_url }}" class="project-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        {% endif %}
-                        {% assign live_url = project.demo_url | default: project.deployment_url %}
-                        {% if live_url %}
-                        <a href="{{ live_url }}" class="project-link" aria-label="Live demo" target="_blank" rel="noopener noreferrer">
-                            <i class="fas fa-external-link-alt"></i>
-                        </a>
-                        {% endif %}
-                    </div>
+            {% assign live_url = project.demo_url | default: project.deployment_url %}
+            <article class="cv-entry">
+                <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
+                <p class="cv-text">{{ project.description }}</p>
+                {% if project.technologies %}<p class="cv-tech">{{ project.technologies | join: ', ' }}</p>{% endif %}
+                <div class="cv-links">
+                    <a class="cv-link" href="{{ project.url | relative_url }}">Write-up</a>
+                    {% if project.github_url %}<a class="cv-link" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">Source on GitHub</a>{% endif %}
+                    {% if live_url %}<a class="cv-link" href="{{ live_url }}" target="_blank" rel="noopener noreferrer">Live project</a>{% endif %}
                 </div>
-                <p class="project-description">{{ project.description }}</p>
-                {% if project.technologies %}
-                <div class="project-tech">
-                    {% for tech in project.technologies limit: 4 %}
-                    <span class="tech-tag">{{ tech }}</span>
-                    {% endfor %}
-                </div>
-                {% endif %}
-                <div class="project-actions">
-                    <a href="{{ project.url | relative_url }}">Read more ></a>
-                </div>
-            </div>
+            </article>
             {% endfor %}
         </div>
-    </div>
-</section>
-
-<script>
-(function () {
-    var filterMap = {
-        'detection': ['soc','detection','blue team','email security'],
-        'network':   ['network security','red team'],
-        'grc':       ['grc','hardening','academic']
-    };
-    document.querySelectorAll('.filter-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-            document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
-            btn.classList.add('active');
-            var keys = filterMap[btn.dataset.filter];
-            document.querySelectorAll('#projects-grid .project-card').forEach(function(card) {
-                var cats = card.dataset.cats || '';
-                var show = !keys || keys.some(function(k) { return cats.indexOf(k) !== -1; });
-                card.style.display = show ? '' : 'none';
-            });
-        });
-    });
-})();
-</script>
+    </section>
+</div>
