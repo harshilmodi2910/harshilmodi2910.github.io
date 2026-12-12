@@ -160,7 +160,7 @@
     </footer>
 
     <!-- Scripts -->
-    {% unless page.layout == 'blog' or page.layout == 'project' %}
+    {% unless page.layout == 'blog' or page.layout == 'project' or page.quiet %}
     <script src="{{ '/ribbons.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
