@@ -133,6 +133,20 @@
         </div>
     </footer>
 
+    {% if page.ribbons %}
+    <script src="{{ '/ribbons.js' | relative_url }}?v=3"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof Ribbons === 'undefined') return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            new Ribbons({
+                colorSaturation: "88%", colorBrightness: "56%", colorAlpha: 0.28, colorCycleSpeed: 3,
+                verticalPosition: "random", horizontalSpeed: 120, ribbonCount: 2, strokeSize: 0,
+                parallaxAmount: -0.08, animateSections: true, phaseSpeed: 0.012, drawSpeed: 0.2
+            });
+        });
+    </script>
+    {% endif %}
     <script src="{{ '/script.js' | relative_url }}?v=2" defer></script>
     {% if page.scripts %}{{ page.scripts }}{% endif %}
 </body>

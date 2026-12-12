@@ -1,5 +1,6 @@
 ---
 layout: default
+ribbons: true
 title: "Cybersecurity Analyst Portfolio"
 description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management, Nova Southeastern University) with hands-on experience in network monitoring, vulnerability scanning, SIEM detection, and GRC. CompTIA Security+ and AWS Cloud Practitioner."
 ---
@@ -9,7 +10,7 @@ description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management,
     <header class="intro">
         <img class="intro-photo" src="{{ '/photos/harshil.jpg' | relative_url }}" alt="Harshil Modi" width="120" height="120" loading="eager">
         <div>
-            <h1 class="cv-name">Harshil Modi</h1>
+            <h1 class="cv-name intro-name">Harshil <span class="ital">Modi</span></h1>
             <p class="cv-role">Cybersecurity Analyst</p>
             <p class="intro-line">I find what's hiding in the logs. MS in Cybersecurity Management from Nova Southeastern University.</p>
             <div class="intro-links">

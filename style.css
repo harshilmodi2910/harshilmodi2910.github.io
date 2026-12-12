@@ -750,3 +750,59 @@ a { color: inherit; }
     transition: none !important;
   }
 }
+
+/* ==========================================================
+   A little more life: ribbons, space, a fancier intro
+   ========================================================== */
+
+body > canvas { opacity: 0.55; pointer-events: none; }
+[data-theme="light"] body > canvas { opacity: 0.25; }
+
+.navbar {
+  background: color-mix(in srgb, var(--color-bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+.intro {
+  min-height: calc(86vh - var(--nav-height));
+  padding: var(--s6) 0;
+  gap: var(--s6);
+}
+.intro-photo {
+  width: 168px;
+  height: 168px;
+  box-shadow: 0 0 0 6px var(--color-bg), 0 0 0 7px var(--color-border-hover);
+}
+.intro-name { font-size: clamp(2.75rem, 7.5vw, 4.75rem); }
+.intro-name .ital {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  background: linear-gradient(120deg, var(--color-accent), #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.intro .cv-role { font-size: 1.6rem; }
+
+.cv-block { padding: var(--s6) 0; gap: var(--s6); }
+.cv-block > h2::after {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  margin-top: var(--s2);
+  background: var(--color-accent);
+}
+.cv-entry + .cv-entry { margin-top: 3rem; }
+
+@media (max-width: 760px) {
+  .intro { min-height: 0; padding: var(--s5) 0; }
+  .cv-block { padding: var(--s5) 0; gap: var(--s3); }
+}
+@media (max-width: 560px) {
+  .intro-photo { width: 112px; height: 112px; }
+}
+
