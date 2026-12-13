@@ -5,21 +5,25 @@
 // cyber-security.png into assets/3d/cyber-security-shapes.json) are extruded into
 // a solid, bevelled shield. That is about 11 KB instead of a multi-megabyte GLB.
 //
-// Colour: built on #8B5CF6 (violet). The body is a violet gradient (lighter at
-// the top, deeper at the bottom) that slides a little as the shield turns; the
-// edges glow in lighter violet, and on hover the glow brightens. Tuned slightly
-// per theme so it sits well on either background.
+// Colour: a violet gradient body (highlight at the top, main colour in the middle,
+// base colour below) that slides a little as the shield turns; the edges glow,
+// and on hover the body warms toward the hover colour and the glow brightens.
+// The dark theme uses the exact material colours from the brief.
 import * as THREE from 'three';
 import { RoomEnvironment } from '../three/addons/RoomEnvironment.js';
 
+// base: [top highlight, main, base], hover: colour the body warms toward,
+// rim: edge glow, shadow: ambient shadow tint
 const FINISH = {
     dark: {
-        base: ['#a78bfa', '#8b5cf6', '#5b21b6'], metalness: 0.35, roughness: 0.3, env: 0.7,
-        rim: ['#c4b5fd', '#8b5cf6'], rimStrength: 0.9, rimPower: 2.2,
-        nodes: 0xa78bfa, rimLights: [0x8b5cf6, 0xc4b5fd],
+        base: ['#8B5CF6', '#6841A5', '#302044'], hover: '#A78BFA', shadow: '#08060D',
+        metalness: 0.35, roughness: 0.32, env: 0.65,
+        rim: ['#C4B5FD', '#C4B5FD'], rimStrength: 0.85, rimPower: 2.3,
+        nodes: 0xA78BFA, rimLights: [0x8B5CF6, 0xC4B5FD],
     },
     light: {
-        base: ['#9f7aea', '#8b5cf6', '#6d28d9'], metalness: 0.3, roughness: 0.32, env: 0.9,
+        base: ['#9f7aea', '#8b5cf6', '#6d28d9'], hover: '#a78bfa', shadow: '#2a1f40',
+        metalness: 0.3, roughness: 0.32, env: 0.9,
         rim: ['#ddd6fe', '#a78bfa'], rimStrength: 0.55, rimPower: 2.4,
         nodes: 0x8b5cf6, rimLights: [0x8b5cf6, 0xa78bfa],
     },
@@ -59,7 +63,8 @@ export function mountShield(el, opts = {}) {
     const float = new THREE.Group();
     scene.add(pivot); pivot.add(tilt); tilt.add(float);
 
-    scene.add(new THREE.HemisphereLight(0xeef0ff, 0x10102a, 0.6));
+    const hemi = new THREE.HemisphereLight(0xeef0ff, 0x08060d, 0.6);
+    scene.add(hemi);
     const key = new THREE.DirectionalLight(0xffffff, 1.2);
     key.position.set(2, 3, 4);
     scene.add(key);
@@ -74,6 +79,7 @@ export function mountShield(el, opts = {}) {
         uBase0: { value: new THREE.Color() },
         uBase1: { value: new THREE.Color() },
         uBase2: { value: new THREE.Color() },
+        uHoverCol: { value: new THREE.Color() },
         uRim0: { value: new THREE.Color() },
         uRim1: { value: new THREE.Color() },
         uRimStrength: { value: 1 },
@@ -94,6 +100,7 @@ varying vec3 vWNorm;
 uniform vec3 uBase0;
 uniform vec3 uBase1;
 uniform vec3 uBase2;
+uniform vec3 uHoverCol;
 uniform vec3 uRim0;
 uniform vec3 uRim1;
 uniform float uRimStrength;
@@ -104,7 +111,9 @@ uniform float uHover;`)
 	// violet gradient on the body: light at the top, #8B5CF6 in the middle, deep at the bottom;
 	// it slides a little as the shield turns
 	float gy = clamp(0.5 - 0.42 * (vWPos.y + 0.3 * vWPos.x) + 0.12 * sin(uShift * 0.5), 0.0, 1.0);
-	diffuseColor.rgb = gy < 0.5 ? mix(uBase0, uBase1, gy * 2.0) : mix(uBase1, uBase2, gy * 2.0 - 1.0);`)
+	diffuseColor.rgb = gy < 0.5 ? mix(uBase0, uBase1, gy * 2.0) : mix(uBase1, uBase2, gy * 2.0 - 1.0);
+	// hover: the body warms toward the hover colour
+	diffuseColor.rgb = mix(diffuseColor.rgb, uHoverCol, 0.35 * uHover);`)
             .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 	// edges facing away from the camera glow; the hue drifts between the two accent shades as the shield turns
 	vec3 wn = normalize(vWNorm);
@@ -112,7 +121,7 @@ uniform float uHover;`)
 	float fres = pow(1.0 - abs(dot(wn, toCam)), uRimPower);
 	float h = 0.5 + 0.5 * sin(uShift + vWPos.y * 1.4 + vWPos.x * 0.8);
 	// hover: the edge glow brightens and a faint violet light fills the body
-	totalEmissiveRadiance = mix(uRim0, uRim1, h) * fres * uRimStrength * (1.0 + 1.2 * uHover) + uBase1 * 0.12 * uHover;`);
+	totalEmissiveRadiance = mix(uRim0, uRim1, h) * fres * uRimStrength * (1.0 + 1.2 * uHover) + uHoverCol * 0.1 * uHover;`);
     };
 
     // Network "nodes" drifting around the shield
@@ -135,6 +144,8 @@ uniform float uHover;`)
         uniforms.uBase0.value.set(f.base[0]);
         uniforms.uBase1.value.set(f.base[1]);
         uniforms.uBase2.value.set(f.base[2]);
+        uniforms.uHoverCol.value.set(f.hover);
+        hemi.groundColor.set(f.shadow);
         uniforms.uRim0.value.set(f.rim[0]);
         uniforms.uRim1.value.set(f.rim[1]);
         uniforms.uRimStrength.value = f.rimStrength;
