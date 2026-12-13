@@ -11,11 +11,17 @@ description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management,
         <img class="intro-photo" src="{{ '/photos/harshil.jpg' | relative_url }}" alt="Harshil Modi" width="120" height="120" loading="eager">
         <div>
             <h1 class="cv-name intro-name">Harshil <span class="ital">Modi</span></h1>
-            <p class="cv-role"><span class="sr-only">Cybersecurity Analyst</span><span class="role-glitch" aria-hidden="true">Cybersecurity Analyst</span></p>
-            <p class="intro-line">I find what's hiding in the logs. MS in Cybersecurity Management from Nova Southeastern University.</p>
+            <p class="cv-role"><span class="sr-only">Cybersecurity Analyst</span><span class="role-glitch" aria-hidden="true">Cybersecurity Analyst</span> <span class="cv-role-sep" aria-hidden="true">|</span><span class="sr-only">,</span> SOC &amp; GRC</p>
+            <p class="intro-line">I build small security tools in Python, run a home SOC lab on Wazuh, and recently finished my M.S. in Cybersecurity Management at NSU.</p>
+            <p class="intro-meta"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Chantilly, VA · Open to SOC, GRC, and security analyst roles (DMV or relocation)</span></p>
             <div class="intro-links">
                 <a class="cv-btn cv-btn-solid" href="{{ '/resume/' | relative_url }}">Resume</a>
                 <a class="cv-btn" href="{{ '/Harshil_Modi_Resume.pdf' | relative_url }}" download>Download PDF</a>
+                <span class="intro-break" aria-hidden="true"></span>
+                <a class="link" href="#projects">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                    Projects
+                </a>
                 <a class="link" href="https://github.com/harshilmodi2910" target="_blank" rel="noopener noreferrer">
                     <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.3-1.69-1.3-1.69-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
                     GitHub
@@ -36,17 +42,28 @@ description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management,
         <h2 id="h-about">About</h2>
         <div class="cv-body">
             <p class="cv-lead">
-                Security analyst with nearly three years of hands-on experience across network operations, backend development, and IT support.
+                I started out in IT support at a printing company in Ahmedabad. Most of the job was fixing whatever broke that day. Later I spent about a year
+                as a Python developer and then moved into a network analyst role at Way to Web, where I got more curious about why networks fail and how they get attacked.
             </p>
             <p>
-                At Way to Web I triaged 200+ firewall alerts a week, ran monthly Nessus and Nmap scans across internal subnets, and mapped recurring
-                activity to MITRE ATT&amp;CK. Before that I built secure REST APIs in Python, so I understand both how applications get built and how they get attacked.
+                That curiosity is what brought me to the U.S. for my master's in Cybersecurity Management at Nova Southeastern University. My capstone team wrote
+                an AI governance policy and compliance plan for a real travel company, and that project pulled me toward GRC more than I expected. I'm still
+                figuring out exactly where I fit, but I like work that sits between the technical side and the policy side.
             </p>
             <p>
-                Today I spend my time building detection tooling and lab environments: a Wazuh SOC home lab running Atomic Red Team simulations,
-                log-analysis and phishing-triage tools in Python, and CIS hardening audits. I'm CompTIA Security+ and AWS Cloud Practitioner certified,
-                and I'm looking for SOC, security analyst, and GRC roles.
+                Outside of class I build things to learn: a log analyzer, a port scanner, and a home SOC lab where I write up investigation scenarios. Longer term
+                I want to work where cloud security, GRC, and AI security overlap.
             </p>
+            <aside class="facts" aria-labelledby="h-facts">
+                <h3 id="h-facts">Quick facts</h3>
+                <ul>
+                    <li><span class="fact-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v5"/></svg></span><span>M.S. Cybersecurity Management, NSU</span></li>
+                    <li><span class="fact-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>CompTIA Security+ · AWS Cloud Practitioner</span></li>
+                    <li><span class="fact-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span>Focus: SOC operations, GRC, AI governance</span></li>
+                    <li><span class="fact-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span>Python, Wazuh, Wireshark, Linux, AWS</span></li>
+                    <li><span class="fact-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Chantilly, VA</span></li>
+                </ul>
+            </aside>
         </div>
     </section>
 
@@ -203,23 +220,24 @@ description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management,
                 <div class="org-logo"><img src="{{ '/assets/logos/nsu.png' | relative_url }}" alt="Nova Southeastern University seal" width="28" height="28"></div>
                 <div>
                     <div class="cv-entry-head">
-                        <h3>MS in Cybersecurity Management</h3>
-                        <span class="cv-date">Graduating December 2026</span>
+                        <h3>M.S. Cybersecurity Management</h3>
+                        <span class="cv-date">Jan 2025 to Dec 2026</span>
                     </div>
-                    <p class="cv-org">Nova Southeastern University · Fort Lauderdale, FL</p>
+                    <p class="cv-org">Nova Southeastern University, Fort Lauderdale, FL</p>
                     <p class="cv-note">GPA 3.67</p>
-                    <p class="cv-text">Security Risk Management, Information System Auditing, Security Policy &amp; Frameworks, Network Security, Cloud Security</p>
+                    <p class="cv-text"><strong>Relevant coursework:</strong> Network security (TCP/UDP, Wireshark labs, socket programming), Cryptography, Security Risk Assessment, Cybersecurity Management Project</p>
+                    <p class="cv-text"><strong>Capstone:</strong> Governing AI in Tourism: Information Security Policy Development and Compliance Plan for Collette Travel. I worked on scope, risk management, the recommended solution, and cost planning with a real business advisor.</p>
                 </div>
             </article>
             <article class="cv-entry has-logo">
                 <div class="org-logo"><img src="{{ '/assets/logos/gtu.png' | relative_url }}" alt="Gujarat Technological University logo" width="23" height="28"></div>
                 <div>
                     <div class="cv-entry-head">
-                        <h3>BE in Computer Engineering</h3>
-                        <span class="cv-date">June 2024</span>
+                        <h3>B.E. Computer Engineering</h3>
+                        <span class="cv-date">2020 to 2024</span>
                     </div>
-                    <p class="cv-org">Gujarat Technological University · Gujarat, India</p>
-                    <p class="cv-text">Computer Networks, Operating Systems, Database Systems, Data Structures &amp; Algorithms, Cryptography</p>
+                    <p class="cv-org">Gujarat Technological University, India</p>
+                    <p class="cv-text">Foundation in programming, networking, operating systems, and databases.</p>
                 </div>
             </article>
         </div>
