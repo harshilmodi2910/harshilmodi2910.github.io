@@ -868,10 +868,12 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   );
 }
 
-/* Nav links: corner brackets draw in on hover */
+/* Nav links: three hover effects to compare (one per link) */
 .nav-menu .nav-link {
   position: relative;
   display: inline-block;
+  vertical-align: middle;
+  line-height: 1.4;
   padding: 0.35rem 0.85rem;
   text-decoration: none;
 }
@@ -880,35 +882,99 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 .nav-menu .nav-link::after {
   content: "";
   position: absolute;
+  pointer-events: none;
+}
+
+/* (1) Experience: a border draws all the way around */
+.nav-menu .hover-1 { overflow: hidden; }
+.nav-menu .hover-1::before,
+.nav-menu .hover-1::after {
+  border: 0px solid transparent;
+  width: 0%;
+  height: 0%;
+  bottom: 0%;
+  right: 0%;
+}
+.nav-menu .hover-1::before { border-bottom-width: 2px; border-left-width: 2px; }
+.nav-menu .hover-1::after { border-top-width: 2px; border-right-width: 2px; }
+.nav-menu .hover-1:hover,
+.nav-menu .hover-1:focus-visible { color: #fff; }
+[data-theme="light"] .nav-menu .hover-1:hover,
+[data-theme="light"] .nav-menu .hover-1:focus-visible { color: var(--color-text); }
+.nav-menu .hover-1:hover::before,
+.nav-menu .hover-1:hover::after,
+.nav-menu .hover-1:focus-visible::before,
+.nav-menu .hover-1:focus-visible::after {
+  border-color: #A6A6A6;
+  transition: border-color 0s, width 0.3s, height 0.3s;
+  width: 100%;
+  height: 100%;
+}
+.nav-menu .hover-1:hover::before,
+.nav-menu .hover-1:focus-visible::before { transition-delay: 0s, 0s, 0.3s; }
+.nav-menu .hover-1:hover::after,
+.nav-menu .hover-1:focus-visible::after { transition-delay: 0s, 0.3s, 0s; }
+
+/* (2) Projects: corner brackets */
+.nav-menu .hover-2::before,
+.nav-menu .hover-2::after {
   display: block;
   border: 0 solid transparent;
   width: 0%;
   height: 0%;
   transition: all 0.3s ease;
 }
-
-.nav-menu .nav-link::after {
+.nav-menu .hover-2::after {
   top: 0;
   left: 0;
   border-top: 2px solid transparent;
   border-left: 2px solid transparent;
 }
-
-.nav-menu .nav-link::before {
+.nav-menu .hover-2::before {
   right: 0;
   bottom: 0;
   border-bottom: 2px solid transparent;
   border-right: 2px solid transparent;
 }
-
-.nav-menu .nav-link:hover::before,
-.nav-menu .nav-link:hover::after,
-.nav-menu .nav-link:focus-visible::before,
-.nav-menu .nav-link:focus-visible::after {
+.nav-menu .hover-2:hover::before,
+.nav-menu .hover-2:hover::after,
+.nav-menu .hover-2:focus-visible::before,
+.nav-menu .hover-2:focus-visible::after {
   width: 10px;
   height: 10px;
   border-color: #A6A6A6;
 }
+
+/* (3) Resume: radial glow from opposite corners */
+.nav-menu .hover-3 {
+  border-radius: 999px;
+  overflow: hidden;
+  z-index: 1;
+}
+.nav-menu .hover-3::before,
+.nav-menu .hover-3::after {
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: radial-gradient(transparent, #A6A6A6);
+  z-index: -1;
+  opacity: 0;
+  transition: all 0.4s ease-out;
+}
+.nav-menu .hover-3::before { top: 0; left: 0; }
+.nav-menu .hover-3::after { bottom: 0; right: 0; }
+.nav-menu .hover-3:hover::before,
+.nav-menu .hover-3:hover::after,
+.nav-menu .hover-3:focus-visible::before,
+.nav-menu .hover-3:focus-visible::after {
+  width: 200%;
+  height: 200%;
+  opacity: 0.6;
+}
+.nav-menu .hover-3:hover::before,
+.nav-menu .hover-3:focus-visible::before { top: -50%; left: -50%; }
+.nav-menu .hover-3:hover::after,
+.nav-menu .hover-3:focus-visible::after { bottom: -50%; right: -50%; }
 
 .nav-menu { gap: var(--s2); }
 
