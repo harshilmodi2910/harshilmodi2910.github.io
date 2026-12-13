@@ -347,7 +347,7 @@ a { color: inherit; }
 
 .intro-line {
   margin-top: var(--s3);
-  max-width: 46ch;
+  max-width: 52ch;
   color: var(--color-text-secondary);
 }
 
@@ -1048,8 +1048,8 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   gap: var(--s6);
 }
 .intro-photo {
-  width: 255px;
-  height: 255px;
+  width: 306px;
+  height: 306px;
 }
 
 /* Profile photo in a slowly morphing blob (the SVG clip path animates; the
@@ -1137,7 +1137,7 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   .cv-block { padding: var(--s5) 0; gap: var(--s3); }
 }
 @media (max-width: 560px) {
-  .intro-photo { width: 170px; height: 170px; }
+  .intro-photo { width: 204px; height: 204px; }
 }
 
 /* Featured projects: cover image beside the text */
@@ -1315,18 +1315,18 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.68fr);
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.705fr);
   align-items: center;
   gap: var(--s6);
-  min-height: calc(82vh - var(--nav-height));
+  min-height: calc(72vh - var(--nav-height));
   padding: var(--s5) 0;
 }
 .intro-main { display: flex; align-items: center; gap: 3rem; }
 
 .intro-3d {
   position: relative;
-  height: min(432px, 50vh);
-  min-height: 270px;
+  height: min(389px, 45vh);
+  min-height: 243px;
 }
 /* soft glow behind the model */
 .intro-3d::before {
@@ -1372,12 +1372,12 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 
 @media (max-width: 1040px) {
   .intro { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: var(--s4); }
-  .intro-3d { height: 248px; min-height: 0; }
-  .intro-photo { width: 220px; height: 220px; }
+  .intro-3d { height: 223px; min-height: 0; }
+  .intro-photo { width: 264px; height: 264px; }
 }
 @media (max-width: 560px) {
-  .intro-3d { height: 208px; }
-  .intro-photo { width: 170px; height: 170px; }
+  .intro-3d { height: 187px; }
+  .intro-photo { width: 204px; height: 204px; }
   .intro-main { flex-direction: column; align-items: flex-start; gap: var(--s4); }
 }
 
