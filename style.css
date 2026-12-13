@@ -874,7 +874,7 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   display: inline-block;
   vertical-align: middle;
   line-height: 1.4;
-  padding: 0.35rem 0.85rem;
+  padding: 0.5rem 1.1rem;
   border-radius: 999px;
   text-decoration: none;
   overflow: hidden;
@@ -912,7 +912,7 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 .nav-menu .nav-link:hover::after,
 .nav-menu .nav-link:focus-visible::after { bottom: -50%; right: -50%; }
 
-.nav-menu { gap: var(--s2); }
+.nav-menu { gap: 0.75rem; }
 
 @media (max-width: 640px) {
   .nav-menu .nav-link { display: block; border-radius: var(--radius); padding: var(--s3) var(--s3); }
