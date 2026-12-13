@@ -40,7 +40,7 @@
   --max-width: 900px;
   --gutter: 10rem;
   --measure: 68ch;
-  --nav-height: 64px;
+  --nav-height: 74px;
   --radius: 6px;
   --transition: 150ms ease;
 
@@ -151,10 +151,11 @@ a { color: inherit; }
 }
 
 .nav-container {
-  max-width: 1330px;
+  max-width: 1354px;
   height: 100%;
   margin: 0 auto;
-  padding: 0 var(--s4);
+  /* top padding keeps the menu clear of the circuit trace above it */
+  padding: 12px var(--s4) 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
