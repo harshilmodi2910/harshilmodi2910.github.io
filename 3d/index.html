@@ -5,7 +5,7 @@ description: "An interactive 3D version of the cybersecurity shield from Harshil
 scripts: |
   <script type="importmap">{"imports": {"three": "/assets/three/three.module.js"}}</script>
   <script type="module">
-    import { mountShield } from '/assets/js/shield3d.js';
+    import { mountShield } from '/assets/js/shield3d.js?v=12';
     const el = document.getElementById('shield-3d');
     if (el) mountShield(el, { shapes: '/assets/3d/cyber-security-shapes.json', trapScroll: true });
   </script>
