@@ -7,11 +7,11 @@ scripts: |
   <script type="importmap">{"imports": {"three": "/assets/three/three.module.js"}}</script>
   <script type="module">
     // (plain paths: Jekyll does not run Liquid inside front matter; the site is served from the domain root)
-    // Load the 3D shield (a decorative layer behind the intro text) once the page is idle
+    // Load the 3D shield once the page is idle, so it never delays the page itself
     const el = document.getElementById('shield-3d');
     if (el) {
-      const start = () => import('/assets/js/shield3d.js?v=13')
-        .then((m) => m.mountShield(el, { shapes: '/assets/3d/cyber-security-shapes.json', background: true, pointerArea: el.closest('.intro') }))
+      const start = () => import('/assets/js/shield3d.js?v=12')
+        .then((m) => m.mountShield(el, { shapes: '/assets/3d/cyber-security-shapes.json' }))
         .catch(() => el.classList.add('is-failed'));
       'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 300);
     }
@@ -31,8 +31,7 @@ scripts: |
             </svg>
             <img class="intro-photo" src="{{ '/photos/harshil.jpg' | relative_url }}" alt="Harshil Modi" width="371" height="371" loading="eager">
         </div>
-        <div class="intro-text">
-            <div class="intro-3d intro-3d-bg" id="shield-3d" aria-hidden="true"></div>
+        <div>
             <h1 class="cv-name intro-name">Harshil <span class="ital">Modi</span></h1>
             <p class="cv-role"><span class="sr-only">Cybersecurity Analyst</span><span class="role-glitch" aria-hidden="true">Cybersecurity Analyst</span> <span class="nowrap"><span class="cv-role-sep" aria-hidden="true">|</span><span class="sr-only">,</span> SOC &amp; GRC</span></p>
             <p class="intro-line">I build small security tools in Python, run a home SOC lab on Wazuh, and recently finished my M.S. in Cybersecurity Management at NSU.</p>
@@ -60,6 +59,7 @@ scripts: |
             </div>
         </div>
         </div>
+        <div class="intro-3d" id="shield-3d"></div>
     </header>
 </div>
 

@@ -1399,39 +1399,3 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   height: calc(100dvh - var(--nav-height) - 9rem);
   min-height: 360px;
 }
-
-/* ---------- Intro: the 3D shield as a faint layer behind the intro text ---------- */
-.intro {
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-}
-.intro-text {
-  position: relative;
-  isolation: isolate; /* keeps the shield behind this block's text only */
-}
-.intro-3d.intro-3d-bg {
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: 50%;
-  width: 440px;
-  height: 440px;
-  min-height: 0;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  opacity: 0.15;
-  /* soften the outer edge so it melts into the page */
-  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
-}
-[data-theme="light"] .intro-3d.intro-3d-bg { opacity: 0.11; }
-.intro-3d.intro-3d-bg::before,
-.intro-3d.intro-3d-bg::after { display: none; }
-@media (max-width: 1040px) {
-  .intro-3d.intro-3d-bg { width: 400px; height: 400px; }
-}
-@media (max-width: 560px) {
-  .intro-3d.intro-3d-bg { width: 320px; height: 320px; }
-}
-/* the location line sits over the shield too: same grey as the intro line keeps it comfortably readable */
-.intro-text .intro-meta { color: var(--color-text-secondary); }
