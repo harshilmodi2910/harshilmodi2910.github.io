@@ -16,6 +16,7 @@ scripts: |
       'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 300);
     }
   </script>
+  <script src="/assets/js/binary-field.js?v=2" defer></script>
 ---
 
 <div class="hero">
@@ -31,7 +32,7 @@ scripts: |
             </svg>
             <img class="intro-photo" src="{{ '/photos/harshil.jpg' | relative_url }}" alt="Harshil Modi" width="371" height="371" loading="eager">
         </div>
-        <div>
+        <div class="intro-text">
             <h1 class="cv-name intro-name">Harshil <span class="ital">Modi</span></h1>
             <p class="cv-role"><span class="sr-only">Cybersecurity Analyst</span><span class="role-glitch" aria-hidden="true">Cybersecurity Analyst</span> <span class="nowrap"><span class="cv-role-sep" aria-hidden="true">|</span><span class="sr-only">,</span> SOC &amp; GRC</span></p>
             <p class="intro-line">I build small security tools in Python, run a home SOC lab on Wazuh, and recently finished my M.S. in Cybersecurity Management at NSU.</p>

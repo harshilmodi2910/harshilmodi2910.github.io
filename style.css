@@ -1399,3 +1399,23 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   height: calc(100dvh - var(--nav-height) - 9rem);
   min-height: 360px;
 }
+
+/* ---------- Intro: binary grid behind the intro text (drawn by assets/js/binary-field.js) ---------- */
+.intro-text {
+  position: relative;
+  isolation: isolate; /* keeps the grid behind this block's text only */
+}
+.binary-field {
+  position: absolute;
+  z-index: -1;
+  inset: -2.5rem -3rem;
+  width: calc(100% + 6rem);
+  height: calc(100% + 5rem);
+  pointer-events: none;
+  /* fade out at the edges so the grid melts into the page */
+  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%);
+}
+@media (max-width: 560px) {
+  .binary-field { inset: -1.5rem -1rem; width: calc(100% + 2rem); height: calc(100% + 3rem); }
+}
