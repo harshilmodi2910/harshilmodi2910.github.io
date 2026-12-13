@@ -30,6 +30,9 @@ const FINISH = {
 
 export function mountShield(el, opts = {}) {
     const full = !!opts.trapScroll; // the /3d/ page: model fills the screen, every gesture drives it
+    // background: a decorative layer behind text; no dragging (links above stay clickable),
+    // it just leans toward the pointer anywhere inside opts.pointerArea
+    const bg = !!opts.background;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const coarse = window.matchMedia('(pointer: coarse)').matches;
 
@@ -45,8 +48,13 @@ export function mountShield(el, opts = {}) {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.setClearColor(0x000000, 0);
     const canvas = renderer.domElement;
-    canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', opts.label || '3D model of a shield with a padlock and circuit lines');
+    if (bg) {
+        canvas.setAttribute('aria-hidden', 'true');
+        canvas.style.pointerEvents = 'none';
+    } else {
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', opts.label || '3D model of a shield with a padlock and circuit lines');
+    }
     el.appendChild(canvas);
 
     const scene = new THREE.Scene();
@@ -196,7 +204,7 @@ uniform float uHover;`)
             float.add(mesh);
 
             const fit = 1.1 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-            dist = fit * (full ? 1.12 : 1.27);
+            dist = fit * (full || bg ? 1.12 : 1.27);
             resize();
             el.classList.add('is-ready');
         })
@@ -206,41 +214,54 @@ uniform float uHover;`)
     let rotY = 0, rotX = 0, velY = 0, velX = 0, lastMove = 0;
     let hovering = false, hoverAmt = 0, px = 0, py = 0, dragId = null, lastX = 0, lastY = 0;
 
-    // in the intro an up/down swipe still scrolls the page; on the full-screen page every gesture drives the model
-    canvas.style.touchAction = full ? 'none' : 'pan-y';
-    canvas.style.cursor = 'grab';
-
-    canvas.addEventListener('pointerdown', (e) => {
-        if (dragId !== null) return;
-        dragId = e.pointerId;
-        lastX = e.clientX; lastY = e.clientY;
-        canvas.setPointerCapture(e.pointerId);
-        canvas.style.cursor = 'grabbing';
-        velX = velY = 0;
-    });
-    canvas.addEventListener('pointermove', (e) => {
-        const r = canvas.getBoundingClientRect();
-        px = ((e.clientX - r.left) / r.width) * 2 - 1;
-        py = ((e.clientY - r.top) / r.height) * 2 - 1;
-        if (e.pointerId !== dragId) return;
-        const dx = e.clientX - lastX, dy = e.clientY - lastY;
-        lastX = e.clientX; lastY = e.clientY;
-        velY = dx * 0.008;
-        velX = dy * 0.006;
-        rotY += velY;
-        rotX = THREE.MathUtils.clamp(rotX + velX, -0.7, 0.7);
-        lastMove = performance.now();
-    });
-    function release(e) {
-        if (e.pointerId !== dragId) return;
-        dragId = null;
+    if (bg) {
+        // follow the pointer across the whole area (the canvas itself ignores the mouse)
+        const area = opts.pointerArea || el;
+        area.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch') return;
+            const r = canvas.getBoundingClientRect();
+            px = THREE.MathUtils.clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
+            py = THREE.MathUtils.clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
+            hovering = true;
+        });
+        area.addEventListener('pointerleave', () => { hovering = false; px = py = 0; });
+    } else {
+        // in the intro an up/down swipe still scrolls the page; on the full-screen page every gesture drives the model
+        canvas.style.touchAction = full ? 'none' : 'pan-y';
         canvas.style.cursor = 'grab';
-        lastMove = performance.now();
+
+        canvas.addEventListener('pointerdown', (e) => {
+            if (dragId !== null) return;
+            dragId = e.pointerId;
+            lastX = e.clientX; lastY = e.clientY;
+            canvas.setPointerCapture(e.pointerId);
+            canvas.style.cursor = 'grabbing';
+            velX = velY = 0;
+        });
+        canvas.addEventListener('pointermove', (e) => {
+            const r = canvas.getBoundingClientRect();
+            px = ((e.clientX - r.left) / r.width) * 2 - 1;
+            py = ((e.clientY - r.top) / r.height) * 2 - 1;
+            if (e.pointerId !== dragId) return;
+            const dx = e.clientX - lastX, dy = e.clientY - lastY;
+            lastX = e.clientX; lastY = e.clientY;
+            velY = dx * 0.008;
+            velX = dy * 0.006;
+            rotY += velY;
+            rotX = THREE.MathUtils.clamp(rotX + velX, -0.7, 0.7);
+            lastMove = performance.now();
+        });
+        function release(e) {
+            if (e.pointerId !== dragId) return;
+            dragId = null;
+            canvas.style.cursor = 'grab';
+            lastMove = performance.now();
+        }
+        canvas.addEventListener('pointerup', release);
+        canvas.addEventListener('pointercancel', release);
+        canvas.addEventListener('pointerenter', () => { hovering = true; el.classList.add('is-hover'); });
+        canvas.addEventListener('pointerleave', () => { hovering = false; px = py = 0; el.classList.remove('is-hover'); });
     }
-    canvas.addEventListener('pointerup', release);
-    canvas.addEventListener('pointercancel', release);
-    canvas.addEventListener('pointerenter', () => { hovering = true; el.classList.add('is-hover'); });
-    canvas.addEventListener('pointerleave', () => { hovering = false; px = py = 0; el.classList.remove('is-hover'); });
 
     // ---------- sizing, visibility, loop ----------
     function resize() {
