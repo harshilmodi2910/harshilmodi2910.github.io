@@ -51,7 +51,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=18">
+    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=19">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}" />
@@ -106,9 +106,9 @@
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
             <ul class="nav-menu" id="nav-menu">
-                <li><a class="nav-link hover-1" href="{{ '/' | relative_url }}#experience">Experience</a></li>
-                <li><a class="nav-link hover-2" href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' or page.layout == 'project' %} aria-current="page"{% endif %}>Projects</a></li>
-                <li><a class="nav-link hover-3" href="{{ '/resume/' | relative_url }}"{% if page.url == '/resume/' %} aria-current="page"{% endif %}>Resume</a></li>
+                <li><a class="nav-link" href="{{ '/' | relative_url }}#experience">Experience</a></li>
+                <li><a class="nav-link" href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' or page.layout == 'project' %} aria-current="page"{% endif %}>Projects</a></li>
+                <li><a class="nav-link" href="{{ '/resume/' | relative_url }}"{% if page.url == '/resume/' %} aria-current="page"{% endif %}>Resume</a></li>
                 <li>
                     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
                         <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
