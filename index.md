@@ -223,10 +223,12 @@ description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management,
                         <h3>M.S. Cybersecurity Management</h3>
                         <span class="cv-date">Jan 2025 to Dec 2026</span>
                     </div>
-                    <p class="cv-org">Nova Southeastern University, Fort Lauderdale, FL</p>
+                    <p class="cv-org">Nova Southeastern University · Fort Lauderdale, FL</p>
                     <p class="cv-note">GPA 3.67</p>
-                    <p class="cv-text"><strong>Relevant coursework:</strong> Network security (TCP/UDP, Wireshark labs, socket programming), Cryptography, Security Risk Assessment, Cybersecurity Management Project</p>
+                    <p class="cv-callout"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 10h16"/><path d="M12 3 4 7v3h16V7z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg><span>NSU is designated by the NSA as a National Center of Academic Excellence in Cyber Defense <span class="nowrap">(CAE-CD)</span> and Cyber Research <span class="nowrap">(CAE-R)</span>.</span></p>
+                    <p class="cv-text"><strong>Relevant coursework:</strong><br>Information Security Governance · Information System Auditing · Information Security Operations Management · Telecommunications and Computer Networking · Ethics in Computing</p>
                     <p class="cv-text"><strong>Capstone:</strong> Governing AI in Tourism: Information Security Policy Development and Compliance Plan for Collette Travel. I worked on scope, risk management, the recommended solution, and cost planning with a real business advisor.</p>
+                    <p class="cv-text"><strong>Activities:</strong> Member, NSU_eHACKERs Cybersecurity Student Club</p>
                 </div>
             </article>
             <article class="cv-entry has-logo">

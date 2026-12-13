@@ -468,6 +468,25 @@ a { color: inherit; }
 
 .cv-text strong { color: var(--color-text); font-weight: 600; }
 
+/* keep short codes like (CAE-CD) on one line */
+.nowrap { white-space: nowrap; }
+
+/* Highlight line inside an entry, e.g. NSU's CAE designation */
+.cv-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  margin-top: var(--s3);
+  padding: var(--s3);
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 9%, transparent);
+  font-size: var(--text-small);
+  line-height: 1.55;
+  color: var(--color-text);
+}
+.cv-callout .icon { flex: none; width: 18px; height: 18px; margin-top: 0.1em; color: var(--color-accent); }
+
 .role-glitch .bit {
   color: var(--color-accent);
   font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
