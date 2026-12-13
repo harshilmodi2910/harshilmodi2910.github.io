@@ -808,7 +808,7 @@ a { color: inherit; }
 .footer { border-top: 1px solid var(--color-border); }
 
 .footer-inner {
-  max-width: 1018px;
+  max-width: 1088px;
   margin: 0 auto;
   padding: var(--s5) var(--s4) var(--s4);
   display: grid;
