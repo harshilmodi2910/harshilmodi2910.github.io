@@ -151,7 +151,7 @@ a { color: inherit; }
 }
 
 .nav-container {
-  max-width: 1354px;
+  max-width: 1368px;
   height: 100%;
   margin: 0 auto;
   /* top padding keeps the menu clear of the circuit trace above it */
