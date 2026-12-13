@@ -868,49 +868,50 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   );
 }
 
-/* Nav links: soft radial glow that grows in from opposite corners on hover */
+/* Nav links: corner brackets draw in on hover */
 .nav-menu .nav-link {
   position: relative;
   display: inline-block;
   padding: 0.35rem 0.85rem;
-  border-radius: 999px;
   text-decoration: none;
-  overflow: hidden;
-  z-index: 1;
 }
 
 .nav-menu .nav-link::before,
 .nav-menu .nav-link::after {
   content: "";
   position: absolute;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: radial-gradient(transparent, #A6A6A6);
-  z-index: -1;
-  opacity: 0;
-  transition: all 0.4s ease-out;
+  display: block;
+  border: 0 solid transparent;
+  width: 0%;
+  height: 0%;
+  transition: all 0.3s ease;
 }
 
-.nav-menu .nav-link::before { top: 0; left: 0; }
-.nav-menu .nav-link::after { bottom: 0; right: 0; }
+.nav-menu .nav-link::after {
+  top: 0;
+  left: 0;
+  border-top: 2px solid transparent;
+  border-left: 2px solid transparent;
+}
+
+.nav-menu .nav-link::before {
+  right: 0;
+  bottom: 0;
+  border-bottom: 2px solid transparent;
+  border-right: 2px solid transparent;
+}
 
 .nav-menu .nav-link:hover::before,
 .nav-menu .nav-link:hover::after,
 .nav-menu .nav-link:focus-visible::before,
 .nav-menu .nav-link:focus-visible::after {
-  width: 200%;
-  height: 200%;
-  opacity: 0.6;
+  width: 10px;
+  height: 10px;
+  border-color: #A6A6A6;
 }
-
-.nav-menu .nav-link:hover::before,
-.nav-menu .nav-link:focus-visible::before { top: -50%; left: -50%; }
-.nav-menu .nav-link:hover::after,
-.nav-menu .nav-link:focus-visible::after { bottom: -50%; right: -50%; }
 
 .nav-menu { gap: var(--s2); }
 
 @media (max-width: 640px) {
-  .nav-menu .nav-link { display: block; border-radius: var(--radius); padding: var(--s3) var(--s3); }
+  .nav-menu .nav-link { display: block; padding: var(--s3) var(--s3); }
 }
