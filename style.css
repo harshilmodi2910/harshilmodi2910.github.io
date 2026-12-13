@@ -7,14 +7,14 @@
 /* ---------- Tokens ---------- */
 
 :root {
-  --color-bg: #0d0d0d;
+  --color-bg: #000000;
   --color-text: #ececec;
   --color-text-secondary: #a3a3a3;
   --color-text-muted: #929292;
-  --color-border: #262626;
-  --color-border-hover: #3c3c3c;
+  --color-border: #1f1f1f;
+  --color-border-hover: #333333;
   --color-accent: #8b8ff8;
-  --color-on-accent: #0d0d0d;
+  --color-on-accent: #000000;
   --color-tile: #ececea;
 
   --font-sans: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
