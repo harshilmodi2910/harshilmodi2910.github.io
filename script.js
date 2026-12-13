@@ -31,13 +31,13 @@
         });
     }
 
-    // Top progress line follows the scroll position (0 at the top, 1 at the bottom).
+    // Top progress trace follows the scroll position; set on the navbar so the line and its packet share it (0 at the top, 1 at the bottom).
     var bar = document.querySelector('.scroll-progress');
     if (bar) {
         var ticking = false;
         var update = function () {
             var max = root.scrollHeight - window.innerHeight;
-            bar.style.setProperty('--scroll', max > 0 ? Math.min(1, window.scrollY / max) : 0);
+            bar.parentNode.style.setProperty('--scroll', max > 0 ? Math.min(1, window.scrollY / max) : 0);
             ticking = false;
         };
         var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
