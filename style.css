@@ -48,12 +48,12 @@
 }
 
 [data-theme="light"] {
-  --color-bg: #fbfaf8;
+  --color-bg: #f2f2f0;
   --color-text: #1a1a1a;
   --color-text-secondary: #555555;
-  --color-text-muted: #6b6b6b;
-  --color-border: #e6e3de;
-  --color-border-hover: #cfcac2;
+  --color-text-muted: #636363;
+  --color-border: #dcd9d3;
+  --color-border-hover: #c4bfb6;
   --color-accent: #4f46e5;
   --color-on-accent: #ffffff;
   --color-tile: #ffffff;
