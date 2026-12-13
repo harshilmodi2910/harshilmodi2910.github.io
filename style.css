@@ -428,7 +428,7 @@ a { color: inherit; }
   align-items: flex-start;
   gap: var(--s2);
   margin-top: var(--s2);
-  max-width: 52ch;
+  max-width: 64ch;
   font-size: var(--text-small);
   color: var(--color-text-muted);
 }
@@ -1048,8 +1048,8 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   gap: var(--s6);
 }
 .intro-photo {
-  width: 193px;
-  height: 193px;
+  width: 232px;
+  height: 232px;
   box-shadow: 0 0 0 6px var(--color-bg), 0 0 0 7px var(--color-border-hover);
 }
 .intro-name { font-size: clamp(2.75rem, 7.5vw, 4.75rem); }
@@ -1112,7 +1112,7 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   .cv-block { padding: var(--s5) 0; gap: var(--s3); }
 }
 @media (max-width: 560px) {
-  .intro-photo { width: 129px; height: 129px; }
+  .intro-photo { width: 155px; height: 155px; }
 }
 
 /* Featured projects: cover image beside the text */
@@ -1290,7 +1290,7 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.75fr);
   align-items: center;
   gap: var(--s6);
   min-height: calc(82vh - var(--nav-height));
@@ -1300,8 +1300,8 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 
 .intro-3d {
   position: relative;
-  height: min(560px, 65vh);
-  min-height: 320px;
+  height: min(480px, 56vh);
+  min-height: 300px;
 }
 /* soft glow behind the model */
 .intro-3d::before {
@@ -1347,10 +1347,12 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 
 @media (max-width: 1040px) {
   .intro { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: var(--s4); }
-  .intro-3d { height: 323px; min-height: 0; }
+  .intro-3d { height: 275px; min-height: 0; }
+  .intro-photo { width: 200px; height: 200px; }
 }
 @media (max-width: 560px) {
-  .intro-3d { height: 272px; }
+  .intro-3d { height: 231px; }
+  .intro-photo { width: 155px; height: 155px; }
 }
 
 /* ---------- /3d/ page: the shield on its own, full screen ---------- */
