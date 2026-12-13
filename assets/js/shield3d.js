@@ -5,15 +5,24 @@
 // cyber-security.png into assets/3d/cyber-security-shapes.json) are extruded into
 // a solid, bevelled shield. That is about 11 KB instead of a multi-megabyte GLB.
 //
-// Colour: a gradient in one family (indigo, violet, blue) that is worked out per
-// pixel from the direction each surface faces and from the model's rotation, so
-// the colours flow across the shield as it turns or leans. Lighter tints in the
-// dark theme, deeper shades in the light theme.
+// One finish per theme:
+//   dark:  polished graphite metal; its edges glow in the site accent (indigo
+//          shading into violet), and the glow moves as the shield turns
+//   light: deep ink indigo with soft lavender edges, for contrast on the light page
 import * as THREE from 'three';
+import { RoomEnvironment } from '../three/addons/RoomEnvironment.js';
 
-const PALETTES = {
-    dark: ['#818cf8', '#a78bfa', '#60a5fa'],  // indigo 400, violet 400, blue 400
-    light: ['#4f46e5', '#7c3aed', '#2563eb'], // indigo 600, violet 600, blue 600
+const FINISH = {
+    dark: {
+        base: ['#14151c', '#2b2d3d'], metalness: 0.88, roughness: 0.3, env: 0.85,
+        rim: ['#818cf8', '#b794f6'], rimStrength: 1.7, rimPower: 2.2, glow: 0.0,
+        nodes: 0xa5b4fc, rimLights: [0x818cf8, 0xa78bfa],
+    },
+    light: {
+        base: ['#1e1b4b', '#3b36a8'], metalness: 0.55, roughness: 0.3, env: 1.0,
+        rim: ['#a5b4fc', '#c4b5fd'], rimStrength: 0.9, rimPower: 2.4, glow: 0.0,
+        nodes: 0x6366f1, rimLights: [0x818cf8, 0xa78bfa],
+    },
 };
 
 export function mountShield(el, opts = {}) {
@@ -38,6 +47,10 @@ export function mountShield(el, opts = {}) {
     el.appendChild(canvas);
 
     const scene = new THREE.Scene();
+    // soft studio reflections, so the metal and porcelain finishes read as real materials
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
     const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
 
     // pivot: user rotation; tilt: hover lean; float: idle bob
@@ -46,8 +59,8 @@ export function mountShield(el, opts = {}) {
     const float = new THREE.Group();
     scene.add(pivot); pivot.add(tilt); tilt.add(float);
 
-    scene.add(new THREE.HemisphereLight(0xeef0ff, 0x10102a, 1.1));
-    const key = new THREE.DirectionalLight(0xffffff, 1.5);
+    scene.add(new THREE.HemisphereLight(0xeef0ff, 0x10102a, 0.6));
+    const key = new THREE.DirectionalLight(0xffffff, 1.2);
     key.position.set(2, 3, 4);
     scene.add(key);
     const rimA = new THREE.PointLight(0x818cf8, 16, 12);
@@ -56,20 +69,18 @@ export function mountShield(el, opts = {}) {
     rimB.position.set(2.5, -1.5, 1.2);
     scene.add(rimA, rimB);
 
-    // ---------- colour-shifting material ----------
+    // ---------- material: theme finish + glowing edges ----------
     const uniforms = {
-        uC0: { value: new THREE.Color() },
-        uC1: { value: new THREE.Color() },
-        uC2: { value: new THREE.Color() },
+        uBase0: { value: new THREE.Color() },
+        uBase1: { value: new THREE.Color() },
+        uRim0: { value: new THREE.Color() },
+        uRim1: { value: new THREE.Color() },
+        uRimStrength: { value: 1 },
+        uRimPower: { value: 2 },
         uShift: { value: 0 },
+        uHover: { value: 0 },
     };
-    const material = new THREE.MeshStandardMaterial({
-        metalness: 0.4,
-        roughness: 0.32,
-        emissive: 0xffffff,
-        emissiveIntensity: 0.3,
-        side: THREE.DoubleSide,
-    });
+    const material = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide });
     material.onBeforeCompile = (shader) => {
         Object.assign(shader.uniforms, uniforms);
         shader.vertexShader = shader.vertexShader
@@ -79,21 +90,24 @@ export function mountShield(el, opts = {}) {
             .replace('#include <common>', `#include <common>
 varying vec3 vWPos;
 varying vec3 vWNorm;
-uniform vec3 uC0;
-uniform vec3 uC1;
-uniform vec3 uC2;
+uniform vec3 uBase0;
+uniform vec3 uBase1;
+uniform vec3 uRim0;
+uniform vec3 uRim1;
+uniform float uRimStrength;
+uniform float uRimPower;
 uniform float uShift;
-vec3 shieldPalette(float t) {
-    t = fract(t) * 3.0;
-    if (t < 1.0) return mix(uC0, uC1, smoothstep(0.0, 1.0, t));
-    if (t < 2.0) return mix(uC1, uC2, smoothstep(0.0, 1.0, t - 1.0));
-    return mix(uC2, uC0, smoothstep(0.0, 1.0, t - 2.0));
-}`)
+uniform float uHover;`)
             .replace('#include <color_fragment>', `#include <color_fragment>
+	// quiet top-to-bottom gradient on the body
+	diffuseColor.rgb = mix(uBase0, uBase1, smoothstep(-1.3, 1.3, vWPos.y + 0.35 * vWPos.x));`)
+            .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+	// edges facing away from the camera glow; the hue drifts between the two accent shades as the shield turns
 	vec3 wn = normalize(vWNorm);
-	float g = 0.22 * vWPos.y + 0.12 * vWPos.x + 0.28 * wn.x - 0.18 * wn.y + uShift;
-	diffuseColor.rgb = shieldPalette(g);`)
-            .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n\ttotalEmissiveRadiance *= diffuseColor.rgb;');
+	vec3 toCam = normalize(cameraPosition - vWPos);
+	float fres = pow(1.0 - abs(dot(wn, toCam)), uRimPower);
+	float h = 0.5 + 0.5 * sin(uShift + vWPos.y * 1.4 + vWPos.x * 0.8);
+	totalEmissiveRadiance = mix(uRim0, uRim1, h) * fres * uRimStrength * (1.0 + 0.6 * uHover);`);
     };
 
     // Network "nodes" drifting around the shield
@@ -111,17 +125,21 @@ vec3 shieldPalette(float t) {
     const pMat = new THREE.PointsMaterial({ size: 0.03, transparent: true, opacity: 0.7, depthWrite: false });
     scene.add(new THREE.Points(pGeo, pMat));
 
-    let baseGlow = 0.3;
     function applyTheme() {
-        const light = document.documentElement.getAttribute('data-theme') === 'light';
-        const p = light ? PALETTES.light : PALETTES.dark;
-        uniforms.uC0.value.set(p[0]);
-        uniforms.uC1.value.set(p[1]);
-        uniforms.uC2.value.set(p[2]);
-        baseGlow = light ? 0.14 : 0.3;
-        material.metalness = light ? 0.25 : 0.4;
-        pMat.color.set(light ? 0x6366f1 : 0xa5b4fc);
-        pMat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+        const f = document.documentElement.getAttribute('data-theme') === 'light' ? FINISH.light : FINISH.dark;
+        uniforms.uBase0.value.set(f.base[0]);
+        uniforms.uBase1.value.set(f.base[1]);
+        uniforms.uRim0.value.set(f.rim[0]);
+        uniforms.uRim1.value.set(f.rim[1]);
+        uniforms.uRimStrength.value = f.rimStrength;
+        uniforms.uRimPower.value = f.rimPower;
+        material.metalness = f.metalness;
+        material.roughness = f.roughness;
+        material.envMapIntensity = f.env;
+        rimA.color.set(f.rimLights[0]);
+        rimB.color.set(f.rimLights[1]);
+        pMat.color.set(f.nodes);
+        pMat.blending = f === FINISH.light ? THREE.NormalBlending : THREE.AdditiveBlending;
         pMat.needsUpdate = true;
     }
     applyTheme();
@@ -244,11 +262,11 @@ vec3 shieldPalette(float t) {
         tilt.rotation.y += (px * 0.35 * hoverAmt - tilt.rotation.y) * 0.08;
         tilt.rotation.x += (py * 0.25 * hoverAmt - tilt.rotation.x) * 0.08;
         tilt.scale.setScalar(1 + 0.04 * hoverAmt);
-        material.emissiveIntensity = baseGlow * (1 + 0.8 * hoverAmt);
+        uniforms.uHover.value = hoverAmt;
         float.position.y = reduce ? 0 : Math.sin(t * 1.2) * 0.05;
 
-        // colours follow the rotation (and drift very slowly on their own)
-        uniforms.uShift.value = rotY * 0.32 + rotX * 0.2 + tilt.rotation.y * 0.45 + tilt.rotation.x * 0.25 + t * 0.015;
+        // the edge glow's hue follows the rotation (and drifts very slowly on its own)
+        uniforms.uShift.value = rotY * 2.2 + rotX * 1.4 + tilt.rotation.y * 2.5 + t * 0.12;
 
         // nodes orbit; on hover they spread out a little
         const spin = t * (0.12 + 0.25 * hoverAmt);
