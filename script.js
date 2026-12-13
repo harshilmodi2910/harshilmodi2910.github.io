@@ -61,6 +61,35 @@
         setTimeout(function () { blocks.forEach(function (b) { b.classList.add('in'); }); }, 4000);
     }
 
+    // The section crossing a line 40% down the screen is the one being read; its
+    // heading gets the active style. Near the very bottom the last section wins.
+    var sections = document.querySelectorAll('.cv-block');
+    if (sections.length) {
+        var current = null, pending = false;
+        var pick = function () {
+            pending = false;
+            var line = window.innerHeight * 0.4, found = null;
+            var atEnd = window.innerHeight + window.scrollY >= root.scrollHeight - 4;
+            if (atEnd) {
+                found = sections[sections.length - 1];
+            } else {
+                for (var i = 0; i < sections.length; i++) {
+                    var r = sections[i].getBoundingClientRect();
+                    if (r.top <= line && r.bottom > line) { found = sections[i]; break; }
+                }
+            }
+            if (found !== current) {
+                if (current) current.classList.remove('is-current');
+                if (found) found.classList.add('is-current');
+                current = found;
+            }
+        };
+        var queue = function () { if (!pending) { pending = true; requestAnimationFrame(pick); } };
+        window.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', queue);
+        pick();
+    }
+
     // Role line: one letter at a time flips to 0, 1 or #, picked at random from
     // C, b (Cyber), s, r, y (security) and n, y (Analyst). Each flip shows for a
     // moment, then the letter comes back as the next one flips. Screen readers get

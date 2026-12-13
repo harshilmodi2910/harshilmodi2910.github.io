@@ -913,7 +913,7 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   transition: width 0.4s ease;
 }
 
-/* Section headings: on hover the accent line runs the width of the word and a
+/* Section headings: when active, the accent line runs the width of the word and a
    small grey pointer pops up beneath it */
 .cv-block > h2::before {
   content: "";
@@ -930,8 +930,17 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   transition: all 0.4s;
   pointer-events: none;
 }
-.cv-block > h2:hover::before { transform: translateX(-50%) scaleY(1); }
-.cv-block > h2:hover::after { width: 100%; }
+/* Active while the pointer is anywhere over the section, or while the section is
+   the one being read (script.js marks it .is-current as the page scrolls) */
+.cv-block:hover > h2::before,
+.cv-block.is-current > h2::before,
+.cv-block:focus-within > h2::before { transform: translateX(-50%) scaleY(1); }
+.cv-block:hover > h2::after,
+.cv-block.is-current > h2::after,
+.cv-block:focus-within > h2::after { width: 100%; }
+/* While the pointer is over one section, only that heading stays active */
+.cv:has(.cv-block:hover) .cv-block.is-current:not(:hover) > h2::before { transform: translateX(-50%) scaleY(0); }
+.cv:has(.cv-block:hover) .cv-block.is-current:not(:hover) > h2::after { width: 28px; }
 .cv-entry + .cv-entry { margin-top: 3rem; }
 
 @media (max-width: 760px) {
