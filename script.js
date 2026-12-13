@@ -61,6 +61,38 @@
         setTimeout(function () { blocks.forEach(function (b) { b.classList.add('in'); }); }, 4000);
     }
 
+    // Role line: every second, one letter in "Cyber", one in "security" and one in
+    // "Analyst" turn into a random 0 or 1 (the letters from the last tick come back).
+    // Screen readers get the plain text from a hidden copy. Off for reduced motion.
+    var role = document.querySelector('.role-glitch');
+    if (role && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var text = role.textContent;
+        var words = [[0, 5], [5, 13], [14, 21]]; // Cyber | security | Analyst
+        var last = [-1, -1, -1];
+        var tick = function () {
+            var swap = {};
+            words.forEach(function (w, k) {
+                var i;
+                do { i = w[0] + Math.floor(Math.random() * (w[1] - w[0])); } while (i === last[k]);
+                last[k] = i;
+                swap[i] = Math.random() < 0.5 ? '0' : '1';
+            });
+            role.textContent = '';
+            for (var i = 0; i < text.length; i++) {
+                if (swap[i]) {
+                    var b = document.createElement('span');
+                    b.className = 'bit';
+                    b.textContent = swap[i];
+                    role.appendChild(b);
+                } else {
+                    role.appendChild(document.createTextNode(text[i]));
+                }
+            }
+        };
+        tick();
+        setInterval(tick, 1000);
+    }
+
     // Clicking an email link still opens the mail app; it also copies the address.
     var toast;
     document.addEventListener('click', function (e) {

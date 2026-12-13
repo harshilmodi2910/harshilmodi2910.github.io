@@ -11,7 +11,7 @@ description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management,
         <img class="intro-photo" src="{{ '/photos/harshil.jpg' | relative_url }}" alt="Harshil Modi" width="120" height="120" loading="eager">
         <div>
             <h1 class="cv-name intro-name">Harshil <span class="ital">Modi</span></h1>
-            <p class="cv-role">Cybersecurity Analyst</p>
+            <p class="cv-role"><span class="sr-only">Cybersecurity Analyst</span><span class="role-glitch" aria-hidden="true">Cybersecurity Analyst</span></p>
             <p class="intro-line">I find what's hiding in the logs. MS in Cybersecurity Management from Nova Southeastern University.</p>
             <div class="intro-links">
                 <a class="cv-btn cv-btn-solid" href="{{ '/resume/' | relative_url }}">Resume</a>
