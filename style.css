@@ -7,14 +7,14 @@
 /* ---------- Tokens ---------- */
 
 :root {
-  --color-bg: #121212;
+  --color-bg: #0d0d0d;
   --color-text: #ececec;
   --color-text-secondary: #a3a3a3;
   --color-text-muted: #929292;
-  --color-border: #2c2c2c;
-  --color-border-hover: #424242;
+  --color-border: #262626;
+  --color-border-hover: #3c3c3c;
   --color-accent: #8b8ff8;
-  --color-on-accent: #121212;
+  --color-on-accent: #0d0d0d;
   --color-tile: #ececea;
 
   --font-sans: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -755,7 +755,7 @@ a { color: inherit; }
    A little more life: ribbons, space, a fancier intro
    ========================================================== */
 
-body > canvas { opacity: 0.6; pointer-events: none; }
+body > canvas { opacity: 0.55; pointer-events: none; }
 [data-theme="light"] body > canvas { opacity: 0.25; }
 
 .navbar {
