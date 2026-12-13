@@ -5,27 +5,26 @@
 // cyber-security.png into assets/3d/cyber-security-shapes.json) are extruded into
 // a solid, bevelled shield. That is about 11 KB instead of a multi-megabyte GLB.
 //
-// Colour: a violet gradient body (highlight at the top, main colour in the middle,
-// base colour below) that slides a little as the shield turns; the edges glow,
-// and on hover the body warms toward the hover colour and the glow brightens.
-// The dark theme uses the exact material colours from the brief.
+// Colour: two designs, one per theme, each from its own set of material colours.
+// The front of the shield is a gradient (highlight at the top, main colour in the
+// middle, secondary colour below) that slides a little as it turns; the side
+// walls are the base material; the edges catch the glow (dark) or reflection
+// (light) colour; on hover the body moves toward the hover colour.
 import * as THREE from 'three';
 import { RoomEnvironment } from '../three/addons/RoomEnvironment.js';
 
-// base: [top highlight, main, base], hover: colour the body warms toward,
-// rim: edge glow, shadow: ambient shadow tint
 const FINISH = {
     dark: {
-        base: ['#8B5CF6', '#6841A5', '#302044'], hover: '#A78BFA', shadow: '#08060D',
-        metalness: 0.35, roughness: 0.32, env: 0.65,
-        rim: ['#C4B5FD', '#C4B5FD'], rimStrength: 0.85, rimPower: 2.3,
-        nodes: 0xA78BFA, rimLights: [0x8B5CF6, 0xC4B5FD],
+        highlight: '#8B5CF6', main: '#6841A5', secondary: '#302044', base: '#51416F',
+        hover: '#A78BFA', hoverGlow: 0.12, edge: '#C4B5FD', edgeStrength: 0.85, edgePower: 2.3,
+        shadow: '#08060D', metalness: 0.35, roughness: 0.32, env: 0.65,
+        nodes: 0xA78BFA, rimLights: [0x8B5CF6, 0xC4B5FD], blend: 'add',
     },
     light: {
-        base: ['#9f7aea', '#8b5cf6', '#6d28d9'], hover: '#a78bfa', shadow: '#2a1f40',
-        metalness: 0.3, roughness: 0.32, env: 0.9,
-        rim: ['#ddd6fe', '#a78bfa'], rimStrength: 0.55, rimPower: 2.4,
-        nodes: 0x8b5cf6, rimLights: [0x8b5cf6, 0xa78bfa],
+        highlight: '#8B5CF6', main: '#7041A6', secondary: '#8965B3', base: '#D6C5EB',
+        hover: '#6D28D9', hoverGlow: 0.0, edge: '#E4D9F2', edgeStrength: 0.6, edgePower: 2.6,
+        shadow: '#3b2a55', metalness: 0.2, roughness: 0.28, env: 1.0,
+        nodes: 0x8965B3, rimLights: [0x8B5CF6, 0xE4D9F2], blend: 'normal',
     },
 };
 
@@ -76,12 +75,13 @@ export function mountShield(el, opts = {}) {
 
     // ---------- material: theme finish + glowing edges ----------
     const uniforms = {
-        uBase0: { value: new THREE.Color() },
-        uBase1: { value: new THREE.Color() },
-        uBase2: { value: new THREE.Color() },
+        uHighlight: { value: new THREE.Color() },
+        uMain: { value: new THREE.Color() },
+        uSecondary: { value: new THREE.Color() },
+        uBaseMat: { value: new THREE.Color() },
         uHoverCol: { value: new THREE.Color() },
-        uRim0: { value: new THREE.Color() },
-        uRim1: { value: new THREE.Color() },
+        uHoverGlow: { value: 0 },
+        uEdge: { value: new THREE.Color() },
         uRimStrength: { value: 1 },
         uRimPower: { value: 2 },
         uShift: { value: 0 },
@@ -91,37 +91,41 @@ export function mountShield(el, opts = {}) {
     material.onBeforeCompile = (shader) => {
         Object.assign(shader.uniforms, uniforms);
         shader.vertexShader = shader.vertexShader
-            .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;\nvarying vec3 vWNorm;')
-            .replace('#include <project_vertex>', '#include <project_vertex>\n\tvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\n\tvWNorm = normalize(mat3(modelMatrix) * objectNormal);');
+            .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;\nvarying vec3 vWNorm;\nvarying vec3 vONorm;')
+            .replace('#include <project_vertex>', '#include <project_vertex>\n\tvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\n\tvWNorm = normalize(mat3(modelMatrix) * objectNormal);\n\tvONorm = objectNormal;');
         shader.fragmentShader = shader.fragmentShader
             .replace('#include <common>', `#include <common>
 varying vec3 vWPos;
 varying vec3 vWNorm;
-uniform vec3 uBase0;
-uniform vec3 uBase1;
-uniform vec3 uBase2;
+varying vec3 vONorm;
+uniform vec3 uHighlight;
+uniform vec3 uMain;
+uniform vec3 uSecondary;
+uniform vec3 uBaseMat;
 uniform vec3 uHoverCol;
-uniform vec3 uRim0;
-uniform vec3 uRim1;
+uniform float uHoverGlow;
+uniform vec3 uEdge;
 uniform float uRimStrength;
 uniform float uRimPower;
 uniform float uShift;
 uniform float uHover;`)
             .replace('#include <color_fragment>', `#include <color_fragment>
-	// violet gradient on the body: light at the top, #8B5CF6 in the middle, deep at the bottom;
-	// it slides a little as the shield turns
+	// front: highlight at the top, main in the middle, secondary below; slides a little as the shield turns
 	float gy = clamp(0.5 - 0.42 * (vWPos.y + 0.3 * vWPos.x) + 0.12 * sin(uShift * 0.5), 0.0, 1.0);
-	diffuseColor.rgb = gy < 0.5 ? mix(uBase0, uBase1, gy * 2.0) : mix(uBase1, uBase2, gy * 2.0 - 1.0);
-	// hover: the body warms toward the hover colour
+	vec3 face = gy < 0.5 ? mix(uHighlight, uMain, gy * 2.0) : mix(uMain, uSecondary, gy * 2.0 - 1.0);
+	// side walls (normals pointing sideways) are the base material; bevels blend between the two
+	float side = smoothstep(0.25, 0.85, 1.0 - abs(normalize(vONorm).z));
+	diffuseColor.rgb = mix(face, uBaseMat, side);
+	// hover: the body moves toward the hover colour
 	diffuseColor.rgb = mix(diffuseColor.rgb, uHoverCol, 0.35 * uHover);`)
             .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-	// edges facing away from the camera glow; the hue drifts between the two accent shades as the shield turns
+	// edges facing away from the camera catch the glow / reflection colour
 	vec3 wn = normalize(vWNorm);
 	vec3 toCam = normalize(cameraPosition - vWPos);
 	float fres = pow(1.0 - abs(dot(wn, toCam)), uRimPower);
 	float h = 0.5 + 0.5 * sin(uShift + vWPos.y * 1.4 + vWPos.x * 0.8);
 	// hover: the edge glow brightens and a faint violet light fills the body
-	totalEmissiveRadiance = mix(uRim0, uRim1, h) * fres * uRimStrength * (1.0 + 1.2 * uHover) + uHoverCol * 0.1 * uHover;`);
+	totalEmissiveRadiance = uEdge * (0.85 + 0.15 * h) * fres * uRimStrength * (1.0 + 1.2 * uHover) + uHoverCol * uHoverGlow * uHover;`);
     };
 
     // Network "nodes" drifting around the shield
@@ -141,22 +145,23 @@ uniform float uHover;`)
 
     function applyTheme() {
         const f = document.documentElement.getAttribute('data-theme') === 'light' ? FINISH.light : FINISH.dark;
-        uniforms.uBase0.value.set(f.base[0]);
-        uniforms.uBase1.value.set(f.base[1]);
-        uniforms.uBase2.value.set(f.base[2]);
+        uniforms.uHighlight.value.set(f.highlight);
+        uniforms.uMain.value.set(f.main);
+        uniforms.uSecondary.value.set(f.secondary);
+        uniforms.uBaseMat.value.set(f.base);
         uniforms.uHoverCol.value.set(f.hover);
+        uniforms.uHoverGlow.value = f.hoverGlow;
+        uniforms.uEdge.value.set(f.edge);
         hemi.groundColor.set(f.shadow);
-        uniforms.uRim0.value.set(f.rim[0]);
-        uniforms.uRim1.value.set(f.rim[1]);
-        uniforms.uRimStrength.value = f.rimStrength;
-        uniforms.uRimPower.value = f.rimPower;
+        uniforms.uRimStrength.value = f.edgeStrength;
+        uniforms.uRimPower.value = f.edgePower;
         material.metalness = f.metalness;
         material.roughness = f.roughness;
         material.envMapIntensity = f.env;
         rimA.color.set(f.rimLights[0]);
         rimB.color.set(f.rimLights[1]);
         pMat.color.set(f.nodes);
-        pMat.blending = f === FINISH.light ? THREE.NormalBlending : THREE.AdditiveBlending;
+        pMat.blending = f.blend === 'add' ? THREE.AdditiveBlending : THREE.NormalBlending;
         pMat.needsUpdate = true;
     }
     applyTheme();
