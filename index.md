@@ -101,24 +101,69 @@ description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management,
     <section class="cv-block" id="skills" aria-labelledby="h-skills">
         <h2 id="h-skills">Skills</h2>
         <div class="cv-body">
-            <dl class="cv-skills">
-                <div>
-                    <dt>Security operations &amp; AppSec</dt>
-                    <dd>Wazuh SIEM, Splunk, Wireshark, tcpdump, Nessus, Nmap, Metasploit, Burp Suite, Nikto, MITRE ATT&amp;CK, Atomic Red Team, Sysmon, Secure SDLC</dd>
-                </div>
-                <div>
-                    <dt>Cloud, identity &amp; networking</dt>
-                    <dd>AWS (EC2, S3, IAM, VPC), Active Directory, Microsoft Entra ID, IAM &amp; Least Privilege, TCP/IP &amp; OSI, DNS / DHCP / VPN, Firewalls &amp; Routing, Linux (Ubuntu, Kali), Windows Server, VirtualBox, PKI, TLS &amp; Crypto</dd>
-                </div>
-                <div>
-                    <dt>Governance, risk &amp; compliance</dt>
-                    <dd>NIST CSF, ISO 27001, PCI DSS, CIS Benchmarks, IS Auditing, Third-Party Risk, Security Policy</dd>
-                </div>
-                <div>
-                    <dt>Development &amp; automation</dt>
-                    <dd>Python, Django, Flask, PostgreSQL, MySQL, MongoDB, Bash, PowerShell, Git, GitHub Actions, Jira Service Desk</dd>
-                </div>
-            </dl>
+            {% include skill-icons.html %}
+            <div class="skill-group">
+                <h3>Security operations &amp; AppSec</h3>
+                <ul class="skill-chips">
+                    <li class="skill" style="--i:0"><svg class="skill-icon" aria-hidden="true"><use href="#si-pulse"/></svg>Wazuh SIEM</li>
+                    <li class="skill" style="--i:1"><img class="skill-logo" src="{{ '/assets/skills/splunk.svg' | relative_url }}" alt="" width="16" height="16">Splunk</li>
+                    <li class="skill" style="--i:2"><img class="skill-logo" src="{{ '/assets/skills/wireshark.svg' | relative_url }}" alt="" width="16" height="16">Wireshark</li>
+                    <li class="skill" style="--i:3"><svg class="skill-icon" aria-hidden="true"><use href="#si-terminal"/></svg>tcpdump</li>
+                    <li class="skill" style="--i:4"><svg class="skill-icon" aria-hidden="true"><use href="#si-radar"/></svg>Nessus</li>
+                    <li class="skill" style="--i:5"><svg class="skill-icon" aria-hidden="true"><use href="#si-network"/></svg>Nmap</li>
+                    <li class="skill" style="--i:6"><img class="skill-logo" src="{{ '/assets/skills/metasploit.svg' | relative_url }}" alt="" width="16" height="16">Metasploit</li>
+                    <li class="skill" style="--i:7"><img class="skill-logo" src="{{ '/assets/skills/burpsuite.svg' | relative_url }}" alt="" width="16" height="16">Burp Suite</li>
+                    <li class="skill" style="--i:8"><svg class="skill-icon" aria-hidden="true"><use href="#si-bug"/></svg>Nikto</li>
+                    <li class="skill" style="--i:9"><svg class="skill-icon" aria-hidden="true"><use href="#si-crosshair"/></svg>MITRE ATT&amp;CK</li>
+                    <li class="skill" style="--i:10"><svg class="skill-icon" aria-hidden="true"><use href="#si-flask"/></svg>Atomic Red Team</li>
+                    <li class="skill" style="--i:11"><svg class="skill-icon" aria-hidden="true"><use href="#si-eye"/></svg>Sysmon</li>
+                    <li class="skill" style="--i:12"><svg class="skill-icon" aria-hidden="true"><use href="#si-shield"/></svg>Secure SDLC</li>
+                </ul>
+            </div>
+            <div class="skill-group">
+                <h3>Cloud, identity &amp; networking</h3>
+                <ul class="skill-chips">
+                    <li class="skill" style="--i:13"><img class="skill-logo skill-logo-tile" src="{{ '/assets/skills/aws.svg' | relative_url }}" alt="" width="16" height="16">AWS (EC2, S3, IAM, VPC)</li>
+                    <li class="skill" style="--i:14"><svg class="skill-icon" aria-hidden="true"><use href="#si-users"/></svg>Active Directory</li>
+                    <li class="skill" style="--i:15"><img class="skill-logo" src="{{ '/assets/skills/azure.svg' | relative_url }}" alt="" width="16" height="16">Microsoft Entra ID</li>
+                    <li class="skill" style="--i:16"><svg class="skill-icon" aria-hidden="true"><use href="#si-key"/></svg>IAM &amp; Least Privilege</li>
+                    <li class="skill" style="--i:17"><svg class="skill-icon" aria-hidden="true"><use href="#si-layers"/></svg>TCP/IP &amp; OSI</li>
+                    <li class="skill" style="--i:18"><svg class="skill-icon" aria-hidden="true"><use href="#si-globe"/></svg>DNS / DHCP / VPN</li>
+                    <li class="skill" style="--i:19"><svg class="skill-icon" aria-hidden="true"><use href="#si-flame"/></svg>Firewalls &amp; Routing</li>
+                    <li class="skill" style="--i:20"><img class="skill-logo" src="{{ '/assets/skills/linux.svg' | relative_url }}" alt="" width="16" height="16">Linux (Ubuntu, Kali)</li>
+                    <li class="skill" style="--i:21"><img class="skill-logo" src="{{ '/assets/skills/windows.svg' | relative_url }}" alt="" width="16" height="16">Windows Server</li>
+                    <li class="skill" style="--i:22"><img class="skill-logo" src="{{ '/assets/skills/virtualbox.svg' | relative_url }}" alt="" width="16" height="16">VirtualBox</li>
+                    <li class="skill" style="--i:23"><svg class="skill-icon" aria-hidden="true"><use href="#si-lock"/></svg>PKI, TLS &amp; Crypto</li>
+                </ul>
+            </div>
+            <div class="skill-group">
+                <h3>Governance, risk &amp; compliance</h3>
+                <ul class="skill-chips">
+                    <li class="skill" style="--i:24"><svg class="skill-icon" aria-hidden="true"><use href="#si-scale"/></svg>NIST CSF</li>
+                    <li class="skill" style="--i:25"><svg class="skill-icon" aria-hidden="true"><use href="#si-award"/></svg>ISO 27001</li>
+                    <li class="skill" style="--i:26"><svg class="skill-icon" aria-hidden="true"><use href="#si-card"/></svg>PCI DSS</li>
+                    <li class="skill" style="--i:27"><svg class="skill-icon" aria-hidden="true"><use href="#si-checklist"/></svg>CIS Benchmarks</li>
+                    <li class="skill" style="--i:28"><svg class="skill-icon" aria-hidden="true"><use href="#si-audit"/></svg>IS Auditing</li>
+                    <li class="skill" style="--i:29"><svg class="skill-icon" aria-hidden="true"><use href="#si-handshake"/></svg>Third-Party Risk</li>
+                    <li class="skill" style="--i:30"><svg class="skill-icon" aria-hidden="true"><use href="#si-fileshield"/></svg>Security Policy</li>
+                </ul>
+            </div>
+            <div class="skill-group">
+                <h3>Development &amp; automation</h3>
+                <ul class="skill-chips">
+                    <li class="skill" style="--i:31"><img class="skill-logo" src="{{ '/assets/skills/python.svg' | relative_url }}" alt="" width="16" height="16">Python</li>
+                    <li class="skill" style="--i:32"><img class="skill-logo skill-logo-tile" src="{{ '/assets/skills/django.svg' | relative_url }}" alt="" width="16" height="16">Django</li>
+                    <li class="skill" style="--i:33"><img class="skill-logo skill-logo-tile" src="{{ '/assets/skills/flask.svg' | relative_url }}" alt="" width="16" height="16">Flask</li>
+                    <li class="skill" style="--i:34"><img class="skill-logo" src="{{ '/assets/skills/postgresql.svg' | relative_url }}" alt="" width="16" height="16">PostgreSQL</li>
+                    <li class="skill" style="--i:35"><img class="skill-logo skill-logo-tile" src="{{ '/assets/skills/mysql.svg' | relative_url }}" alt="" width="16" height="16">MySQL</li>
+                    <li class="skill" style="--i:36"><img class="skill-logo" src="{{ '/assets/skills/mongodb.svg' | relative_url }}" alt="" width="16" height="16">MongoDB</li>
+                    <li class="skill" style="--i:37"><img class="skill-logo skill-logo-tile" src="{{ '/assets/skills/bash.svg' | relative_url }}" alt="" width="16" height="16">Bash</li>
+                    <li class="skill" style="--i:38"><img class="skill-logo" src="{{ '/assets/skills/powershell.svg' | relative_url }}" alt="" width="16" height="16">PowerShell</li>
+                    <li class="skill" style="--i:39"><img class="skill-logo" src="{{ '/assets/skills/git.svg' | relative_url }}" alt="" width="16" height="16">Git</li>
+                    <li class="skill" style="--i:40"><img class="skill-logo" src="{{ '/assets/skills/githubactions.svg' | relative_url }}" alt="" width="16" height="16">GitHub Actions</li>
+                    <li class="skill" style="--i:41"><img class="skill-logo" src="{{ '/assets/skills/jira.svg' | relative_url }}" alt="" width="16" height="16">Jira Service Desk</li>
+                </ul>
+            </div>
         </div>
     </section>
 

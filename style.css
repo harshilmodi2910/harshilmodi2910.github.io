@@ -468,6 +468,72 @@ a { color: inherit; }
 
 .cv-text strong { color: var(--color-text); font-weight: 600; }
 
+/* ---------- Skills: logo chips in groups (brought back from the original site) ---------- */
+.skill-group + .skill-group { margin-top: var(--s5); }
+.skill-group h3 {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.01em;
+  margin-bottom: var(--s3);
+}
+.skill-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.skill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.42rem 0.9rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(148deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.1);
+  transition: color var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+.skill:hover {
+  color: var(--color-accent);
+  border-color: rgba(139, 143, 248, 0.35);
+  background: linear-gradient(148deg, rgba(99, 102, 241, 0.16) 0%, rgba(99, 102, 241, 0.06) 100%);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.15), 0 0 16px rgba(99, 102, 241, 0.14);
+  transform: translateY(-2px);
+}
+[data-theme="light"] .skill {
+  border-color: rgba(0, 0, 0, 0.08);
+  background: linear-gradient(148deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.66) 100%);
+  box-shadow: inset 0 0.5px 0 #fff, 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+[data-theme="light"] .skill:hover {
+  border-color: rgba(79, 70, 229, 0.25);
+  background: linear-gradient(148deg, rgba(79, 70, 229, 0.1) 0%, rgba(79, 70, 229, 0.04) 100%);
+  box-shadow: inset 0 0.5px 0 #fff, 0 0 14px rgba(79, 70, 229, 0.1);
+}
+.skill-logo { width: 16px; height: 16px; object-fit: contain; flex: none; }
+/* logos drawn in dark colours (AWS, Django, Flask, MySQL, Bash) sit on a small white tile in dark mode */
+.skill-logo-tile { padding: 1px; border-radius: 3px; background: #fff; }
+[data-theme="light"] .skill-logo-tile { padding: 0; background: none; }
+.skill-icon { width: 16px; height: 16px; flex: none; color: var(--color-accent); }
+
+/* chips pop in one after another when the Skills section scrolls into view */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal .cv-block .skill { opacity: 0; transform: scale(0.85); }
+  .js-reveal .cv-block.in .skill {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), color var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
+    transition-delay: calc(var(--i) * 18ms), calc(var(--i) * 18ms), 0s, 0s, 0s, 0s;
+  }
+  .js-reveal .cv-block.in .skill:hover { transform: translateY(-2px); transition-delay: 0s; }
+}
+
 /* keep short codes like (CAE-CD) on one line */
 .nowrap { white-space: nowrap; }
 
