@@ -3,11 +3,24 @@ layout: default
 ribbons: true
 title: "Cybersecurity Analyst Portfolio"
 description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management, Nova Southeastern University) with hands-on experience in network monitoring, vulnerability scanning, SIEM detection, and GRC. CompTIA Security+ and AWS Cloud Practitioner."
+scripts: |
+  <script type="importmap">{"imports": {"three": "/assets/three/three.module.js"}}</script>
+  <script type="module">
+    // (plain paths: Jekyll does not run Liquid inside front matter; the site is served from the domain root)
+    // Load the 3D shield once the page is idle, so it never delays the page itself
+    const el = document.getElementById('shield-3d');
+    if (el) {
+      const start = () => import('/assets/js/shield3d.js')
+        .then((m) => m.mountShield(el, { shapes: '/assets/3d/cyber-security-shapes.json' }))
+        .catch(() => el.classList.add('is-failed'));
+      'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 300);
+    }
+  </script>
 ---
 
-<div class="cv">
-
+<div class="hero">
     <header class="intro">
+        <div class="intro-main">
         <img class="intro-photo" src="{{ '/photos/harshil.jpg' | relative_url }}" alt="Harshil Modi" width="120" height="120" loading="eager">
         <div>
             <h1 class="cv-name intro-name">Harshil <span class="ital">Modi</span></h1>
@@ -36,7 +49,14 @@ description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management,
                 </a>
             </div>
         </div>
+        </div>
+        <div class="intro-3d" id="shield-3d">
+            <p class="intro-3d-hint" aria-hidden="true"><span class="hint-mouse">Drag to spin · scroll to zoom</span><span class="hint-touch">Drag sideways to spin · pinch to zoom</span></p>
+        </div>
     </header>
+</div>
+
+<div class="cv cv-after-hero">
 
     <section class="cv-block" id="about" aria-labelledby="h-about">
         <h2 id="h-about">About</h2>
