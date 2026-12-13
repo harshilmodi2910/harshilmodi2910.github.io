@@ -46,64 +46,6 @@ description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management,
         </div>
     </section>
 
-    <section class="cv-block" id="experience" aria-labelledby="h-experience">
-        <h2 id="h-experience">Experience</h2>
-        <div class="cv-body">
-
-            <article class="cv-entry has-logo">
-                <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">W2W</span></div>
-                <div>
-                    <div class="cv-entry-head">
-                        <h3>Network Analyst</h3>
-                        <span class="cv-date">Apr 2024 – Jan 2025</span>
-                    </div>
-                    <p class="cv-org">Way to Web Pvt. Ltd · Ahmedabad, India</p>
-                    <ul class="cv-list">
-                        <li>Monitored traffic with Wireshark and tcpdump, triaging 200+ weekly firewall alerts to identify and contain suspicious activity</li>
-                        <li>Ran monthly Nmap and Nessus scans across 3 internal subnets (50+ endpoints), tracking remediation of unpatched systems</li>
-                        <li>Analyzed system, firewall, and server logs for unauthorized access and anomalies, mapping recurring activity to MITRE ATT&amp;CK</li>
-                        <li>Managed Active Directory accounts, ACLs, and least-privilege permissions for 50 employees; ran pre-deployment Burp Suite checks</li>
-                        <li>Automated network configuration backups in Python and resolved 15+ weekly Tier 1/2 tickets (DHCP, DNS, VPN) within SLA</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="cv-entry has-logo">
-                <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">W2W</span></div>
-                <div>
-                    <div class="cv-entry-head">
-                        <h3>Python Developer</h3>
-                        <span class="cv-date">Feb 2023 – Apr 2024</span>
-                    </div>
-                    <p class="cv-org">Way to Web Pvt. Ltd · Ahmedabad, India</p>
-                    <ul class="cv-list">
-                        <li>Built backend architecture and RESTful APIs for 4 client web apps in Python, Django, and Flask with input sanitization and secure data handling</li>
-                        <li>Inspected HTTP request/response flows with Wireshark during API integration to validate secure data transmission</li>
-                        <li>Designed and optimized schemas across MySQL, PostgreSQL, and MongoDB with indexed queries for integrity and speed</li>
-                        <li>Diagnosed and fixed 5–10 software and deployment bugs weekly in an agile workflow</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="cv-entry has-logo">
-                <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">MPP</span></div>
-                <div>
-                    <div class="cv-entry-head">
-                        <h3>IT Support Intern</h3>
-                        <span class="cv-date">Mar 2022 – Jan 2023</span>
-                    </div>
-                    <p class="cv-org">Matangi Printing Press Pvt. Ltd. · Ahmedabad, India</p>
-                    <ul class="cv-list">
-                        <li>Deployed workstations, network printers, and baseline firewall/router settings; applied OS patches and security hotfixes</li>
-                        <li>Administered user accounts, permissions, and secure email configuration in Microsoft 365</li>
-                        <li>Provided helpdesk support for hardware, software, and LAN issues, and kept IT asset inventory and license records current</li>
-                    </ul>
-                </div>
-            </article>
-
-        </div>
-    </section>
-
     <section class="cv-block" id="projects" aria-labelledby="h-projects">
         <h2 id="h-projects">Projects</h2>
         <div class="cv-body">
@@ -189,6 +131,64 @@ description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management,
                     <p class="cv-org">Cyberbit Cyber Range</p>
                 </div>
             </article>
+        </div>
+    </section>
+
+    <section class="cv-block" id="experience" aria-labelledby="h-experience">
+        <h2 id="h-experience">Experience</h2>
+        <div class="cv-body">
+
+            <article class="cv-entry has-logo">
+                <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">W2W</span></div>
+                <div>
+                    <div class="cv-entry-head">
+                        <h3>Network Analyst</h3>
+                        <span class="cv-date">Apr 2024 – Jan 2025</span>
+                    </div>
+                    <p class="cv-org">Way to Web Pvt. Ltd · Ahmedabad, India</p>
+                    <ul class="cv-list">
+                        <li>Monitored traffic with Wireshark and tcpdump, triaging 200+ weekly firewall alerts to identify and contain suspicious activity</li>
+                        <li>Ran monthly Nmap and Nessus scans across 3 internal subnets (50+ endpoints), tracking remediation of unpatched systems</li>
+                        <li>Analyzed system, firewall, and server logs for unauthorized access and anomalies, mapping recurring activity to MITRE ATT&amp;CK</li>
+                        <li>Managed Active Directory accounts, ACLs, and least-privilege permissions for 50 employees; ran pre-deployment Burp Suite checks</li>
+                        <li>Automated network configuration backups in Python and resolved 15+ weekly Tier 1/2 tickets (DHCP, DNS, VPN) within SLA</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="cv-entry has-logo">
+                <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">W2W</span></div>
+                <div>
+                    <div class="cv-entry-head">
+                        <h3>Python Developer</h3>
+                        <span class="cv-date">Feb 2023 – Apr 2024</span>
+                    </div>
+                    <p class="cv-org">Way to Web Pvt. Ltd · Ahmedabad, India</p>
+                    <ul class="cv-list">
+                        <li>Built backend architecture and RESTful APIs for 4 client web apps in Python, Django, and Flask with input sanitization and secure data handling</li>
+                        <li>Inspected HTTP request/response flows with Wireshark during API integration to validate secure data transmission</li>
+                        <li>Designed and optimized schemas across MySQL, PostgreSQL, and MongoDB with indexed queries for integrity and speed</li>
+                        <li>Diagnosed and fixed 5–10 software and deployment bugs weekly in an agile workflow</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="cv-entry has-logo">
+                <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">MPP</span></div>
+                <div>
+                    <div class="cv-entry-head">
+                        <h3>IT Support Intern</h3>
+                        <span class="cv-date">Mar 2022 – Jan 2023</span>
+                    </div>
+                    <p class="cv-org">Matangi Printing Press Pvt. Ltd. · Ahmedabad, India</p>
+                    <ul class="cv-list">
+                        <li>Deployed workstations, network printers, and baseline firewall/router settings; applied OS patches and security hotfixes</li>
+                        <li>Administered user accounts, permissions, and secure email configuration in Microsoft 365</li>
+                        <li>Provided helpdesk support for hardware, software, and LAN issues, and kept IT asset inventory and license records current</li>
+                    </ul>
+                </div>
+            </article>
+
         </div>
     </section>
 
