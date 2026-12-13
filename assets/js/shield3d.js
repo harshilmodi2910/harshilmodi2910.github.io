@@ -1,4 +1,4 @@
-// 3D shield for the home page intro and the /3d/ page, drawn with three.js.
+// 3D shield for the page loader and the /3d/ page, drawn with three.js.
 // Drag to spin; on hover it leans toward the pointer. No zoom.
 //
 // The model is built in the browser: the icon's outlines (traced from
@@ -30,6 +30,7 @@ const FINISH = {
 
 export function mountShield(el, opts = {}) {
     const full = !!opts.trapScroll; // the /3d/ page: model fills the screen, every gesture drives it
+    const loaderSpin = !!opts.spin;  // the page loader: turns steadily, like a loading ring
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const coarse = window.matchMedia('(pointer: coarse)').matches;
 
@@ -270,7 +271,10 @@ uniform float uHover;`)
         if (dragId === null) {
             rotY += velY; rotX += velX;
             velY *= 0.94; velX *= 0.94;
-            if (!reduce && performance.now() - lastMove > 2500) {
+            if (loaderSpin && !reduce) {
+                rotY += dt * 2.4;
+                rotX += (0 - rotX) * 0.05;
+            } else if (!reduce && performance.now() - lastMove > 2500) {
                 const sway = Math.sin(t * 0.45) * 0.55;
                 rotY += (sway - rotY) * 0.02;
                 rotX += (0 - rotX) * 0.03;
@@ -305,4 +309,14 @@ uniform float uHover;`)
         camera.lookAt(0, 0, 0);
         renderer.render(scene, camera);
     });
+
+    // stop drawing and hand the GPU memory back (used when the page loader closes)
+    return {
+        dispose() {
+            renderer.setAnimationLoop(null);
+            renderer.dispose();
+            renderer.forceContextLoss();
+            canvas.remove();
+        },
+    };
 }

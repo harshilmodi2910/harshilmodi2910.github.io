@@ -1,42 +1,73 @@
 ---
 layout: default
 ribbons: true
+loader: true
 title: "Cybersecurity Analyst Portfolio"
 description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management, Nova Southeastern University) with hands-on experience in network monitoring, vulnerability scanning, SIEM detection, and GRC. CompTIA Security+ and AWS Cloud Practitioner."
 scripts: |
   <script type="importmap">{"imports": {"three": "/assets/three/three.module.js"}}</script>
   <script type="module">
     // (plain paths: Jekyll does not run Liquid inside front matter; the site is served from the domain root)
-    // Load the 3D shield once the page is idle, so it never delays the page itself
-    const el = document.getElementById('shield-3d');
-    if (el) {
-      const start = () => import('/assets/js/shield3d.js?v=14')
-        .then((m) => m.mountShield(el, { shapes: '/assets/3d/cyber-security-shapes.json' }))
-        .catch(() => el.classList.add('is-failed'));
-      'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 300);
-    }
+    // The page loader: the 3D shield turns while the page loads (assets/js/loader.js closes it)
+    // A static import, so the page's load event waits for three.js and the shield is
+    // ready to turn as soon as the page is
+    import { mountShield } from '/assets/js/shield3d.js?v=16';
+    const el = document.getElementById('loader-shield');
+    if (el) el._shield = mountShield(el, { shapes: '/assets/3d/cyber-security-shapes.json', spin: true, label: 'Loading' });
   </script>
-  <script src="/assets/js/binary-field.js?v=2" defer></script>
+  <script src="/assets/js/binary-field.js?v=3" defer></script>
+  <script src="/assets/js/terminal.js?v=2" defer></script>
 ---
 
 <div class="hero">
     <header class="intro">
         <div class="intro-main">
         <div class="photo-blob">
-            <svg class="photo-blob-defs" width="0" height="0" aria-hidden="true" focusable="false">
-                <clipPath id="photo-blob-clip" clipPathUnits="objectBoundingBox">
-                    <path d="M0.5 0C0.597 0 0.712 0.125 0.791 0.209C0.871 0.292 0.981 0.405 0.978 0.5C0.975 0.595 0.855 0.692 0.776 0.776C0.696 0.859 0.597 0.995 0.5 1C0.403 1.005 0.269 0.89 0.193 0.807C0.117 0.724 0.041 0.6 0.044 0.5C0.047 0.4 0.133 0.292 0.209 0.209C0.285 0.125 0.403 0 0.5 0Z">
-                        <animate attributeName="d" dur="11s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" values="M0.5 0C0.597 0 0.712 0.125 0.791 0.209C0.871 0.292 0.981 0.405 0.978 0.5C0.975 0.595 0.855 0.692 0.776 0.776C0.696 0.859 0.597 0.995 0.5 1C0.403 1.005 0.269 0.89 0.193 0.807C0.117 0.724 0.041 0.6 0.044 0.5C0.047 0.4 0.133 0.292 0.209 0.209C0.285 0.125 0.403 0 0.5 0Z;M0.552 0.069C0.667 0.08 0.837 0.112 0.893 0.191C0.949 0.271 0.904 0.433 0.887 0.547C0.871 0.661 0.868 0.816 0.795 0.876C0.722 0.936 0.565 0.92 0.451 0.909C0.336 0.898 0.167 0.885 0.107 0.809C0.047 0.732 0.075 0.565 0.091 0.451C0.107 0.337 0.128 0.188 0.205 0.124C0.282 0.06 0.437 0.058 0.552 0.069Z;M0.618 0.037C0.707 0.06 0.774 0.203 0.835 0.301C0.896 0.399 1.002 0.525 0.984 0.624C0.967 0.722 0.829 0.85 0.733 0.892C0.636 0.935 0.511 0.903 0.404 0.878C0.296 0.853 0.154 0.827 0.089 0.744C0.024 0.66 -0.02 0.473 0.016 0.376C0.051 0.28 0.201 0.221 0.301 0.165C0.401 0.108 0.529 0.014 0.618 0.037Z;M0.525 0.089C0.64 0.098 0.79 0.11 0.858 0.183C0.926 0.256 0.938 0.411 0.933 0.526C0.929 0.641 0.908 0.803 0.832 0.874C0.755 0.946 0.577 0.974 0.473 0.955C0.369 0.936 0.283 0.839 0.208 0.759C0.133 0.678 0.03 0.577 0.023 0.471C0.016 0.366 0.085 0.19 0.168 0.126C0.252 0.062 0.41 0.079 0.525 0.089Z;M0.5 0C0.597 0 0.712 0.125 0.791 0.209C0.871 0.292 0.981 0.405 0.978 0.5C0.975 0.595 0.855 0.692 0.776 0.776C0.696 0.859 0.597 0.995 0.5 1C0.403 1.005 0.269 0.89 0.193 0.807C0.117 0.724 0.041 0.6 0.044 0.5C0.047 0.4 0.133 0.292 0.209 0.209C0.285 0.125 0.403 0 0.5 0Z"/>
+            <!-- A violet organic shape morphs slowly behind the portrait. The portrait is
+                 clipped only below the shape's middle, so the head rises above the shape
+                 and the cut-out's bottom edge follows its curve. One SVG, one timeline. -->
+            <svg class="intro-photo photo-frame" viewBox="0 0 100 100" role="img" aria-label="Harshil Modi">
+                <defs>
+                    <path id="photo-blob-shape" d="M50 21C59.72 20.94 72.93 24.16 79.34 30.66C85.76 37.16 88.79 50.51 88.5 60C88.21 69.49 83.99 80.99 77.58 87.58C71.16 94.16 59.37 99.32 50 99.5C40.63 99.68 27.7 95.22 21.36 88.64C15.03 82.05 12.06 69.6 12 60C11.94 50.4 14.68 37.51 21.01 31.01C27.34 24.51 40.28 21.06 50 21Z">
+                        <animate attributeName="d" dur="16s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" values="M50 21C59.72 20.94 72.93 24.16 79.34 30.66C85.76 37.16 88.79 50.51 88.5 60C88.21 69.49 83.99 80.99 77.58 87.58C71.16 94.16 59.37 99.32 50 99.5C40.63 99.68 27.7 95.22 21.36 88.64C15.03 82.05 12.06 69.6 12 60C11.94 50.4 14.68 37.51 21.01 31.01C27.34 24.51 40.28 21.06 50 21Z;M52.12 19.56C61.36 19.98 72.97 26.48 79.35 33.57C85.74 40.66 91.1 53.01 90.44 62.12C89.79 71.23 82.5 82.18 75.43 88.24C68.35 94.29 57.36 98.53 47.99 98.45C38.61 98.37 25.4 94.52 19.16 87.77C12.92 81.02 9.76 67.39 10.55 57.93C11.34 48.47 16.98 37.41 23.9 31.02C30.83 24.62 42.88 19.13 52.12 19.56Z;M48.67 22.02C58.21 21.57 71.24 23.91 77.96 30.01C84.68 36.12 88.7 49.04 88.98 58.64C89.25 68.24 85.89 80.81 79.62 87.62C73.35 94.43 60.69 99.39 51.38 99.48C42.07 99.57 30.8 94.5 23.74 88.16C16.68 81.82 9.52 70.67 9.02 61.43C8.53 52.19 14.14 39.29 20.75 32.72C27.35 26.15 39.14 22.47 48.67 22.02Z;M51.4 20.02C60.81 20.71 71.48 26.84 78.16 33.74C84.84 40.65 91.73 52.32 91.47 61.45C91.21 70.58 83.73 82.43 76.6 88.52C69.46 94.61 57.98 98.18 48.67 97.98C39.37 97.77 27.02 93.84 20.75 87.28C14.47 80.72 10.87 68.24 11.02 58.64C11.18 49.03 14.97 36.08 21.7 29.65C28.43 23.21 41.99 19.34 51.4 20.02Z;M50 21C59.72 20.94 72.93 24.16 79.34 30.66C85.76 37.16 88.79 50.51 88.5 60C88.21 69.49 83.99 80.99 77.58 87.58C71.16 94.16 59.37 99.32 50 99.5C40.63 99.68 27.7 95.22 21.36 88.64C15.03 82.05 12.06 69.6 12 60C11.94 50.4 14.68 37.51 21.01 31.01C27.34 24.51 40.28 21.06 50 21Z"/>
                     </path>
-                </clipPath>
+                    <linearGradient id="photo-blob-fill" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" class="photo-blob-stop-a"/>
+                        <stop offset="1" class="photo-blob-stop-b"/>
+                    </linearGradient>
+                    <filter id="photo-blob-blur" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="5"/>
+                    </filter>
+                    <clipPath id="photo-portrait-clip" clipPathUnits="userSpaceOnUse">
+                        <rect x="-10" y="-10" width="120" height="70"/>
+                        <use href="#photo-blob-shape"/>
+                    </clipPath>
+                </defs>
+                <use href="#photo-blob-shape" class="photo-blob-glow" filter="url(#photo-blob-blur)"/>
+                <use href="#photo-blob-shape" class="photo-blob-shape" fill="url(#photo-blob-fill)"/>
+                <image href="{{ '/photos/harshil-portrait.webp' | relative_url }}?v=3" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet" clip-path="url(#photo-portrait-clip)"/>
             </svg>
-            <img class="intro-photo" src="{{ '/photos/harshil.jpg' | relative_url }}" alt="Harshil Modi" width="371" height="371" loading="eager">
         </div>
         <div class="intro-text">
-            <h1 class="cv-name intro-name">Harshil <span class="ital">Modi</span></h1>
-            <p class="cv-role"><span class="sr-only">Cybersecurity Analyst</span><span class="role-glitch" aria-hidden="true">Cybersecurity Analyst</span> <span class="nowrap"><span class="cv-role-sep" aria-hidden="true">|</span><span class="sr-only">,</span> SOC &amp; GRC</span></p>
-            <p class="intro-line">I build small security tools in Python, run a home SOC lab on Wazuh, and recently finished my M.S. in Cybersecurity Management at NSU.</p>
-            <p class="intro-meta"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Chantilly, VA<br>Open to SOC, GRC, and security analyst roles (DMV or relocation)</span></p>
+            <div class="term" id="intro-term">
+                <div class="term-bar" aria-hidden="true">
+                    <span class="term-dots"><i></i><i></i><i></i></span>
+                    <span class="term-title">harshil@soc-lab: ~</span>
+                    <span class="term-status"><i></i>secure session</span>
+                </div>
+                <div class="term-body">
+                    <p class="term-line term-in" aria-hidden="true"><span class="term-prompt"><span class="term-user">harshil@soc-lab</span>:<span class="term-path">~</span>$</span> <span class="term-cmd">whoami</span></p>
+                    <h1 class="term-line cv-name intro-name">Harshil <span class="ital">Modi</span></h1>
+                    <p class="term-line term-in" aria-hidden="true"><span class="term-prompt"><span class="term-user">harshil@soc-lab</span>:<span class="term-path">~</span>$</span> <span class="term-cmd">cat role.txt</span></p>
+                    <p class="term-line cv-role"><span class="sr-only">Cybersecurity Analyst</span><span class="role-glitch" aria-hidden="true">Cybersecurity Analyst</span> <span class="nowrap"><span class="cv-role-sep" aria-hidden="true">|</span><span class="sr-only">,</span> SOC &amp; GRC</span></p>
+                    <p class="term-line term-in" aria-hidden="true"><span class="term-prompt"><span class="term-user">harshil@soc-lab</span>:<span class="term-path">~</span>$</span> <span class="term-cmd">cat about.txt</span></p>
+                    <p class="term-line intro-line">I build small security tools in Python, run a home SOC lab on Wazuh, and recently finished my M.S. in Cybersecurity Management at NSU.</p>
+                    <p class="term-line term-in" aria-hidden="true"><span class="term-prompt"><span class="term-user">harshil@soc-lab</span>:<span class="term-path">~</span>$</span> <span class="term-cmd">./status --all</span></p>
+                    <p class="term-line intro-meta"><span class="term-ok" aria-hidden="true">[+]</span><span>Chantilly, VA</span></p>
+                    <p class="term-line intro-meta"><span class="term-ok" aria-hidden="true">[+]</span><span>Open to SOC, GRC, and security analyst roles (DMV or relocation)</span></p>
+                    <p class="term-line term-in term-last" aria-hidden="true"><span class="term-prompt"><span class="term-user">harshil@soc-lab</span>:<span class="term-path">~</span>$</span> <span class="term-caret"></span></p>
+                </div>
+            </div>
             <div class="intro-links">
                 <a class="cv-btn cv-btn-solid" href="{{ '/resume/' | relative_url }}">Resume</a>
                 <a class="cv-btn" href="{{ '/Harshil_Modi_Resume.pdf' | relative_url }}" download>Download PDF</a>
@@ -60,7 +91,6 @@ scripts: |
             </div>
         </div>
         </div>
-        <div class="intro-3d" id="shield-3d"></div>
     </header>
 </div>
 

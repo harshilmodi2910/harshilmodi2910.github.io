@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,11 +39,12 @@
     <!-- Theme before first paint, so there is no flash of the wrong theme -->
     <script>
         (function () {
-            var t = 'dark';
-            try { t = localStorage.getItem('portfolio-theme') || 'dark'; } catch (e) {}
+            var t = 'light'; // light is the default; a visitor's own choice is remembered
+            try { t = localStorage.getItem('portfolio-theme') || 'light'; } catch (e) {}
             document.documentElement.setAttribute('data-theme', t);
         })();
     </script>
+    {% if page.loader %}<script>document.documentElement.classList.add('is-loading');</script>{% endif %}
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,11 +52,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=67">
+    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=76">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32.png' | relative_url }}" />
-    <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32.png' | relative_url }}?v=2" />
+    <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}?v=2" />
     <meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f2f2f0" media="(prefers-color-scheme: light)">
 
@@ -98,13 +99,19 @@
     {% if page.head %}{{ page.head }}{% endif %}
 </head>
 <body>
+    {% if page.loader %}
+    <div class="page-loader" aria-hidden="true">
+        <div class="intro-3d loader-shield" id="loader-shield"></div>
+        <p class="loader-text"><span class="loader-prompt">$</span> establishing secure session<span class="loader-dots"></span></p>
+    </div>
+    {% endif %}
     <a class="skip-link" href="#main">Skip to content</a>
 
     <nav class="navbar" aria-label="Main">
         <div class="scroll-progress" aria-hidden="true"></div>
         <div class="scroll-head" aria-hidden="true"></div>
         <div class="nav-container">
-            <a class="nav-logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo/hm-logo-160.png' | relative_url }}" alt="" width="40" height="40"><span>Harshil Modi</span></a>
+            <a class="nav-logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo/hm-shield-160.png' | relative_url }}" alt="" width="40" height="40"><span>Harshil Modi</span></a>
             <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
@@ -133,7 +140,7 @@
         <div class="footer-inner">
             <div class="footer-brand">
                 <a class="footer-logo" href="{{ '/' | relative_url }}">
-                    <img src="{{ '/assets/logo/hm-logo-160.png' | relative_url }}" alt="" width="36" height="36">
+                    <img src="{{ '/assets/logo/hm-shield-160.png' | relative_url }}" alt="" width="36" height="36">
                     <span>Harshil Modi</span>
                 </a>
                 <ul class="footer-social">
@@ -173,7 +180,8 @@
         });
     </script>
     {% endif %}
-    <script src="{{ '/script.js' | relative_url }}?v=9" defer></script>
+    {% if page.loader %}<script src="{{ '/assets/js/loader.js' | relative_url }}?v=1" defer></script>{% endif %}
+    <script src="{{ '/script.js' | relative_url }}?v=11" defer></script>
     {% if page.scripts %}{{ page.scripts }}{% endif %}
 </body>
 </html>

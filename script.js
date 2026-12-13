@@ -110,6 +110,8 @@
             role.appendChild(document.createTextNode(text.slice(at + 1)));
         };
         var flip = function () {
+            // wait until the intro terminal has typed this line out
+            if (role.closest('.is-pending, .is-typing')) { setTimeout(flip, 300); return; }
             var at;
             do { at = spots[Math.floor(Math.random() * spots.length)]; } while (at === last);
             last = at;
@@ -137,8 +139,8 @@
             toast.timer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
         }).catch(function () {});
     });
-    // Photo blob: hold the shape still for visitors who ask for reduced motion
-    var blob = document.querySelector('.photo-blob-defs');
+    // Photo frame: hold the shape (and its outline) still for visitors who ask for reduced motion
+    var blob = document.querySelector('.photo-frame');
     if (blob && window.matchMedia('(prefers-reduced-motion: reduce)').matches && blob.pauseAnimations) {
         blob.pauseAnimations();
     }
