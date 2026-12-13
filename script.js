@@ -31,6 +31,21 @@
         });
     }
 
+    // Top progress line follows the scroll position (0 at the top, 1 at the bottom).
+    var bar = document.querySelector('.scroll-progress');
+    if (bar) {
+        var ticking = false;
+        var update = function () {
+            var max = root.scrollHeight - window.innerHeight;
+            bar.style.setProperty('--scroll', max > 0 ? Math.min(1, window.scrollY / max) : 0);
+            ticking = false;
+        };
+        var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        update();
+    }
+
     // Sections fade up once as they scroll into view. Skipped for reduced motion,
     // and a timer reveals everything anyway so nothing can stay hidden.
     var blocks = document.querySelectorAll('.cv-block');
