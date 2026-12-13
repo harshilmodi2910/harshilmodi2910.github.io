@@ -50,9 +50,7 @@ scripts: |
             </div>
         </div>
         </div>
-        <div class="intro-3d" id="shield-3d">
-            <p class="intro-3d-hint" aria-hidden="true"><span class="hint-mouse">Drag to spin · scroll to zoom</span><span class="hint-touch">Drag sideways to spin · pinch to zoom</span></p>
-        </div>
+        <div class="intro-3d" id="shield-3d"></div>
     </header>
 </div>
 

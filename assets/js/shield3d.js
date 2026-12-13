@@ -1,21 +1,23 @@
 // 3D shield for the home page intro and the /3d/ page, drawn with three.js.
-// Drag to spin, scroll (or pinch) to zoom, gentle tilt toward the pointer on hover.
+// Drag to spin; on hover it leans toward the pointer. No zoom.
 //
 // The model is built in the browser: the icon's outlines (traced from
 // cyber-security.png into assets/3d/cyber-security-shapes.json) are extruded into
 // a solid, bevelled shield. That is about 11 KB instead of a multi-megabyte GLB.
 //
-// In the intro (trapScroll: false) the wheel only zooms while there is room to
-// zoom; at the far limit, scrolling down moves the page as usual, so the hero
-// never traps the page. On touch screens a sideways drag spins the model and an
-// up/down drag still scrolls the page.
+// Colour: a gradient in one family (indigo, violet, blue) that is worked out per
+// pixel from the direction each surface faces and from the model's rotation, so
+// the colours flow across the shield as it turns or leans. Lighter tints in the
+// dark theme, deeper shades in the light theme.
 import * as THREE from 'three';
 
-const TOP = new THREE.Color('#22d3ee');    // cyan, from the HM logo
-const BOTTOM = new THREE.Color('#00f5a0'); // mint green, from the HM logo
+const PALETTES = {
+    dark: ['#818cf8', '#a78bfa', '#60a5fa'],  // indigo 400, violet 400, blue 400
+    light: ['#4f46e5', '#7c3aed', '#2563eb'], // indigo 600, violet 600, blue 600
+};
 
 export function mountShield(el, opts = {}) {
-    const trapScroll = !!opts.trapScroll;
+    const full = !!opts.trapScroll; // the /3d/ page: model fills the screen, every gesture drives it
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const coarse = window.matchMedia('(pointer: coarse)').matches;
 
@@ -44,30 +46,54 @@ export function mountShield(el, opts = {}) {
     const float = new THREE.Group();
     scene.add(pivot); pivot.add(tilt); tilt.add(float);
 
-    scene.add(new THREE.HemisphereLight(0xbfefff, 0x0b1020, 1.1));
-    const key = new THREE.DirectionalLight(0xffffff, 1.6);
+    scene.add(new THREE.HemisphereLight(0xeef0ff, 0x10102a, 1.1));
+    const key = new THREE.DirectionalLight(0xffffff, 1.5);
     key.position.set(2, 3, 4);
     scene.add(key);
-    const rimA = new THREE.PointLight(0x22d3ee, 18, 12);
+    const rimA = new THREE.PointLight(0x818cf8, 16, 12);
     rimA.position.set(-2.5, 1.5, 1.5);
-    const rimB = new THREE.PointLight(0x8b5cf6, 14, 12);
+    const rimB = new THREE.PointLight(0xa78bfa, 14, 12);
     rimB.position.set(2.5, -1.5, 1.2);
     scene.add(rimA, rimB);
 
-    // Gradient colour per vertex; the emissive glow follows the same gradient.
+    // ---------- colour-shifting material ----------
+    const uniforms = {
+        uC0: { value: new THREE.Color() },
+        uC1: { value: new THREE.Color() },
+        uC2: { value: new THREE.Color() },
+        uShift: { value: 0 },
+    };
     const material = new THREE.MeshStandardMaterial({
-        vertexColors: true,
-        metalness: 0.45,
-        roughness: 0.3,
+        metalness: 0.4,
+        roughness: 0.32,
         emissive: 0xffffff,
-        emissiveIntensity: 0.32,
+        emissiveIntensity: 0.3,
         side: THREE.DoubleSide,
     });
     material.onBeforeCompile = (shader) => {
-        shader.fragmentShader = shader.fragmentShader.replace(
-            '#include <emissivemap_fragment>',
-            '#include <emissivemap_fragment>\n\ttotalEmissiveRadiance *= vColor.rgb;'
-        );
+        Object.assign(shader.uniforms, uniforms);
+        shader.vertexShader = shader.vertexShader
+            .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;\nvarying vec3 vWNorm;')
+            .replace('#include <project_vertex>', '#include <project_vertex>\n\tvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\n\tvWNorm = normalize(mat3(modelMatrix) * objectNormal);');
+        shader.fragmentShader = shader.fragmentShader
+            .replace('#include <common>', `#include <common>
+varying vec3 vWPos;
+varying vec3 vWNorm;
+uniform vec3 uC0;
+uniform vec3 uC1;
+uniform vec3 uC2;
+uniform float uShift;
+vec3 shieldPalette(float t) {
+    t = fract(t) * 3.0;
+    if (t < 1.0) return mix(uC0, uC1, smoothstep(0.0, 1.0, t));
+    if (t < 2.0) return mix(uC1, uC2, smoothstep(0.0, 1.0, t - 1.0));
+    return mix(uC2, uC0, smoothstep(0.0, 1.0, t - 2.0));
+}`)
+            .replace('#include <color_fragment>', `#include <color_fragment>
+	vec3 wn = normalize(vWNorm);
+	float g = 0.22 * vWPos.y + 0.12 * vWPos.x + 0.28 * wn.x - 0.18 * wn.y + uShift;
+	diffuseColor.rgb = shieldPalette(g);`)
+            .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n\ttotalEmissiveRadiance *= diffuseColor.rgb;');
     };
 
     // Network "nodes" drifting around the shield
@@ -76,32 +102,32 @@ export function mountShield(el, opts = {}) {
     for (let i = 0; i < COUNT; i++) {
         const r = 1.35 + Math.random() * 0.55;
         const a = Math.random() * Math.PI * 2;
-        const y = (Math.random() - 0.5) * 2.0;
         base[i * 3] = Math.cos(a) * r;
-        base[i * 3 + 1] = y;
+        base[i * 3 + 1] = (Math.random() - 0.5) * 2.0;
         base[i * 3 + 2] = Math.sin(a) * r * 0.55;
     }
     const pGeo = new THREE.BufferGeometry();
     pGeo.setAttribute('position', new THREE.BufferAttribute(base.slice(), 3));
-    const pMat = new THREE.PointsMaterial({ size: 0.03, color: 0x22d3ee, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending });
-    const points = new THREE.Points(pGeo, pMat);
-    scene.add(points);
+    const pMat = new THREE.PointsMaterial({ size: 0.03, transparent: true, opacity: 0.7, depthWrite: false });
+    scene.add(new THREE.Points(pGeo, pMat));
 
+    let baseGlow = 0.3;
     function applyTheme() {
         const light = document.documentElement.getAttribute('data-theme') === 'light';
-        material.emissiveIntensity = light ? 0.12 : 0.32;
-        material.metalness = light ? 0.25 : 0.45;
-        pMat.color.set(light ? 0x0891b2 : 0x22d3ee);
+        const p = light ? PALETTES.light : PALETTES.dark;
+        uniforms.uC0.value.set(p[0]);
+        uniforms.uC1.value.set(p[1]);
+        uniforms.uC2.value.set(p[2]);
+        baseGlow = light ? 0.14 : 0.3;
+        material.metalness = light ? 0.25 : 0.4;
+        pMat.color.set(light ? 0x6366f1 : 0xa5b4fc);
         pMat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
         pMat.needsUpdate = true;
-        baseGlow = material.emissiveIntensity;
     }
-    let baseGlow = 0.32;
     applyTheme();
     new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-    // Camera distance limits are set once the model size is known
-    let dist = 6, target = 6, minD = 3, maxD = 7, aspectK = 1;
+    let dist = 6, aspectK = 1;
 
     fetch(opts.shapes)
         .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -121,17 +147,6 @@ export function mountShield(el, opts = {}) {
             geo.computeBoundingBox();
             const bb = geo.boundingBox;
 
-            // gradient colour from bottom (mint) to top (cyan)
-            const pos = geo.attributes.position;
-            const col = new Float32Array(pos.count * 3);
-            const tmp = new THREE.Color();
-            for (let i = 0; i < pos.count; i++) {
-                const t = (pos.getY(i) - bb.min.y) / (bb.max.y - bb.min.y || 1);
-                tmp.copy(BOTTOM).lerp(TOP, t);
-                col[i * 3] = tmp.r; col[i * 3 + 1] = tmp.g; col[i * 3 + 2] = tmp.b;
-            }
-            geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-
             const mesh = new THREE.Mesh(geo, material);
             const size = bb.getSize(new THREE.Vector3());
             const centre = bb.getCenter(new THREE.Vector3());
@@ -141,37 +156,25 @@ export function mountShield(el, opts = {}) {
             float.add(mesh);
 
             const fit = 1.1 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-            maxD = fit * (trapScroll ? 1.9 : 1.32);
-            minD = fit * (trapScroll ? 0.6 : 0.85);
-            dist = target = trapScroll ? fit * 1.12 : maxD;
+            dist = fit * (full ? 1.12 : 1.32);
             resize();
             el.classList.add('is-ready');
         })
         .catch(() => el.classList.add('is-failed'));
 
-    // ---------- controls ----------
+    // ---------- drag to spin ----------
     let rotY = 0, rotX = 0, velY = 0, velX = 0, lastMove = 0;
-    let hovering = false, hoverAmt = 0, px = 0, py = 0;
-    const pointers = new Map();
-    let pinchStart = 0, pinchDist = 0, dragging = false, interacted = false;
+    let hovering = false, hoverAmt = 0, px = 0, py = 0, dragId = null, lastX = 0, lastY = 0;
 
     // in the intro an up/down swipe still scrolls the page; on the full-screen page every gesture drives the model
-    canvas.style.touchAction = trapScroll ? 'none' : 'pan-y';
+    canvas.style.touchAction = full ? 'none' : 'pan-y';
     canvas.style.cursor = 'grab';
 
-    function markInteracted() {
-        if (!interacted) { interacted = true; el.classList.add('is-touched'); }
-    }
-
     canvas.addEventListener('pointerdown', (e) => {
-        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (dragId !== null) return;
+        dragId = e.pointerId;
+        lastX = e.clientX; lastY = e.clientY;
         canvas.setPointerCapture(e.pointerId);
-        if (pointers.size === 2) {
-            const [a, b] = [...pointers.values()];
-            pinchStart = Math.hypot(a.x - b.x, a.y - b.y);
-            pinchDist = target;
-        }
-        dragging = true;
         canvas.style.cursor = 'grabbing';
         velX = velY = 0;
     });
@@ -179,43 +182,25 @@ export function mountShield(el, opts = {}) {
         const r = canvas.getBoundingClientRect();
         px = ((e.clientX - r.left) / r.width) * 2 - 1;
         py = ((e.clientY - r.top) / r.height) * 2 - 1;
-        const p = pointers.get(e.pointerId);
-        if (!p) return;
-        if (pointers.size === 2) {
-            p.x = e.clientX; p.y = e.clientY;
-            const [a, b] = [...pointers.values()];
-            const d = Math.hypot(a.x - b.x, a.y - b.y);
-            if (pinchStart > 0) target = THREE.MathUtils.clamp(pinchDist * (pinchStart / d), minD, maxD);
-            markInteracted();
-            return;
-        }
-        const dx = e.clientX - p.x, dy = e.clientY - p.y;
-        p.x = e.clientX; p.y = e.clientY;
+        if (e.pointerId !== dragId) return;
+        const dx = e.clientX - lastX, dy = e.clientY - lastY;
+        lastX = e.clientX; lastY = e.clientY;
         velY = dx * 0.008;
         velX = dy * 0.006;
         rotY += velY;
         rotX = THREE.MathUtils.clamp(rotX + velX, -0.7, 0.7);
         lastMove = performance.now();
-        markInteracted();
     });
     function release(e) {
-        pointers.delete(e.pointerId);
-        if (pointers.size < 2) pinchStart = 0;
-        if (pointers.size === 0) { dragging = false; canvas.style.cursor = 'grab'; lastMove = performance.now(); }
+        if (e.pointerId !== dragId) return;
+        dragId = null;
+        canvas.style.cursor = 'grab';
+        lastMove = performance.now();
     }
     canvas.addEventListener('pointerup', release);
     canvas.addEventListener('pointercancel', release);
     canvas.addEventListener('pointerenter', () => { hovering = true; });
     canvas.addEventListener('pointerleave', () => { hovering = false; px = py = 0; });
-
-    canvas.addEventListener('wheel', (e) => {
-        const zoomingIn = e.deltaY < 0;
-        const room = zoomingIn ? target > minD + 0.01 : target < maxD - 0.01;
-        if (!trapScroll && !room) return; // at the limit: let the page scroll
-        e.preventDefault();
-        target = THREE.MathUtils.clamp(target * Math.exp(e.deltaY * 0.0012), minD, maxD);
-        markInteracted();
-    }, { passive: false });
 
     // ---------- sizing, visibility, loop ----------
     function resize() {
@@ -242,11 +227,10 @@ export function mountShield(el, opts = {}) {
         if (!reduce) t += dt;
 
         // inertia after a drag, then ease back into a slow sway when idle
-        if (!dragging) {
+        if (dragId === null) {
             rotY += velY; rotX += velX;
             velY *= 0.94; velX *= 0.94;
-            const idle = performance.now() - lastMove > 2500;
-            if (idle && !reduce) {
+            if (!reduce && performance.now() - lastMove > 2500) {
                 const sway = Math.sin(t * 0.45) * 0.55;
                 rotY += (sway - rotY) * 0.02;
                 rotX += (0 - rotX) * 0.03;
@@ -256,12 +240,15 @@ export function mountShield(el, opts = {}) {
         pivot.rotation.set(rotX, rotY, 0);
 
         // hover: lean toward the pointer, glow a little brighter, nodes speed up
-        hoverAmt += ((hovering && !dragging ? 1 : 0) - hoverAmt) * 0.08;
+        hoverAmt += ((hovering && dragId === null ? 1 : 0) - hoverAmt) * 0.08;
         tilt.rotation.y += (px * 0.35 * hoverAmt - tilt.rotation.y) * 0.08;
         tilt.rotation.x += (py * 0.25 * hoverAmt - tilt.rotation.x) * 0.08;
         tilt.scale.setScalar(1 + 0.04 * hoverAmt);
-        material.emissiveIntensity = baseGlow * (1 + 0.9 * hoverAmt);
+        material.emissiveIntensity = baseGlow * (1 + 0.8 * hoverAmt);
         float.position.y = reduce ? 0 : Math.sin(t * 1.2) * 0.05;
+
+        // colours follow the rotation (and drift very slowly on their own)
+        uniforms.uShift.value = rotY * 0.32 + rotX * 0.2 + tilt.rotation.y * 0.45 + tilt.rotation.x * 0.25 + t * 0.015;
 
         // nodes orbit; on hover they spread out a little
         const spin = t * (0.12 + 0.25 * hoverAmt);
@@ -272,9 +259,8 @@ export function mountShield(el, opts = {}) {
             pos.setXYZ(i, (x * c - z * s) * spread, y * spread + Math.sin(t + i) * 0.03, (x * s + z * c) * spread);
         }
         pos.needsUpdate = true;
-        pMat.opacity = 0.55 + 0.35 * hoverAmt;
+        pMat.opacity = 0.5 + 0.35 * hoverAmt;
 
-        dist += (target - dist) * 0.12;
         camera.position.set(0, 0, dist * aspectK);
         camera.lookAt(0, 0, 0);
         renderer.render(scene, camera);
