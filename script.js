@@ -137,4 +137,9 @@
             toast.timer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
         }).catch(function () {});
     });
+    // Photo blob: hold the shape still for visitors who ask for reduced motion
+    var blob = document.querySelector('.photo-blob-defs');
+    if (blob && window.matchMedia('(prefers-reduced-motion: reduce)').matches && blob.pauseAnimations) {
+        blob.pauseAnimations();
+    }
 })();

@@ -21,7 +21,16 @@ scripts: |
 <div class="hero">
     <header class="intro">
         <div class="intro-main">
-        <img class="intro-photo" src="{{ '/photos/harshil.jpg' | relative_url }}" alt="Harshil Modi" width="120" height="120" loading="eager">
+        <div class="photo-blob">
+            <svg class="photo-blob-defs" width="0" height="0" aria-hidden="true" focusable="false">
+                <clipPath id="photo-blob-clip" clipPathUnits="objectBoundingBox">
+                    <path d="M0.5 0C0.597 0 0.712 0.125 0.791 0.209C0.871 0.292 0.981 0.405 0.978 0.5C0.975 0.595 0.855 0.692 0.776 0.776C0.696 0.859 0.597 0.995 0.5 1C0.403 1.005 0.269 0.89 0.193 0.807C0.117 0.724 0.041 0.6 0.044 0.5C0.047 0.4 0.133 0.292 0.209 0.209C0.285 0.125 0.403 0 0.5 0Z">
+                        <animate attributeName="d" dur="11s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" values="M0.5 0C0.597 0 0.712 0.125 0.791 0.209C0.871 0.292 0.981 0.405 0.978 0.5C0.975 0.595 0.855 0.692 0.776 0.776C0.696 0.859 0.597 0.995 0.5 1C0.403 1.005 0.269 0.89 0.193 0.807C0.117 0.724 0.041 0.6 0.044 0.5C0.047 0.4 0.133 0.292 0.209 0.209C0.285 0.125 0.403 0 0.5 0Z;M0.552 0.069C0.667 0.08 0.837 0.112 0.893 0.191C0.949 0.271 0.904 0.433 0.887 0.547C0.871 0.661 0.868 0.816 0.795 0.876C0.722 0.936 0.565 0.92 0.451 0.909C0.336 0.898 0.167 0.885 0.107 0.809C0.047 0.732 0.075 0.565 0.091 0.451C0.107 0.337 0.128 0.188 0.205 0.124C0.282 0.06 0.437 0.058 0.552 0.069Z;M0.618 0.037C0.707 0.06 0.774 0.203 0.835 0.301C0.896 0.399 1.002 0.525 0.984 0.624C0.967 0.722 0.829 0.85 0.733 0.892C0.636 0.935 0.511 0.903 0.404 0.878C0.296 0.853 0.154 0.827 0.089 0.744C0.024 0.66 -0.02 0.473 0.016 0.376C0.051 0.28 0.201 0.221 0.301 0.165C0.401 0.108 0.529 0.014 0.618 0.037Z;M0.525 0.089C0.64 0.098 0.79 0.11 0.858 0.183C0.926 0.256 0.938 0.411 0.933 0.526C0.929 0.641 0.908 0.803 0.832 0.874C0.755 0.946 0.577 0.974 0.473 0.955C0.369 0.936 0.283 0.839 0.208 0.759C0.133 0.678 0.03 0.577 0.023 0.471C0.016 0.366 0.085 0.19 0.168 0.126C0.252 0.062 0.41 0.079 0.525 0.089Z;M0.5 0C0.597 0 0.712 0.125 0.791 0.209C0.871 0.292 0.981 0.405 0.978 0.5C0.975 0.595 0.855 0.692 0.776 0.776C0.696 0.859 0.597 0.995 0.5 1C0.403 1.005 0.269 0.89 0.193 0.807C0.117 0.724 0.041 0.6 0.044 0.5C0.047 0.4 0.133 0.292 0.209 0.209C0.285 0.125 0.403 0 0.5 0Z"/>
+                    </path>
+                </clipPath>
+            </svg>
+            <img class="intro-photo" src="{{ '/photos/harshil.jpg' | relative_url }}" alt="Harshil Modi" width="255" height="255" loading="eager">
+        </div>
         <div>
             <h1 class="cv-name intro-name">Harshil <span class="ital">Modi</span></h1>
             <p class="cv-role"><span class="sr-only">Cybersecurity Analyst</span><span class="role-glitch" aria-hidden="true">Cybersecurity Analyst</span> <span class="nowrap"><span class="cv-role-sep" aria-hidden="true">|</span><span class="sr-only">,</span> SOC &amp; GRC</span></p>
