@@ -16,14 +16,14 @@ import { RoomEnvironment } from '../three/addons/RoomEnvironment.js';
 const FINISH = {
     dark: {
         highlight: '#8B5CF6', main: '#6841A5', secondary: '#302044', base: '#51416F',
-        hover: '#A78BFA', hoverGlow: 0.12, edge: '#C4B5FD', edgeStrength: 0.85, edgePower: 2.3,
-        shadow: '#08060D', metalness: 0.35, roughness: 0.32, env: 0.65,
+        hover: '#A78BFA', hoverGlow: 0.05, edge: '#C4B5FD', edgeStrength: 0.6, edgePower: 2.6,
+        shadow: '#08060D', metalness: 0.6, roughness: 0.42, env: 0.55,
         nodes: 0xA78BFA, rimLights: [0x8B5CF6, 0xC4B5FD], blend: 'add',
     },
     light: {
         highlight: '#8B5CF6', main: '#7041A6', secondary: '#8965B3', base: '#D6C5EB',
-        hover: '#6D28D9', hoverGlow: 0.0, edge: '#E4D9F2', edgeStrength: 0.6, edgePower: 2.6,
-        shadow: '#3b2a55', metalness: 0.2, roughness: 0.28, env: 1.0,
+        hover: '#6D28D9', hoverGlow: 0.0, edge: '#E4D9F2', edgeStrength: 0.45, edgePower: 2.8,
+        shadow: '#3b2a55', metalness: 0.45, roughness: 0.4, env: 0.85,
         nodes: 0x8965B3, rimLights: [0x8B5CF6, 0xE4D9F2], blend: 'normal',
     },
 };
@@ -64,7 +64,7 @@ export function mountShield(el, opts = {}) {
 
     const hemi = new THREE.HemisphereLight(0xeef0ff, 0x08060d, 0.6);
     scene.add(hemi);
-    const key = new THREE.DirectionalLight(0xffffff, 1.2);
+    const key = new THREE.DirectionalLight(0xf1ebff, 0.85);
     key.position.set(2, 3, 4);
     scene.add(key);
     const rimA = new THREE.PointLight(0x818cf8, 16, 12);
@@ -117,7 +117,7 @@ uniform float uHover;`)
 	float side = smoothstep(0.25, 0.85, 1.0 - abs(normalize(vONorm).z));
 	diffuseColor.rgb = mix(face, uBaseMat, side);
 	// hover: the body moves toward the hover colour
-	diffuseColor.rgb = mix(diffuseColor.rgb, uHoverCol, 0.35 * uHover);`)
+	diffuseColor.rgb = mix(diffuseColor.rgb, uHoverCol, 0.18 * uHover);`)
             .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 	// edges facing away from the camera catch the glow / reflection colour
 	vec3 wn = normalize(vWNorm);
@@ -125,7 +125,7 @@ uniform float uHover;`)
 	float fres = pow(1.0 - abs(dot(wn, toCam)), uRimPower);
 	float h = 0.5 + 0.5 * sin(uShift + vWPos.y * 1.4 + vWPos.x * 0.8);
 	// hover: the edge glow brightens and a faint violet light fills the body
-	totalEmissiveRadiance = uEdge * (0.85 + 0.15 * h) * fres * uRimStrength * (1.0 + 1.2 * uHover) + uHoverCol * uHoverGlow * uHover;`);
+	totalEmissiveRadiance = uEdge * (0.85 + 0.15 * h) * fres * uRimStrength * (1.0 + 0.3 * uHover) + uHoverCol * uHoverGlow * uHover;`);
     };
 
     // Network "nodes" drifting around the shield
@@ -196,7 +196,7 @@ uniform float uHover;`)
             float.add(mesh);
 
             const fit = 1.1 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-            dist = fit * (full ? 1.12 : 1.32);
+            dist = fit * (full ? 1.12 : 1.27);
             resize();
             el.classList.add('is-ready');
         })
@@ -281,8 +281,8 @@ uniform float uHover;`)
 
         // hover: lean toward the pointer, glow a little brighter, nodes speed up
         hoverAmt += ((hovering && dragId === null ? 1 : 0) - hoverAmt) * 0.08;
-        tilt.rotation.y += (px * 0.35 * hoverAmt - tilt.rotation.y) * 0.08;
-        tilt.rotation.x += (py * 0.25 * hoverAmt - tilt.rotation.x) * 0.08;
+        tilt.rotation.y += (px * 0.22 * hoverAmt - tilt.rotation.y) * 0.08;
+        tilt.rotation.x += (py * 0.15 * hoverAmt - tilt.rotation.x) * 0.08;
         tilt.scale.setScalar(1 + 0.04 * hoverAmt);
         uniforms.uHover.value = hoverAmt;
         float.position.y = reduce ? 0 : Math.sin(t * 1.2) * 0.05;
