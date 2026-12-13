@@ -29,7 +29,7 @@ scripts: |
                     </path>
                 </clipPath>
             </svg>
-            <img class="intro-photo" src="{{ '/photos/harshil.jpg' | relative_url }}" alt="Harshil Modi" width="337" height="337" loading="eager">
+            <img class="intro-photo" src="{{ '/photos/harshil.jpg' | relative_url }}" alt="Harshil Modi" width="371" height="371" loading="eager">
         </div>
         <div>
             <h1 class="cv-name intro-name">Harshil <span class="ital">Modi</span></h1>
