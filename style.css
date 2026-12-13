@@ -1315,7 +1315,7 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.531fr);
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.463fr);
   align-items: center;
   gap: var(--s6);
   min-height: calc(72vh - var(--nav-height));
@@ -1325,8 +1325,8 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 
 .intro-3d {
   position: relative;
-  height: min(315px, 37vh);
-  min-height: 197px;
+  height: min(284px, 33vh);
+  min-height: 177px;
 }
 /* soft glow behind the model */
 .intro-3d::before {
@@ -1372,11 +1372,11 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 
 @media (max-width: 1040px) {
   .intro { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: var(--s4); }
-  .intro-3d { height: 181px; min-height: 0; }
+  .intro-3d { height: 163px; min-height: 0; }
   .intro-photo { width: 319px; height: 319px; }
 }
 @media (max-width: 560px) {
-  .intro-3d { height: 151px; }
+  .intro-3d { height: 136px; }
   .intro-photo { width: 246px; height: 246px; }
   .intro-main { flex-direction: column; align-items: flex-start; gap: var(--s4); }
 }

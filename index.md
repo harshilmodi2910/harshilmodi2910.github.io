@@ -10,7 +10,7 @@ scripts: |
     // Load the 3D shield once the page is idle, so it never delays the page itself
     const el = document.getElementById('shield-3d');
     if (el) {
-      const start = () => import('/assets/js/shield3d.js?v=12')
+      const start = () => import('/assets/js/shield3d.js?v=14')
         .then((m) => m.mountShield(el, { shapes: '/assets/3d/cyber-security-shapes.json' }))
         .catch(() => el.classList.add('is-failed'));
       'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 300);
