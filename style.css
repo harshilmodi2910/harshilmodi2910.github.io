@@ -806,3 +806,42 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   .intro-photo { width: 112px; height: 112px; }
 }
 
+/* Featured projects: cover image beside the text */
+.feature {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--s4);
+  align-items: start;
+}
+.feature-media {
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+}
+.feature-media img { width: 100%; height: auto; }
+.feature:hover .feature-media {
+  transform: translateY(-3px);
+  border-color: var(--color-border-hover);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+}
+[data-theme="light"] .feature:hover .feature-media { box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.25); }
+.feature h3 { margin-top: -0.15rem; }
+@media (max-width: 760px) {
+  .feature { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+  .feature-media { max-width: 420px; }
+}
+@media (max-width: 560px) {
+  .feature-media { display: none; }
+}
+
+/* Sections fade up as they scroll in. Only applied when the script has
+   run, so content is always visible without JavaScript. */
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+.js-reveal .reveal.in { opacity: 1; transform: none; }
+

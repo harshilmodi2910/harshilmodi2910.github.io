@@ -108,13 +108,20 @@ description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management,
         <h2 id="h-projects">Projects</h2>
         <div class="cv-body">
             {% for project in site.data.featured_projects %}
-            <article class="cv-entry">
-                <h3><a href="{{ project.detailsUrl | relative_url }}">{{ project.title }}</a></h3>
-                <p class="cv-text">{{ project.description }}</p>
-                <p class="cv-tech">{{ project.techStack | join: ', ' }}</p>
-                <div class="cv-links">
-                    <a class="cv-link" href="{{ project.detailsUrl | relative_url }}">Write-up</a>
-                    <a class="cv-link" href="{{ project.liveUrl }}" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+            <article class="cv-entry feature">
+                {% if project.screenshots %}
+                <a class="feature-media" href="{{ project.detailsUrl | relative_url }}" tabindex="-1" aria-hidden="true">
+                    <img src="{{ project.screenshots[0] | relative_url }}" alt="" width="800" height="460">
+                </a>
+                {% endif %}
+                <div>
+                    <h3><a href="{{ project.detailsUrl | relative_url }}">{{ project.title }}</a></h3>
+                    <p class="cv-text">{{ project.description }}</p>
+                    <p class="cv-tech">{{ project.techStack | join: ', ' }}</p>
+                    <div class="cv-links">
+                        <a class="cv-link" href="{{ project.detailsUrl | relative_url }}">Write-up</a>
+                        <a class="cv-link" href="{{ project.liveUrl }}" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                    </div>
                 </div>
             </article>
             {% endfor %}

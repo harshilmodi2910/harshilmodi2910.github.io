@@ -31,6 +31,21 @@
         });
     }
 
+    // Sections fade up once as they scroll into view. Skipped for reduced motion,
+    // and a timer reveals everything anyway so nothing can stay hidden.
+    var blocks = document.querySelectorAll('.cv-block');
+    if (blocks.length && 'IntersectionObserver' in window &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('js-reveal');
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+            });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        blocks.forEach(function (b) { b.classList.add('reveal'); io.observe(b); });
+        setTimeout(function () { blocks.forEach(function (b) { b.classList.add('in'); }); }, 4000);
+    }
+
     // Clicking an email link still opens the mail app; it also copies the address.
     var toast;
     document.addEventListener('click', function (e) {
