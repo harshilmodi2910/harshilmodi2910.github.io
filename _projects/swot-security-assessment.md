@@ -1,7 +1,7 @@
 ---
 title: "Strategic Security Assessment (SWOT)"
 description: "A graduate assessment of a small software firm's security, using SWOT analysis and mapped to the NIST Cybersecurity Framework, delivered as an executive report."
-rank: 6
+rank: 9
 technologies: ["NIST CSF", "SWOT Analysis", "Risk Assessment", "Executive Reporting"]
 categories: ["GRC", "Academic"]
 ---

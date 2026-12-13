@@ -1,299 +1,147 @@
-// Utilities
-const throttle = (func, limit) => {
-    let inThrottle;
-    return function() {
-        if (!inThrottle) {
-            func.apply(this, arguments);
-            inThrottle = true;
-            setTimeout(() => inThrottle = false, limit);
-        }
-    };
-};
+// Theme toggle, mobile menu, and copy-on-click for the email address.
+(function () {
+    var root = document.documentElement;
 
-document.addEventListener('DOMContentLoaded', function() {
-    const navbar = document.getElementById('navbar');
-    const hamburger = document.getElementById('hamburger');
-    const navMenu = document.getElementById('nav-menu');
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    // Mobile menu toggle
-    if (hamburger) {
-        hamburger.addEventListener('click', function() {
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
+    var toggle = document.getElementById('theme-toggle');
+    function label() {
+        var light = root.getAttribute('data-theme') === 'light';
+        toggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    }
+    if (toggle) {
+        label();
+        toggle.addEventListener('click', function () {
+            var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('portfolio-theme', next); } catch (e) {}
+            label();
         });
     }
 
-    // Close mobile menu on link click
-    navLinks.forEach(link => {
-        link.addEventListener('click', function() {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
-        });
-    });
-
-    // Close mobile menu on outside click
-    document.addEventListener('click', function(e) {
-        if (hamburger && !hamburger.contains(e.target) && !navMenu.contains(e.target)) {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
-        }
-    });
-
-    // Navbar scroll effect
-    const handleScroll = throttle(function() {
-        if (navbar) {
-            navbar.classList.toggle('scrolled', window.scrollY > 50);
-        }
-    }, 16);
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
-    // Active nav link tracking
-    const updateActiveNav = throttle(function() {
-        const sections = document.querySelectorAll('section[id]');
-        const scrollPos = window.scrollY + 100;
-
-        sections.forEach(section => {
-            const top = section.offsetTop;
-            const height = section.offsetHeight;
-            const id = section.getAttribute('id');
-            const link = document.querySelector(`.nav-link[href*="#${id}"]`);
-
-            if (scrollPos >= top && scrollPos < top + height) {
-                navLinks.forEach(l => l.classList.remove('active'));
-                if (link) link.classList.add('active');
-            }
-        });
-    }, 100);
-
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
-    updateActiveNav();
-
-    // Theme toggle
-    const themeToggle = document.getElementById('theme-toggle');
-    const themeIcon = document.getElementById('theme-icon');
-
-    if (themeToggle && themeIcon) {
-        // Initialize theme
-        const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
-        document.documentElement.setAttribute('data-theme', savedTheme);
-        updateIcon(savedTheme);
-
-        themeToggle.addEventListener('click', function(e) {
-            e.preventDefault();
-            const current = document.documentElement.getAttribute('data-theme') || 'dark';
-            const next = current === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', next);
-            localStorage.setItem('portfolio-theme', next);
-            updateIcon(next);
-        });
-
-        function updateIcon(theme) {
-            themeIcon.className = theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
-            themeToggle.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        }
+    var navToggle = document.getElementById('nav-toggle');
+    var menu = document.getElementById('nav-menu');
+    function setMenu(open) {
+        menu.classList.toggle('open', open);
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
-
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                window.scrollTo({
-                    top: target.offsetTop - 80,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-
-    // ---- Scroll-triggered animations ----
-
-    // 1. Mark sections (except hero) for entrance animation
-    document.querySelectorAll('section').forEach(el => {
-        if (!el.classList.contains('hero')) {
-            el.classList.add('animate-on-scroll');
-        }
-    });
-
-    // 2. Mark cards for staggered entrance
-    const projectsGrid = document.querySelector('.projects-grid');
-    if (projectsGrid) {
-        projectsGrid.classList.add('stagger-children');
-        projectsGrid.querySelectorAll('.project-card').forEach(card => {
-            card.classList.add('animate-on-scroll');
+    if (navToggle && menu) {
+        navToggle.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+        menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); navToggle.focus(); }
         });
     }
 
-    // Blog list items
-    const blogItems = document.querySelectorAll('.blog-list-item');
-    blogItems.forEach((item, i) => {
-        item.classList.add('animate-on-scroll');
-        item.style.transitionDelay = `${i * 60}ms`;
-    });
+    // Top progress trace follows the scroll position; set on the navbar so the line and its packet share it (0 at the top, 1 at the bottom).
+    var bar = document.querySelector('.scroll-progress');
+    if (bar) {
+        var ticking = false;
+        var update = function () {
+            var max = root.scrollHeight - window.innerHeight;
+            bar.parentNode.style.setProperty('--scroll', max > 0 ? Math.min(1, window.scrollY / max) : 0);
+            ticking = false;
+        };
+        var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        update();
+    }
 
-    // 3. Mark timeline items for staggered animation
-    const timelineItems = document.querySelectorAll('.timeline-item');
-    timelineItems.forEach((item, i) => {
-        item.style.transitionDelay = `${i * 150}ms`;
-    });
+    // Sections fade up once as they scroll into view. Skipped for reduced motion,
+    // and a timer reveals everything anyway so nothing can stay hidden.
+    var blocks = document.querySelectorAll('.cv-block');
+    if (blocks.length && 'IntersectionObserver' in window &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('js-reveal');
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+            });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        blocks.forEach(function (b) { b.classList.add('reveal'); io.observe(b); });
+        setTimeout(function () { blocks.forEach(function (b) { b.classList.add('in'); }); }, 4000);
+    }
 
-    // 3b. Mark education items for staggered animation
-    const eduItems = document.querySelectorAll('.education-item');
-    eduItems.forEach((item, i) => {
-        item.classList.add('animate-on-scroll');
-        item.style.transitionDelay = `${i * 150}ms`;
-    });
-
-    // 4. Mark skill items for cascading entrance
-    const skillItems = document.querySelectorAll('.skill-item');
-    skillItems.forEach((item, i) => {
-        item.classList.add('animate-on-scroll');
-        item.style.transitionDelay = `${Math.min(i * 40, 600)}ms`;
-    });
-
-    // 5. Mark certification list items
-    const certItems = document.querySelectorAll('.cert-list-item');
-    certItems.forEach((item, i) => {
-        item.classList.add('animate-on-scroll');
-        item.style.transitionDelay = `${i * 60}ms`;
-    });
-
-    // 7. Create intersection observer
-    const animationObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                animationObserver.unobserve(entry.target);
+    // The section crossing a line 40% down the screen is the one being read; its
+    // heading gets the active style. Near the very bottom the last section wins.
+    var sections = document.querySelectorAll('.cv-block');
+    if (sections.length) {
+        var current = null, pending = false;
+        var pick = function () {
+            pending = false;
+            var line = window.innerHeight * 0.4, found = null;
+            var atEnd = window.innerHeight + window.scrollY >= root.scrollHeight - 4;
+            if (atEnd) {
+                found = sections[sections.length - 1];
+            } else {
+                for (var i = 0; i < sections.length; i++) {
+                    var r = sections[i].getBoundingClientRect();
+                    if (r.top <= line && r.bottom > line) { found = sections[i]; break; }
+                }
             }
-        });
-    }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -40px 0px'
+            if (found !== current) {
+                if (current) current.classList.remove('is-current');
+                if (found) found.classList.add('is-current');
+                current = found;
+            }
+        };
+        var queue = function () { if (!pending) { pending = true; requestAnimationFrame(pick); } };
+        window.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', queue);
+        pick();
+    }
+
+    // Role line: one letter at a time flips to 0, 1 or #, picked at random from
+    // C, b (Cyber), s, r, y (security) and n, y (Analyst). Each flip shows for a
+    // moment, then the letter comes back as the next one flips. Screen readers get
+    // the plain text from a hidden copy. Off for reduced motion.
+    var role = document.querySelector('.role-glitch');
+    if (role && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var text = role.textContent;            // "Cybersecurity Analyst"
+        var spots = [0, 2, 5, 9, 12, 15, 18];   // C b | s r y | n y
+        var glyphs = ['0', '1', '#'];
+        var last = -1;
+        var render = function (at, glyph) {
+            role.textContent = '';
+            role.appendChild(document.createTextNode(text.slice(0, at)));
+            var b = document.createElement('span');
+            b.className = 'bit';
+            b.textContent = glyph;
+            role.appendChild(b);
+            role.appendChild(document.createTextNode(text.slice(at + 1)));
+        };
+        var flip = function () {
+            // wait until the intro terminal has typed this line out
+            if (role.closest('.is-pending, .is-typing')) { setTimeout(flip, 300); return; }
+            var at;
+            do { at = spots[Math.floor(Math.random() * spots.length)]; } while (at === last);
+            last = at;
+            render(at, glyphs[Math.floor(Math.random() * glyphs.length)]);
+            setTimeout(flip, 450 + Math.random() * 450);
+        };
+        setTimeout(flip, 600);
+    }
+
+    // Clicking an email link still opens the mail app; it also copies the address.
+    var toast;
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href^="mailto:"]');
+        if (!a || !navigator.clipboard) return;
+        navigator.clipboard.writeText(a.getAttribute('href').slice(7)).then(function () {
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.className = 'toast';
+                toast.setAttribute('role', 'status');
+                document.body.appendChild(toast);
+            }
+            toast.textContent = 'Email address copied';
+            toast.classList.add('show');
+            clearTimeout(toast.timer);
+            toast.timer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
+        }).catch(function () {});
     });
-
-    // 8. Observe all animate-on-scroll elements
-    document.querySelectorAll('.animate-on-scroll').forEach(el => {
-        animationObserver.observe(el);
-    });
-
-    // 9. Also observe timeline items (they use their own visible class system)
-    timelineItems.forEach(item => {
-        animationObserver.observe(item);
-    });
-
-    // ---- Motion Design ----
-
-    // Cursor spotlight: a large soft radial glow that lazily follows the pointer
-    (function initCursorSpotlight() {
-        if (!window.matchMedia('(pointer: fine)').matches) return;
-        const el = document.createElement('div');
-        el.className = 'cursor-spotlight';
-        document.body.appendChild(el);
-        let mx = window.innerWidth / 2, my = window.innerHeight / 2;
-        let cx = mx, cy = my;
-        document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-        (function loop() {
-            cx += (mx - cx) * 0.075;
-            cy += (my - cy) * 0.075;
-            el.style.left = cx + 'px';
-            el.style.top  = cy + 'px';
-            requestAnimationFrame(loop);
-        })();
-    })();
-
-    // Card 3D tilt: project / timeline / education cards respond to cursor position
-    (function initCardTilt() {
-        if (!window.matchMedia('(pointer: fine)').matches) return;
-        document.querySelectorAll('.project-card, .timeline-card, .education-item').forEach(card => {
-            card.classList.add('js-tilt');
-            card.addEventListener('mouseenter', () => {
-                card.style.transition = 'transform 0.1s ease, border-color 0.3s ease, box-shadow 0.3s ease';
-            });
-            card.addEventListener('mousemove', e => {
-                const r = card.getBoundingClientRect();
-                const x = (e.clientX - r.left)  / r.width  - 0.5;
-                const y = (e.clientY - r.top)    / r.height - 0.5;
-                card.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateZ(8px)`;
-            });
-            card.addEventListener('mouseleave', () => {
-                card.style.transition = 'transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease';
-                card.style.transform = '';
-            });
-        });
-    })();
-
-    // Magnetic social links: icons follow the cursor slightly within their hit area
-    (function initMagneticLinks() {
-        if (!window.matchMedia('(pointer: fine)').matches) return;
-        document.querySelectorAll('.hero-social-link').forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                el.style.transition = 'transform 0.1s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease';
-            });
-            el.addEventListener('mousemove', e => {
-                const r  = el.getBoundingClientRect();
-                const dx = (e.clientX - (r.left + r.width  / 2)) * 0.36;
-                const dy = (e.clientY - (r.top  + r.height / 2)) * 0.36;
-                el.style.transform = `translate(${dx}px, ${dy}px) scale(1.12)`;
-            });
-            el.addEventListener('mouseleave', () => {
-                el.style.transition = 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease';
-                el.style.transform = '';
-            });
-        });
-    })();
-
-    // ---- Project Screenshot Carousel ----
-    const carousels = document.querySelectorAll('.project-carousel');
-    
-    carousels.forEach(carousel => {
-        const slides = carousel.querySelectorAll('.carousel-slide');
-        const indicators = carousel.querySelectorAll('.indicator');
-        const nextBtn = carousel.querySelector('.next');
-        const prevBtn = carousel.querySelector('.prev');
-        let currentIndex = 0;
-        let interval;
-        
-        if (slides.length <= 1) return; // No need for carousel logic if only 1 image
-        
-        function goToSlide(index) {
-            slides[currentIndex].classList.remove('active');
-            indicators[currentIndex].classList.remove('active');
-            
-            currentIndex = (index + slides.length) % slides.length;
-            
-            slides[currentIndex].classList.add('active');
-            indicators[currentIndex].classList.add('active');
-        }
-        
-        function nextSlide() { goToSlide(currentIndex + 1); }
-        function prevSlide() { goToSlide(currentIndex - 1); }
-        
-        if (nextBtn) nextBtn.addEventListener('click', (e) => { e.preventDefault(); nextSlide(); });
-        if (prevBtn) prevBtn.addEventListener('click', (e) => { e.preventDefault(); prevSlide(); });
-        
-        indicators.forEach((indicator, i) => {
-            indicator.addEventListener('click', (e) => {
-                e.preventDefault();
-                goToSlide(i);
-            });
-        });
-        
-        // Auto rotate
-        function startAuto() {
-            interval = setInterval(nextSlide, 5000);
-        }
-        
-        function stopAuto() {
-            clearInterval(interval);
-        }
-        
-        carousel.addEventListener('mouseenter', stopAuto);
-        carousel.addEventListener('mouseleave', startAuto);
-        
-        startAuto();
-    });
-});
-
+    // Photo frame: hold the shape (and its outline) still for visitors who ask for reduced motion
+    var blob = document.querySelector('.photo-frame');
+    if (blob && window.matchMedia('(prefers-reduced-motion: reduce)').matches && blob.pauseAnimations) {
+        blob.pauseAnimations();
+    }
+})();

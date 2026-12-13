@@ -1,0 +1,20 @@
+---
+layout: default
+title: "Shield in 3D"
+description: "An interactive 3D version of the cybersecurity shield from Harshil Modi's portfolio."
+scripts: |
+  <script type="importmap">{"imports": {"three": "/assets/three/three.module.js"}}</script>
+  <script type="module">
+    import { mountShield } from '/assets/js/shield3d.js?v=16';
+    const el = document.getElementById('shield-3d');
+    if (el) mountShield(el, { shapes: '/assets/3d/cyber-security-shapes.json', trapScroll: true });
+  </script>
+---
+
+<div class="viewer-page">
+    <header class="viewer-head">
+        <h1>Shield in 3D</h1>
+        <p><a class="link" href="{{ '/' | relative_url }}">Back to home</a></p>
+    </header>
+    <div class="intro-3d viewer-stage" id="shield-3d"></div>
+</div>

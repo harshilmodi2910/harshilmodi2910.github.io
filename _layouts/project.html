@@ -2,78 +2,30 @@
 layout: default
 ---
 
-<article class="project-detail-page split-project-page">
-    <div class="container">
-        <div class="project-split-layout">
-            
-            <!-- Left Sidebar (Sticky) -->
-            <aside class="project-sidebar">
-                <a href="{{ '/projects/' | relative_url }}" class="project-back-link">
-                    &larr; All Projects
-                </a>
-                
-                <h1 class="project-title">{{ page.title }}</h1>
-                
-                {% if page.description %}
-                <p class="project-subtitle">{{ page.description }}</p>
-                {% endif %}
-                
-                <div class="project-meta-list">
-                    {% if page.technologies %}
-                    <div class="meta-item">
-                        <h4>Built With</h4>
-                        <div class="tech-stack-flex">
-                            {% for tech in page.technologies %}
-                            <span class="tech-tag">{{ tech }}</span>
-                            {% endfor %}
-                        </div>
-                    </div>
-                    {% endif %}
-                    
-                    {% if page.categories %}
-                    <div class="meta-item">
-                        <h4>Domain</h4>
-                        <div class="tech-stack-flex">
-                            {% for cat in page.categories %}
-                            <span class="cat-tag">{{ cat }}</span>
-                            {% endfor %}
-                        </div>
-                    </div>
-                    {% endif %}
-                    
-                    {% if page.date %}
-                    <div class="meta-item">
-                        <h4>Timeline</h4>
-                        <p class="meta-text">{{ page.date | date: "%B %Y" }}</p>
-                    </div>
-                    {% endif %}
-                    
-                    {% assign live_url = page.demo_url | default: page.deployment_url %}
-                    {% if page.github_url or live_url %}
-                    <div class="meta-item meta-actions">
-                        <h4>Links</h4>
-                        <div class="project-actions-sidebar">
-                            {% if live_url %}
-                            <a href="{{ live_url }}" class="btn" target="_blank" rel="noopener noreferrer">
-                                <i class="fas fa-external-link-alt"></i> Live Project
-                            </a>
-                            {% endif %}
-                            {% if page.github_url %}
-                            <a href="{{ page.github_url }}" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-github"></i> View Source
-                            </a>
-                            {% endif %}
-                        </div>
-                    </div>
-                    {% endif %}
-                </div>
-            </aside>
-            
-            <!-- Right Content (Scrollable) -->
-            <main class="project-main-content prose">
-                {{ content }}
-            </main>
-            
-        </div>
+<article class="cv">
+    <header class="project-head">
+        <a class="project-back link-muted" href="{{ '/projects/' | relative_url }}">All projects</a>
+        <h1 class="project-title">{{ page.title }}</h1>
+        {% if page.description %}<p class="project-summary">{{ page.description }}</p>{% endif %}
+
+        <dl class="project-meta">
+            {% if page.technologies %}
+            <div><dt>Built with</dt><dd>{{ page.technologies | join: ', ' }}</dd></div>
+            {% endif %}
+            {% if page.categories %}
+            <div><dt>Area</dt><dd>{{ page.categories | join: ', ' }}</dd></div>
+            {% endif %}
+            {% assign live_url = page.demo_url | default: page.deployment_url %}
+            {% if page.github_url or live_url %}
+            <div><dt>Links</dt><dd class="cv-links project-links">
+                {% if page.github_url %}<a class="link" href="{{ page.github_url }}" target="_blank" rel="noopener noreferrer">Source on GitHub</a>{% endif %}
+                {% if live_url %}<a class="link" href="{{ live_url }}" target="_blank" rel="noopener noreferrer">Live project</a>{% endif %}
+            </dd></div>
+            {% endif %}
+        </dl>
+    </header>
+
+    <div class="project-body prose">
+        {{ content }}
     </div>
 </article>
