@@ -5,23 +5,23 @@
 // cyber-security.png into assets/3d/cyber-security-shapes.json) are extruded into
 // a solid, bevelled shield. That is about 11 KB instead of a multi-megabyte GLB.
 //
-// One finish per theme:
-//   dark:  polished graphite metal; its edges glow in the site accent (indigo
-//          shading into violet), and the glow moves as the shield turns
-//   light: deep ink indigo with soft lavender edges, for contrast on the light page
+// Colour: built on #8B5CF6 (violet). The body is a violet gradient (lighter at
+// the top, deeper at the bottom) that slides a little as the shield turns; the
+// edges glow in lighter violet, and on hover the glow brightens. Tuned slightly
+// per theme so it sits well on either background.
 import * as THREE from 'three';
 import { RoomEnvironment } from '../three/addons/RoomEnvironment.js';
 
 const FINISH = {
     dark: {
-        base: ['#14151c', '#2b2d3d'], metalness: 0.88, roughness: 0.3, env: 0.85,
-        rim: ['#818cf8', '#b794f6'], rimStrength: 1.7, rimPower: 2.2, glow: 0.0,
-        nodes: 0xa5b4fc, rimLights: [0x818cf8, 0xa78bfa],
+        base: ['#a78bfa', '#8b5cf6', '#5b21b6'], metalness: 0.35, roughness: 0.3, env: 0.7,
+        rim: ['#c4b5fd', '#8b5cf6'], rimStrength: 0.9, rimPower: 2.2,
+        nodes: 0xa78bfa, rimLights: [0x8b5cf6, 0xc4b5fd],
     },
     light: {
-        base: ['#1e1b4b', '#3b36a8'], metalness: 0.55, roughness: 0.3, env: 1.0,
-        rim: ['#a5b4fc', '#c4b5fd'], rimStrength: 0.9, rimPower: 2.4, glow: 0.0,
-        nodes: 0x6366f1, rimLights: [0x818cf8, 0xa78bfa],
+        base: ['#9f7aea', '#8b5cf6', '#6d28d9'], metalness: 0.3, roughness: 0.32, env: 0.9,
+        rim: ['#ddd6fe', '#a78bfa'], rimStrength: 0.55, rimPower: 2.4,
+        nodes: 0x8b5cf6, rimLights: [0x8b5cf6, 0xa78bfa],
     },
 };
 
@@ -73,6 +73,7 @@ export function mountShield(el, opts = {}) {
     const uniforms = {
         uBase0: { value: new THREE.Color() },
         uBase1: { value: new THREE.Color() },
+        uBase2: { value: new THREE.Color() },
         uRim0: { value: new THREE.Color() },
         uRim1: { value: new THREE.Color() },
         uRimStrength: { value: 1 },
@@ -92,6 +93,7 @@ varying vec3 vWPos;
 varying vec3 vWNorm;
 uniform vec3 uBase0;
 uniform vec3 uBase1;
+uniform vec3 uBase2;
 uniform vec3 uRim0;
 uniform vec3 uRim1;
 uniform float uRimStrength;
@@ -99,15 +101,18 @@ uniform float uRimPower;
 uniform float uShift;
 uniform float uHover;`)
             .replace('#include <color_fragment>', `#include <color_fragment>
-	// quiet top-to-bottom gradient on the body
-	diffuseColor.rgb = mix(uBase0, uBase1, smoothstep(-1.3, 1.3, vWPos.y + 0.35 * vWPos.x));`)
+	// violet gradient on the body: light at the top, #8B5CF6 in the middle, deep at the bottom;
+	// it slides a little as the shield turns
+	float gy = clamp(0.5 - 0.42 * (vWPos.y + 0.3 * vWPos.x) + 0.12 * sin(uShift * 0.5), 0.0, 1.0);
+	diffuseColor.rgb = gy < 0.5 ? mix(uBase0, uBase1, gy * 2.0) : mix(uBase1, uBase2, gy * 2.0 - 1.0);`)
             .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 	// edges facing away from the camera glow; the hue drifts between the two accent shades as the shield turns
 	vec3 wn = normalize(vWNorm);
 	vec3 toCam = normalize(cameraPosition - vWPos);
 	float fres = pow(1.0 - abs(dot(wn, toCam)), uRimPower);
 	float h = 0.5 + 0.5 * sin(uShift + vWPos.y * 1.4 + vWPos.x * 0.8);
-	totalEmissiveRadiance = mix(uRim0, uRim1, h) * fres * uRimStrength * (1.0 + 0.6 * uHover);`);
+	// hover: the edge glow brightens and a faint violet light fills the body
+	totalEmissiveRadiance = mix(uRim0, uRim1, h) * fres * uRimStrength * (1.0 + 1.2 * uHover) + uBase1 * 0.12 * uHover;`);
     };
 
     // Network "nodes" drifting around the shield
@@ -129,6 +134,7 @@ uniform float uHover;`)
         const f = document.documentElement.getAttribute('data-theme') === 'light' ? FINISH.light : FINISH.dark;
         uniforms.uBase0.value.set(f.base[0]);
         uniforms.uBase1.value.set(f.base[1]);
+        uniforms.uBase2.value.set(f.base[2]);
         uniforms.uRim0.value.set(f.rim[0]);
         uniforms.uRim1.value.set(f.rim[1]);
         uniforms.uRimStrength.value = f.rimStrength;
@@ -217,8 +223,8 @@ uniform float uHover;`)
     }
     canvas.addEventListener('pointerup', release);
     canvas.addEventListener('pointercancel', release);
-    canvas.addEventListener('pointerenter', () => { hovering = true; });
-    canvas.addEventListener('pointerleave', () => { hovering = false; px = py = 0; });
+    canvas.addEventListener('pointerenter', () => { hovering = true; el.classList.add('is-hover'); });
+    canvas.addEventListener('pointerleave', () => { hovering = false; px = py = 0; el.classList.remove('is-hover'); });
 
     // ---------- sizing, visibility, loop ----------
     function resize() {
