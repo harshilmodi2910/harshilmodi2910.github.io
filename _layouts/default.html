@@ -52,14 +52,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=85">
-    {% if page.loader %}
-    <!-- start fetching the loader's 3D shield straight away, so it is drawn early -->
-    <link rel="preload" href="{{ '/assets/js/shield3d.js' | relative_url }}?v=16" as="script" crossorigin>
-    <link rel="preload" href="{{ '/assets/three/three.module.js' | relative_url }}" as="script" crossorigin>
-    <link rel="preload" href="{{ '/assets/three/addons/RoomEnvironment.js' | relative_url }}" as="script" crossorigin>
-    <link rel="preload" href="{{ '/assets/3d/cyber-security-shapes.json' | relative_url }}" as="fetch" crossorigin>
-    {% endif %}
+    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=86">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32.png' | relative_url }}?v=2" />
@@ -108,7 +101,6 @@
 <body>
     {% if page.loader %}
     <div class="page-loader" aria-hidden="true">
-        <div class="intro-3d loader-shield" id="loader-shield"></div>
         <p class="loader-text"><span class="loader-prompt">$</span> establishing secure session<span class="loader-dots"></span></p>
     </div>
     {% endif %}
@@ -186,7 +178,7 @@
         });
     </script>
     {% endif %}
-    {% if page.loader %}<script src="{{ '/assets/js/loader.js' | relative_url }}?v=3" defer></script>{% endif %}
+    {% if page.loader %}<script src="{{ '/assets/js/loader.js' | relative_url }}?v=4" defer></script>{% endif %}
     <script src="{{ '/script.js' | relative_url }}?v=12" defer></script>
     {% if page.scripts %}{{ page.scripts }}{% endif %}
 </body>

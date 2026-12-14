@@ -1834,7 +1834,7 @@ body > canvas.binary-field {
   .term .cv-role { font-size: 0.95rem; }
 }
 
-/* ---------- Page loader: the 3D shield turns while the page loads (assets/js/loader.js) ---------- */
+/* ---------- Page loader: a terminal line while the page loads (assets/js/loader.js) ---------- */
 .page-loader { display: none; }
 html.is-loading { overflow: hidden; animation: loader-unlock 0s 6s forwards; }
 @keyframes loader-unlock { to { overflow: visible; } }
@@ -1854,14 +1854,14 @@ html.is-loading .page-loader {
   /* if loader.js never runs, the cover still goes away */
   animation: loader-failsafe 0.4s ease 6s forwards;
 }
-/* the shield and its line fade in right away; loader.js keeps them up at least 1.5s */
+/* the line fades in right away; loader.js keeps it up at least 1.5s */
 .page-loader > * {
   opacity: 0;
   animation: loader-appear 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
   transition: opacity 0.45s ease, transform 0.7s cubic-bezier(0.65, 0, 0.35, 1), filter 0.7s ease;
 }
 @keyframes loader-appear { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-/* leaving: the shield lifts a little and blurs out ahead of the cover */
+/* leaving: the line lifts a little and blurs out ahead of the cover */
 .page-loader.is-leaving > * {
   animation: none;
   opacity: 0;
@@ -1888,18 +1888,6 @@ html.is-revealing .navbar {
   html.is-revealing #main, html.is-revealing .navbar { transition-duration: 0.2s; transition-delay: 0s; }
 }
 
-/* the shield, 25% larger than it was in the page (210px to about 264px) */
-.loader-shield.intro-3d { width: 264px; height: 264px; min-height: 0; }
-.loader-shield canvas { cursor: default !important; pointer-events: none; transition: none; }
-.loader-shield.is-ready canvas { animation: loader-in 0.5s ease-out both; }
-@keyframes loader-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
-/* until three.js is in, a soft pulse holds the spot */
-@media (prefers-reduced-motion: no-preference) {
-  .loader-shield:not(.is-ready)::before { animation: loader-pulse 1.4s ease-in-out infinite; }
-}
-@keyframes loader-pulse { 50% { transform: scale(1.18); opacity: 0.55; } }
-.loader-shield.is-failed { display: block; }
-
 .loader-text {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
@@ -1915,6 +1903,3 @@ html.is-revealing .navbar {
   .loader-dots::after { width: 0; animation: loader-dots 1.2s steps(4, end) infinite; }
 }
 @keyframes loader-dots { to { width: 2.4em; } }
-@media (max-width: 560px) {
-  .loader-shield.intro-3d { width: 220px; height: 220px; }
-}
