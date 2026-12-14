@@ -1395,7 +1395,7 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   max-width: 1120px;
   margin: 0 auto;
 }
-.intro .intro-photo { width: 400px; height: 400px; }
+.intro .intro-photo { width: 360px; height: 360px; }
 /* Side by side, the portrait lines up with the terminal window, not with the whole
    text column (the buttons and links under the terminal would pull it down) */
 @media (min-width: 901px) {
@@ -1605,7 +1605,7 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 .intro-3d.is-failed { display: none; }
 
 @media (max-width: 1040px) {
-  .intro .intro-photo { width: 308px; height: 308px; }
+  .intro .intro-photo { width: 277px; height: 277px; }
 }
 @media (max-width: 900px) {
   .intro { min-height: 0; padding: var(--s5) 0; }
@@ -1613,7 +1613,7 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   .intro-text { width: 100%; max-width: 44rem; }
 }
 @media (max-width: 560px) {
-  .intro .intro-photo { width: 242px; height: 242px; }
+  .intro .intro-photo { width: 218px; height: 218px; }
   .intro-main { gap: var(--s4); }
 }
 
