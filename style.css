@@ -1395,7 +1395,16 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   max-width: 1120px;
   margin: 0 auto;
 }
-.intro .intro-photo { width: 374px; height: 374px; }
+.intro .intro-photo { width: 400px; height: 400px; }
+/* Side by side, the portrait lines up with the terminal window, not with the whole
+   text column (the buttons and links under the terminal would pull it down) */
+@media (min-width: 901px) {
+  .intro-main { grid-template-rows: auto auto; row-gap: 0; }
+  .intro-main > .intro-text { grid-row: 1 / span 2; display: grid; grid-template-rows: subgrid; }
+  /* the head and shape sit a little below the middle of the photo's box, so lift the
+     box by that much to centre what you actually see */
+  .intro-main > .photo-blob { grid-row: 1; align-self: center; translate: 0 -5.5%; }
+}
 
 /* Hanging name tag: a pin on the shirt's right chest (below the chin, so the
    badge never covers the face), two strings and a badge that drops down and
