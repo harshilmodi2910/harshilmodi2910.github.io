@@ -151,7 +151,7 @@ scripts: |
             {% assign others = site.projects | where_exp: "p", "p.featured != true" | sort: 'rank' %}
             <p class="cv-aside">
                 Also:
-                {% for project in others %}<a href="{{ project.url | relative_url }}">{{ project.title }}</a>{% unless forloop.last %}{% if forloop.rindex == 2 %}, and {% else %}, {% endif %}{% endunless %}{% endfor %}.
+                {% for project in others %}<a href="{{ project.url | relative_url }}">{{ project.card_title | default: project.title }}</a>{% unless forloop.last %}{% if forloop.rindex == 2 %}, and {% else %}, {% endif %}{% endunless %}{% endfor %}.
                 <a href="{{ '/projects/' | relative_url }}">All projects</a>
             </p>
         </div>
@@ -166,7 +166,7 @@ scripts: |
     </section>
 
     <section class="cv-block" id="certifications" aria-labelledby="h-certifications">
-        <h2 id="h-certifications">Certifications</h2>
+        <h2 id="h-certifications">Certifications &amp; training</h2>
         <div class="cv-body">
             {% include certifications.html %}
         </div>

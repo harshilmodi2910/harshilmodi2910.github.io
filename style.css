@@ -175,7 +175,9 @@ a { color: inherit; }
   text-decoration: none;
   color: var(--color-text);
 }
-.nav-logo img { width: 40px; height: 40px; }
+.nav-logo img { width: 40px; height: 40px; flex-shrink: 0; }
+/* the name stays on one line and never squeezes the menu */
+.nav-logo { flex-shrink: 0; white-space: nowrap; }
 
 .nav-menu {
   list-style: none;
@@ -713,6 +715,27 @@ a { color: inherit; }
 }
 .timeline .org-logo { position: relative; z-index: 1; }
 
+/* phones: the logo sits above the text, so the line moves to a rail on the left
+   edge, clear of the text, with a dot level with each logo */
+@media (max-width: 480px) {
+  .timeline .cv-entry.has-logo { padding-left: var(--s4); }
+  .timeline .cv-entry.has-logo:not(:last-of-type)::before {
+    left: 3px;
+    top: 22px;
+    bottom: calc(-1 * var(--s5) - 22px);
+  }
+  .timeline .cv-entry.has-logo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 19px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .js-reveal .cv-block :is(.detail-card, .stat, .contact-cards > li) { opacity: 0; transform: translateY(12px); }
   .js-reveal .cv-block.in :is(.detail-card, .stat, .contact-cards > li) {
@@ -777,6 +800,29 @@ a { color: inherit; }
 .skill-logo-tile { padding: 1px; border-radius: 3px; background: #fff; }
 [data-theme="light"] .skill-logo-tile { padding: 0; background: none; }
 .skill-icon { width: 16px; height: 16px; flex: none; color: var(--color-accent); }
+
+/* two tiers inside each group: a small label over each row, and the coursework row
+   drawn lighter (outline only, muted text, softer icons) while staying readable */
+.skill-tier {
+  margin: 0 0 0.45rem;
+  font-size: var(--text-meta);
+  color: var(--color-text-muted);
+}
+.skill-chips + .skill-tier { margin-top: var(--s3); }
+.skill-chips-coursework .skill {
+  color: var(--color-text-muted);
+  background: transparent;
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--color-text-muted) 45%, transparent);
+  box-shadow: none;
+}
+[data-theme="light"] .skill-chips-coursework .skill {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--color-text-muted) 45%, transparent);
+  box-shadow: none;
+}
+.skill-chips-coursework .skill-icon,
+.skill-chips-coursework .skill-logo { opacity: 0.75; }
 
 /* chips pop in one after another when the Skills section scrolls into view */
 @media (prefers-reduced-motion: no-preference) {
@@ -860,6 +906,17 @@ a { color: inherit; }
 
 .cv-entry + .cv-entry { margin-top: var(--s5); }
 .cv-entry-tight + .cv-entry-tight { margin-top: var(--s4); }
+
+/* a small label that splits a list into groups, like "Training" under the certifications */
+.cv-subgroup {
+  margin: var(--s5) 0 var(--s3);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.01em;
+}
 
 .cv-entry-head {
   display: flex;
@@ -1132,16 +1189,16 @@ a { color: inherit; }
 .footer-inner {
   max-width: 1088px;
   margin: 0 auto;
-  padding: var(--s5) var(--s4) var(--s4);
+  padding: var(--s4) var(--s4) var(--s3);
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: start;
-  gap: var(--s4) var(--s6);
+  gap: var(--s3) var(--s6);
 }
 
 .footer-inner ul { list-style: none; margin: 0; padding: 0; }
 
-.footer-brand { display: flex; flex-direction: column; gap: var(--s3); }
+.footer-brand { display: flex; flex-direction: column; gap: var(--s2); }
 
 .footer-logo {
   display: inline-flex;
@@ -1152,7 +1209,8 @@ a { color: inherit; }
   color: var(--color-text);
   text-decoration: none;
 }
-.footer-logo img { width: 36px; height: 36px; }
+.footer-logo img { width: 36px; height: 36px; flex-shrink: 0; }
+.footer-name { white-space: nowrap; }
 
 .footer-social { display: flex; gap: var(--s2); }
 
@@ -1160,8 +1218,8 @@ a { color: inherit; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border: 1px solid var(--color-border);
   border-radius: 50%;
   color: var(--color-text-secondary);
@@ -1173,7 +1231,7 @@ a { color: inherit; }
 .footer-nav ul {
   display: grid;
   grid-template-columns: repeat(3, auto);
-  gap: var(--s2) var(--s5);
+  gap: 0.35rem var(--s5);
 }
 .footer-nav a {
   display: inline-block;
@@ -1201,7 +1259,7 @@ a { color: inherit; }
 .footer-copy {
   grid-column: 1 / -1;
   margin: 0;
-  padding-top: var(--s3);
+  padding-top: var(--s2);
   border-top: 1px solid var(--color-border);
   font-size: var(--text-meta);
   color: var(--color-text-muted);
@@ -1288,11 +1346,8 @@ a { color: inherit; }
 body > canvas { opacity: 0.55; pointer-events: none; }
 [data-theme="light"] body > canvas { opacity: 0.25; }
 
-.navbar {
-  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
-}
+/* solid, so page content never shows through the sticky bar */
+.navbar { background: var(--color-surface); }
 
 .intro {
   min-height: calc(86vh - var(--nav-height));
@@ -1423,6 +1478,49 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 @media (max-width: 560px) {
   .feature-media { display: none; }
 }
+
+/* Projects page: two larger featured cards, image on top */
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s4);
+}
+.featured-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  overflow: hidden;
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+}
+.featured-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-border-hover);
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.3);
+}
+.featured-media { display: block; border-bottom: 1px solid var(--color-border); }
+.featured-media img { display: block; width: 100%; height: auto; }
+.featured-body { padding: var(--s3) var(--s3) var(--s4); }
+.featured-body h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
+.featured-body h3 a { text-decoration: none; }
+.featured-body h3 a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; }
+@media (max-width: 760px) {
+  .featured-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .featured-card:hover { transform: none; }
+}
+
+/* the "Found:" / "Learned:" line and the scope note on project cards */
+.project-finding,
+.project-note {
+  margin-top: var(--s2);
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+.project-note { color: var(--color-text-muted); font-style: italic; }
 
 /* Sections fade up as they scroll in. Only applied when the script has
    run, so content is always visible without JavaScript. */
@@ -1905,6 +2003,14 @@ body > canvas.binary-field {
 }
 @media print {
   body > canvas.binary-field { display: none; }
+
+  /* the sticky bar (with its network icon row) would cover content on every
+     printed page, so print without it; section headings stop sticking too */
+  .navbar,
+  .nav-scrim,
+  .page-loader,
+  .skip-link { display: none !important; }
+  .cv-block > h2 { position: static; }
 }
 
 /* ---------- Intro: the text lives in a terminal window (typed out by assets/js/terminal.js) ---------- */

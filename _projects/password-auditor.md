@@ -1,10 +1,13 @@
 ---
 title: "password-auditor"
-description: "A Python command-line tool that scores password strength, estimates brute-force times under assumed guess rates, and flags weak password-hashing algorithms like MD5, SHA-1, and NTLM."
+description: "Scores password strength, estimates brute-force times under assumed guess rates, and flags weak hashing algorithms like MD5, SHA-1, and NTLM."
 rank: 7
 technologies: ["Python", "Password Security", "Hashing", "pytest", "GitHub Actions"]
 categories: ["Identity", "AppSec"]
 github_url: "https://github.com/harshilmodi2910/password-auditor"
+card_title: "Password Auditor"
+projects_group: tools
+finding: "Learned: entropy rates Password1! like ten random characters, but it's one of the first guesses in a wordlist attack. So the strength label comes from rules."
 ---
 
 ## Overview

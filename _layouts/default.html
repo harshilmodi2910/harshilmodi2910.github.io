@@ -52,7 +52,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=95">
+    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=101">
 
     <!-- Favicon -->
     <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=3" sizes="48x48" />
@@ -111,7 +111,7 @@
     <nav class="navbar" aria-label="Main">
         {% include net-progress.html %}
         <div class="nav-container">
-            <a class="nav-logo" href="{{ '/' | relative_url }}" aria-label="Harshil Modi, home"><img src="{{ '/assets/logo/hm-shield-cyber-160.png' | relative_url }}" alt="" width="40" height="40"><span>@2910</span></a>
+            <a class="nav-logo" href="{{ '/' | relative_url }}" aria-label="Harshil Modi, home"><img src="{{ '/assets/logo/hm-shield-cyber-160.png' | relative_url }}" alt="" width="40" height="40"><span class="nav-name">{{ site.author }}</span></a>
             <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
                 <span class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></span>
             </button>
@@ -145,7 +145,7 @@
             <div class="footer-brand">
                 <a class="footer-logo" href="{{ '/' | relative_url }}" aria-label="Harshil Modi, home">
                     <img src="{{ '/assets/logo/hm-shield-cyber-160.png' | relative_url }}" alt="" width="36" height="36">
-                    <span>@2910</span>
+                    <span class="footer-name">{{ site.author }}</span>
                 </a>
                 <ul class="footer-social">
                     <li><a class="social-link" href="mailto:{{ site.email }}" aria-label="Email {{ site.email }}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li>

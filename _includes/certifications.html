@@ -1,28 +1,27 @@
-{% comment %} Certifications, shared by the home page and its own page. {% endcomment %}
+{% comment %} Certifications and training, shared by the home page and the Skills page. The list lives in _data/certifications.yml. {% endcomment %}
+{% for cert in site.data.certifications.certifications %}
 <article class="cv-entry cv-entry-tight has-logo">
-    <div class="org-logo"><img src="{{ '/assets/logos/comptia.png' | relative_url }}" alt="CompTIA logo" width="44" height="10"></div>
+    {% if cert.logo %}<div class="org-logo"><img src="{{ cert.logo | relative_url }}" alt="{{ cert.logo_alt }}" width="{{ cert.logo_w }}" height="{{ cert.logo_h }}"></div>
+    {% else %}<div class="org-logo" aria-hidden="true"><span class="org-logo-mono">{{ cert.mono }}</span></div>{% endif %}
     <div>
         <div class="cv-entry-head">
-            <h3>CompTIA Security+ (SY0-701)</h3>
-            <span class="cv-date">Issued Sep 2026</span>
+            <h3>{{ cert.name }}</h3>
+            <span class="cv-date">Issued {{ cert.date }}</span>
         </div>
-        <p class="cv-org">CompTIA</p>
+        <p class="cv-org">{{ cert.issuer }}</p>
+        <div class="cv-links"><a class="cv-link" href="{{ cert.verify_url }}" target="_blank" rel="noopener noreferrer" aria-label="Verify {{ cert.short }}">Verify</a></div>
     </div>
 </article>
+{% endfor %}
+{% if site.data.certifications.training.size > 0 %}
+<h3 class="cv-subgroup">Training</h3>
+{% for item in site.data.certifications.training %}
 <article class="cv-entry cv-entry-tight has-logo">
-    <div class="org-logo"><img src="{{ '/assets/logos/aws.png' | relative_url }}" alt="Amazon Web Services logo" width="44" height="27"></div>
+    <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">{{ item.mono }}</span></div>
     <div>
-        <div class="cv-entry-head">
-            <h3>AWS Certified Cloud Practitioner (CLF-C02)</h3>
-            <span class="cv-date">Issued Oct 2026</span>
-        </div>
-        <p class="cv-org">Amazon Web Services</p>
+        <h3>{{ item.name | escape }}</h3>
+        <p class="cv-org">{{ item.provider }}</p>
     </div>
 </article>
-<article class="cv-entry cv-entry-tight has-logo">
-    <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">CB</span></div>
-    <div>
-        <h3>Hands-On Security Labs: SQL Injection &amp; Wireshark Packet Filtering</h3>
-        <p class="cv-org">Cyberbit Cyber Range</p>
-    </div>
-</article>
+{% endfor %}
+{% endif %}

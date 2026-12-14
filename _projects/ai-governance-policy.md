@@ -4,6 +4,10 @@ description: "A graduate capstone with Collette Travel: an information security 
 rank: 8
 technologies: ["AI Governance", "Security Policy", "Risk Assessment", "Compliance Planning", "DCWF Work Roles"]
 categories: ["GRC", "AI Security", "Academic"]
+projects_group: featured
+card_image: "/public/projects/ai-governance-policy/cover-PLACEHOLDER.svg"
+card_image_alt: "Placeholder image for the AI governance capstone"
+finding: "Found: TODO"
 ---
 
 ## Overview

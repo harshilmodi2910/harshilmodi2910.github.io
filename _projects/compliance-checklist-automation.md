@@ -1,10 +1,13 @@
 ---
 title: "Compliance-Checklist-Automation"
-description: "A zero-dependency Linux hardening scanner that checks 12 controls based on the CIS Ubuntu 22.04 Benchmark, with remediation guidance and JSON reports. Runs without root."
+description: "Checks 12 controls from the CIS Ubuntu 22.04 Benchmark on a Linux host and gives remediation guidance and JSON reports. No dependencies, and it runs without root."
 rank: 5
 technologies: ["Python", "CIS Benchmarks", "pytest", "GitHub Actions"]
 categories: ["GRC", "Hardening"]
 github_url: "https://github.com/harshilmodi2910/Compliance-Checklist-Automation"
+card_title: "Compliance Checklist Automation"
+projects_group: grc
+finding: "Learned: an incomplete scan shouldn't look like a normal failure, so it gets its own exit code."
 ---
 
 ## Overview

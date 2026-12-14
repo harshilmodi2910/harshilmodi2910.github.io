@@ -5,6 +5,13 @@ title: "Projects"
 description: "Security tools, detection labs, and GRC work by Harshil Modi"
 ---
 
+{% comment %}
+  Featured cards first, then the rest grouped by projects_group (set in each _projects/*.md).
+  Group headings and their order live in _data/project_groups.yml. Cards use card_title when a
+  project's title is its repo name, and show the "finding" line from the front matter.
+{% endcomment %}
+{% assign all_projects = site.projects | sort: 'rank' %}
+{% assign featured = all_projects | where: "projects_group", "featured" %}
 <div class="cv">
     <header class="cv-head">
         <div>
@@ -13,15 +20,47 @@ description: "Security tools, detection labs, and GRC work by Harshil Modi"
         </div>
     </header>
 
-    <section class="cv-block" aria-labelledby="h-all">
-        <h2 id="h-all">All work</h2>
+    <section class="cv-block" id="featured" aria-labelledby="h-featured">
+        <h2 id="h-featured">Featured</h2>
         <div class="cv-body">
-            {% assign all_projects = site.projects | sort: 'rank' %}
-            {% for project in all_projects %}
+            <div class="featured-grid">
+                {% for project in featured %}
+                <article class="featured-card">
+                    {% if project.card_image %}
+                    <a class="featured-media" href="{{ project.url | relative_url }}" tabindex="-1">
+                        <img src="{{ project.card_image | relative_url }}" alt="{{ project.card_image_alt }}" width="800" height="460" loading="lazy">
+                    </a>
+                    {% endif %}
+                    <div class="featured-body">
+                        <h3><a href="{{ project.url | relative_url }}">{{ project.card_title | default: project.title }}</a></h3>
+                        <p class="cv-text">{{ project.description }}</p>
+                        {% if project.card_note %}<p class="project-note">{{ project.card_note }}</p>{% endif %}
+                        {% if project.finding %}<p class="project-finding">{{ project.finding }}</p>{% endif %}
+                        {% if project.technologies %}<p class="cv-tech">{{ project.technologies | join: ', ' }}</p>{% endif %}
+                        <div class="cv-links">
+                            <a class="cv-link" href="{{ project.url | relative_url }}">Write-up</a>
+                            {% if project.github_url %}<a class="cv-link" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">Source on GitHub</a>{% endif %}
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    {% for group in site.data.project_groups %}
+    {% assign group_projects = all_projects | where: "projects_group", group.id %}
+    {% if group_projects.size > 0 %}
+    <section class="cv-block" id="{{ group.id }}" aria-labelledby="h-{{ group.id }}">
+        <h2 id="h-{{ group.id }}">{{ group.title | escape }}</h2>
+        <div class="cv-body">
+            {% for project in group_projects %}
             {% assign live_url = project.demo_url | default: project.deployment_url %}
             <article class="cv-entry">
-                <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
+                <h3><a href="{{ project.url | relative_url }}">{{ project.card_title | default: project.title }}</a></h3>
                 <p class="cv-text">{{ project.description }}</p>
+                {% if project.card_note %}<p class="project-note">{{ project.card_note }}</p>{% endif %}
+                {% if project.finding %}<p class="project-finding">{{ project.finding }}</p>{% endif %}
                 {% if project.technologies %}<p class="cv-tech">{{ project.technologies | join: ', ' }}</p>{% endif %}
                 <div class="cv-links">
                     <a class="cv-link" href="{{ project.url | relative_url }}">Write-up</a>
@@ -30,10 +69,14 @@ description: "Security tools, detection labs, and GRC work by Harshil Modi"
                 </div>
             </article>
             {% endfor %}
+            {% if forloop.last %}
             <p class="cv-aside">
                 Every repository is on GitHub:
                 <a href="https://github.com/harshilmodi2910?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/harshilmodi2910</a>
             </p>
+            {% endif %}
         </div>
     </section>
+    {% endif %}
+    {% endfor %}
 </div>

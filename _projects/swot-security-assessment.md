@@ -4,6 +4,8 @@ description: "A graduate assessment of a small software firm's security, using S
 rank: 9
 technologies: ["NIST CSF", "SWOT Analysis", "Risk Assessment", "Executive Reporting"]
 categories: ["GRC", "Academic"]
+projects_group: grc
+finding: "Found: TODO"
 ---
 
 ## Overview

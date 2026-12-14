@@ -9,7 +9,7 @@
   detailsUrl: "/projects/soc-home-lab/"
 
 - id: "logsentry"
-  title: "logsentry"
+  title: "LogSentry"
   domain: "github.com/harshilmodi2910"
   liveUrl: "https://github.com/harshilmodi2910/logsentry"
   description: "A zero-dependency Python CLI that parses SSH auth logs and Apache/Nginx access logs to flag brute-force attempts, logins after repeated failures, web scanning, and off-hours logins."
@@ -19,7 +19,7 @@
   detailsUrl: "/projects/logsentry/"
 
 - id: "reconpy"
-  title: "reconpy"
+  title: "ReconPy"
   domain: "github.com/harshilmodi2910"
   liveUrl: "https://github.com/harshilmodi2910/reconpy"
   description: "A concurrent TCP port scanner with banner-based service identification and TTL-based OS fingerprinting, backed by 39 unit and integration tests running in GitHub Actions on Windows, Linux, and macOS."

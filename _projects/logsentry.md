@@ -6,6 +6,9 @@ featured: true
 technologies: ["Python", "Regex Parsing", "Log Analysis", "CLI"]
 categories: ["Detection", "Blue Team"]
 github_url: "https://github.com/harshilmodi2910/logsentry"
+card_title: "LogSentry"
+projects_group: detection
+finding: "Learned: auth.log timestamps have no year, so the year has to be guessed, and that breaks across a December/January boundary."
 ---
 
 ## Overview
