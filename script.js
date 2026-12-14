@@ -31,13 +31,24 @@
         });
     }
 
-    // Top progress trace follows the scroll position; set on the navbar so the line and its packet share it (0 at the top, 1 at the bottom).
-    var bar = document.querySelector('.scroll-progress');
+    // Network scroll progress: --scroll (0 at the top, 1 at the bottom) drives the wire
+    // and its packet; each device lights up once the packet reaches it, and the last
+    // one reached is marked current.
+    var bar = document.querySelector('.net-progress');
     if (bar) {
+        var nodes = bar.querySelectorAll('.net-node');
         var ticking = false;
         var update = function () {
             var max = root.scrollHeight - window.innerHeight;
-            bar.parentNode.style.setProperty('--scroll', max > 0 ? Math.min(1, window.scrollY / max) : 0);
+            var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            bar.style.setProperty('--scroll', p);
+            var last = nodes.length - 1, current = -1;
+            for (var i = 0; i <= last; i++) {
+                var lit = p > 0.002 && p >= i / last - 0.001;
+                nodes[i].classList.toggle('is-lit', lit);
+                if (lit) current = i;
+            }
+            for (var j = 0; j <= last; j++) nodes[j].classList.toggle('is-current', j === current);
             ticking = false;
         };
         var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
@@ -143,5 +154,28 @@
     var blob = document.querySelector('.photo-frame');
     if (blob && window.matchMedia('(prefers-reduced-motion: reduce)').matches && blob.pauseAnimations) {
         blob.pauseAnimations();
+    }
+    // Hanging name tag: with a mouse, it drops down and swings when the pointer is over the
+    // portrait (or the tag itself) and goes away as soon as the pointer leaves. Touch has no
+    // hover, so a tap toggles it; a tap elsewhere or Esc closes it.
+    var photo = document.querySelector('.photo-blob');
+    if (photo && photo.querySelector('.name-tag')) {
+        photo.addEventListener('pointerenter', function (e) {
+            if (e.pointerType === 'mouse') photo.classList.add('is-tag-open');
+        });
+        photo.addEventListener('pointerleave', function (e) {
+            if (e.pointerType === 'mouse') photo.classList.remove('is-tag-open');
+        });
+        photo.addEventListener('click', function (e) {
+            if (e.target.closest('.name-tag-card')) return; // let the link open
+            if (e.pointerType === 'mouse') { photo.classList.add('is-tag-open'); return; }
+            photo.classList.toggle('is-tag-open');
+        });
+        document.addEventListener('click', function (e) {
+            if (!photo.contains(e.target)) photo.classList.remove('is-tag-open');
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') photo.classList.remove('is-tag-open');
+        });
     }
 })();
