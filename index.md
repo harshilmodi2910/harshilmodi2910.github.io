@@ -15,6 +15,15 @@ scripts: |
     const el = document.getElementById('loader-shield');
     if (el) el._shield = mountShield(el, { shapes: '/assets/3d/cyber-security-shapes.json', spin: true, label: 'Loading' });
   </script>
+  <script type="module">
+    // The intro portrait hatches from a 3D egg (the flat SVG egg in the page is the fallback)
+    const blob = document.querySelector('.photo-blob.is-egg');
+    if (blob) {
+      import('/assets/js/egg3d.js?v=5').then(({ mountEgg }) => {
+        if (blob.classList.contains('is-egg') && !blob.classList.contains('is-hatching')) blob._egg3d = mountEgg(blob);
+      }).catch(() => {});
+    }
+  </script>
   <script src="/assets/js/binary-field.js?v=3" defer></script>
   <script src="/assets/js/terminal.js?v=2" defer></script>
 ---
@@ -110,6 +119,11 @@ scripts: |
                 function hatch() {
                     if (started) return;
                     started = true;
+                    // the 3D egg, once it has drawn; else the flat one
+                    var egg3d = blob._egg3d;
+                    if (egg3d && egg3d.ready) { egg3d.play(); return; }
+                    if (egg3d) egg3d.dispose();
+                    blob.classList.remove('is-egg3d');
                     blob.classList.add('is-hatching');
                     setTimeout(function () {
                         blob.classList.remove('is-egg', 'is-hatching');
