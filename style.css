@@ -619,6 +619,111 @@ a { color: inherit; }
 
 .cv-text strong { color: var(--color-text); font-weight: 600; }
 
+/* ---------- Skills, Experience and Contact pages: cards, stats, timeline ----------
+   Cards share the facts-card look (border, --color-card, violet icon tile). In a
+   section that has scrolled in (.cv-block.in, script.js) they rise in one after
+   another (--i, set in the markup); without that script they simply show. */
+.detail-cards,
+.stat-grid,
+.contact-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s3);
+}
+.detail-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.contact-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--s4); }
+/* email (the main way in) and resume take a full row each, LinkedIn and GitHub share one */
+.contact-cards > li:first-child,
+.contact-cards > li:last-child { grid-column: 1 / -1; }
+@media (max-width: 560px) {
+  .contact-cards { grid-template-columns: minmax(0, 1fr); }
+  .contact-hint { display: none; }
+  .stat { padding: var(--s3); }
+  .stat-num { font-size: 1.5rem; }
+}
+
+.detail-card,
+.stat,
+.contact-card {
+  display: block;
+  padding: var(--s4);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-card);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.35s ease;
+}
+.detail-card:hover,
+.stat:hover,
+.contact-card:hover,
+.contact-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+  box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+.detail-card .fact-icon,
+.stat .fact-icon,
+.contact-card .fact-icon { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.detail-card:hover .fact-icon,
+.stat:hover .fact-icon,
+.contact-card:hover .fact-icon { transform: scale(1.08) rotate(-4deg); }
+.detail-card h3 { margin-top: var(--s3); font-size: var(--text-body); font-weight: 600; line-height: 1.35; }
+.detail-card p { margin-top: var(--s2); font-size: var(--text-small); line-height: 1.65; color: var(--color-text-secondary); }
+
+.stat { display: grid; gap: 0.35rem; align-content: start; }
+.stat .fact-icon { margin-bottom: var(--s2); }
+.stat-num { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; color: var(--color-text); font-variant-numeric: tabular-nums; }
+.stat-label { font-size: var(--text-small); line-height: 1.5; color: var(--color-text-secondary); }
+
+/* contact: icon tile, label over value, a hint or arrow on the right */
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.contact-text { display: grid; gap: 0.1rem; flex: 1; min-width: 0; }
+.contact-label { font-size: var(--text-meta); color: var(--color-text-muted); letter-spacing: 0.02em; }
+.contact-value { font-weight: 600; overflow-wrap: anywhere; }
+.contact-hint { flex: none; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-muted); }
+.contact-arrow { flex: none; width: 18px; height: 18px; color: var(--color-text-muted); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease; }
+.contact-card:hover .contact-arrow,
+.contact-card:focus-visible .contact-arrow { color: var(--color-accent); transform: translate(2px, -2px); }
+.contact-card[download]:hover .contact-arrow { transform: translateY(2px); }
+
+/* languages: icon tile, name, level */
+.lang-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); }
+.lang-list li { display: flex; align-items: center; gap: var(--s3); font-size: var(--text-small); color: var(--color-text-secondary); }
+.lang-list strong { display: block; color: var(--color-text); font-weight: 600; }
+
+/* experience: a thin line joins the logos, a dot marks each role */
+.timeline .cv-entry.has-logo { position: relative; }
+.timeline .cv-entry.has-logo:not(:last-of-type)::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 52px;
+  bottom: calc(-1 * var(--s5) + 4px);
+  width: 1px;
+  background: linear-gradient(var(--color-accent), color-mix(in srgb, var(--color-accent) 10%, transparent));
+  opacity: 0.55;
+}
+.timeline .org-logo { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal .cv-block :is(.detail-card, .stat, .contact-cards > li) { opacity: 0; transform: translateY(12px); }
+  .js-reveal .cv-block.in :is(.detail-card, .stat, .contact-cards > li) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.5s ease calc(var(--i, 0) * 0.07s), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 0.07s),
+      border-color 0.25s ease, box-shadow 0.35s ease;
+  }
+  .js-reveal .cv-block.in :is(.detail-card, .stat):hover { transform: translateY(-3px); transition-delay: 0s; }
+}
+
 /* ---------- Skills: logo chips in groups (brought back from the original site) ---------- */
 .skill-group + .skill-group { margin-top: var(--s5); }
 .skill-group h3 {
