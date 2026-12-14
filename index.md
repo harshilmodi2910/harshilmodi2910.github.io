@@ -5,7 +5,6 @@ loader: true
 title: "Cybersecurity Analyst Portfolio"
 description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management, Nova Southeastern University) with hands-on experience in network monitoring, vulnerability scanning, SIEM detection, and GRC. CompTIA Security+ and AWS Cloud Practitioner."
 scripts: |
-  <script src="/assets/js/binary-field.js?v=3" defer></script>
   <script src="/assets/js/terminal.js?v=2" defer></script>
 ---
 
@@ -152,7 +151,7 @@ scripts: |
             {% assign others = site.projects | where_exp: "p", "p.featured != true" | sort: 'rank' %}
             <p class="cv-aside">
                 Also:
-                {% for project in others %}<a href="{{ project.url | relative_url }}">{{ project.title }}</a>{% unless forloop.last %}{% if forloop.rindex == 2 %}, and {% else %}, {% endif %}{% endunless %}{% endfor %}.
+                {% for project in others %}<a href="{{ project.url | relative_url }}">{{ project.card_title | default: project.title }}</a>{% unless forloop.last %}{% if forloop.rindex == 2 %}, and {% else %}, {% endif %}{% endunless %}{% endfor %}.
                 <a href="{{ '/projects/' | relative_url }}">All projects</a>
             </p>
         </div>
@@ -161,102 +160,15 @@ scripts: |
     <section class="cv-block" id="skills" aria-labelledby="h-skills">
         <h2 id="h-skills">Skills</h2>
         <div class="cv-body">
-            {% include skill-icons.html %}
-            <div class="skill-group">
-                <h3>Security operations &amp; AppSec</h3>
-                <ul class="skill-chips">
-                    <li class="skill" style="--i:0"><svg class="skill-icon" aria-hidden="true"><use href="#si-pulse"/></svg>Wazuh SIEM</li>
-                    <li class="skill" style="--i:1"><img class="skill-logo" src="{{ '/assets/skills/splunk.svg' | relative_url }}" alt="" width="16" height="16">Splunk</li>
-                    <li class="skill" style="--i:2"><img class="skill-logo" src="{{ '/assets/skills/wireshark.svg' | relative_url }}" alt="" width="16" height="16">Wireshark</li>
-                    <li class="skill" style="--i:3"><svg class="skill-icon" aria-hidden="true"><use href="#si-terminal"/></svg>tcpdump</li>
-                    <li class="skill" style="--i:4"><svg class="skill-icon" aria-hidden="true"><use href="#si-radar"/></svg>Nessus</li>
-                    <li class="skill" style="--i:5"><svg class="skill-icon" aria-hidden="true"><use href="#si-network"/></svg>Nmap</li>
-                    <li class="skill" style="--i:6"><img class="skill-logo" src="{{ '/assets/skills/metasploit.svg' | relative_url }}" alt="" width="16" height="16">Metasploit</li>
-                    <li class="skill" style="--i:7"><img class="skill-logo" src="{{ '/assets/skills/burpsuite.svg' | relative_url }}" alt="" width="16" height="16">Burp Suite</li>
-                    <li class="skill" style="--i:8"><svg class="skill-icon" aria-hidden="true"><use href="#si-bug"/></svg>Nikto</li>
-                    <li class="skill" style="--i:9"><svg class="skill-icon" aria-hidden="true"><use href="#si-crosshair"/></svg>MITRE ATT&amp;CK</li>
-                    <li class="skill" style="--i:10"><svg class="skill-icon" aria-hidden="true"><use href="#si-flask"/></svg>Atomic Red Team</li>
-                    <li class="skill" style="--i:11"><svg class="skill-icon" aria-hidden="true"><use href="#si-eye"/></svg>Sysmon</li>
-                    <li class="skill" style="--i:12"><svg class="skill-icon" aria-hidden="true"><use href="#si-shield"/></svg>Secure SDLC</li>
-                </ul>
-            </div>
-            <div class="skill-group">
-                <h3>Cloud, identity &amp; networking</h3>
-                <ul class="skill-chips">
-                    <li class="skill" style="--i:13"><img class="skill-logo skill-logo-tile" src="{{ '/assets/skills/aws.svg' | relative_url }}" alt="" width="16" height="16">AWS (EC2, S3, IAM, VPC)</li>
-                    <li class="skill" style="--i:14"><svg class="skill-icon" aria-hidden="true"><use href="#si-users"/></svg>Active Directory</li>
-                    <li class="skill" style="--i:15"><img class="skill-logo" src="{{ '/assets/skills/azure.svg' | relative_url }}" alt="" width="16" height="16">Microsoft Entra ID</li>
-                    <li class="skill" style="--i:16"><svg class="skill-icon" aria-hidden="true"><use href="#si-key"/></svg>IAM &amp; Least Privilege</li>
-                    <li class="skill" style="--i:17"><svg class="skill-icon" aria-hidden="true"><use href="#si-layers"/></svg>TCP/IP &amp; OSI</li>
-                    <li class="skill" style="--i:18"><svg class="skill-icon" aria-hidden="true"><use href="#si-globe"/></svg>DNS / DHCP / VPN</li>
-                    <li class="skill" style="--i:19"><svg class="skill-icon" aria-hidden="true"><use href="#si-flame"/></svg>Firewalls &amp; Routing</li>
-                    <li class="skill" style="--i:20"><img class="skill-logo" src="{{ '/assets/skills/linux.svg' | relative_url }}" alt="" width="16" height="16">Linux (Ubuntu, Kali)</li>
-                    <li class="skill" style="--i:21"><img class="skill-logo" src="{{ '/assets/skills/windows.svg' | relative_url }}" alt="" width="16" height="16">Windows Server</li>
-                    <li class="skill" style="--i:22"><img class="skill-logo" src="{{ '/assets/skills/virtualbox.svg' | relative_url }}" alt="" width="16" height="16">VirtualBox</li>
-                    <li class="skill" style="--i:23"><svg class="skill-icon" aria-hidden="true"><use href="#si-lock"/></svg>PKI, TLS &amp; Crypto</li>
-                </ul>
-            </div>
-            <div class="skill-group">
-                <h3>Governance, risk &amp; compliance</h3>
-                <ul class="skill-chips">
-                    <li class="skill" style="--i:24"><svg class="skill-icon" aria-hidden="true"><use href="#si-scale"/></svg>NIST CSF</li>
-                    <li class="skill" style="--i:25"><svg class="skill-icon" aria-hidden="true"><use href="#si-award"/></svg>ISO 27001</li>
-                    <li class="skill" style="--i:26"><svg class="skill-icon" aria-hidden="true"><use href="#si-card"/></svg>PCI DSS</li>
-                    <li class="skill" style="--i:27"><svg class="skill-icon" aria-hidden="true"><use href="#si-checklist"/></svg>CIS Benchmarks</li>
-                    <li class="skill" style="--i:28"><svg class="skill-icon" aria-hidden="true"><use href="#si-audit"/></svg>IS Auditing</li>
-                    <li class="skill" style="--i:29"><svg class="skill-icon" aria-hidden="true"><use href="#si-handshake"/></svg>Third-Party Risk</li>
-                    <li class="skill" style="--i:30"><svg class="skill-icon" aria-hidden="true"><use href="#si-fileshield"/></svg>Security Policy</li>
-                </ul>
-            </div>
-            <div class="skill-group">
-                <h3>Development &amp; automation</h3>
-                <ul class="skill-chips">
-                    <li class="skill" style="--i:31"><img class="skill-logo" src="{{ '/assets/skills/python.svg' | relative_url }}" alt="" width="16" height="16">Python</li>
-                    <li class="skill" style="--i:32"><img class="skill-logo skill-logo-tile" src="{{ '/assets/skills/django.svg' | relative_url }}" alt="" width="16" height="16">Django</li>
-                    <li class="skill" style="--i:33"><img class="skill-logo skill-logo-tile" src="{{ '/assets/skills/flask.svg' | relative_url }}" alt="" width="16" height="16">Flask</li>
-                    <li class="skill" style="--i:34"><img class="skill-logo" src="{{ '/assets/skills/postgresql.svg' | relative_url }}" alt="" width="16" height="16">PostgreSQL</li>
-                    <li class="skill" style="--i:35"><img class="skill-logo skill-logo-tile" src="{{ '/assets/skills/mysql.svg' | relative_url }}" alt="" width="16" height="16">MySQL</li>
-                    <li class="skill" style="--i:36"><img class="skill-logo" src="{{ '/assets/skills/mongodb.svg' | relative_url }}" alt="" width="16" height="16">MongoDB</li>
-                    <li class="skill" style="--i:37"><img class="skill-logo skill-logo-tile" src="{{ '/assets/skills/bash.svg' | relative_url }}" alt="" width="16" height="16">Bash</li>
-                    <li class="skill" style="--i:38"><img class="skill-logo" src="{{ '/assets/skills/powershell.svg' | relative_url }}" alt="" width="16" height="16">PowerShell</li>
-                    <li class="skill" style="--i:39"><img class="skill-logo" src="{{ '/assets/skills/git.svg' | relative_url }}" alt="" width="16" height="16">Git</li>
-                    <li class="skill" style="--i:40"><img class="skill-logo" src="{{ '/assets/skills/githubactions.svg' | relative_url }}" alt="" width="16" height="16">GitHub Actions</li>
-                    <li class="skill" style="--i:41"><img class="skill-logo" src="{{ '/assets/skills/jira.svg' | relative_url }}" alt="" width="16" height="16">Jira Service Desk</li>
-                </ul>
-            </div>
+            {% include skill-groups.html %}
+            <p class="cv-aside"><a href="{{ '/skills/' | relative_url }}">All skills, languages and working style</a></p>
         </div>
     </section>
 
     <section class="cv-block" id="certifications" aria-labelledby="h-certifications">
-        <h2 id="h-certifications">Certifications</h2>
+        <h2 id="h-certifications">Certifications &amp; training</h2>
         <div class="cv-body">
-            <article class="cv-entry cv-entry-tight has-logo">
-                <div class="org-logo"><img src="{{ '/assets/logos/comptia.png' | relative_url }}" alt="CompTIA logo" width="44" height="10"></div>
-                <div>
-                    <div class="cv-entry-head">
-                        <h3>CompTIA Security+ (SY0-701)</h3>
-                        <span class="cv-date">Issued Sep 2026</span>
-                    </div>
-                    <p class="cv-org">CompTIA</p>
-                </div>
-            </article>
-            <article class="cv-entry cv-entry-tight has-logo">
-                <div class="org-logo"><img src="{{ '/assets/logos/aws.png' | relative_url }}" alt="Amazon Web Services logo" width="44" height="27"></div>
-                <div>
-                    <div class="cv-entry-head">
-                        <h3>AWS Certified Cloud Practitioner (CLF-C02)</h3>
-                        <span class="cv-date">Issued Oct 2026</span>
-                    </div>
-                    <p class="cv-org">Amazon Web Services</p>
-                </div>
-            </article>
-            <article class="cv-entry cv-entry-tight has-logo">
-                <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">CB</span></div>
-                <div>
-                    <h3>Hands-On Security Labs: SQL Injection &amp; Wireshark Packet Filtering</h3>
-                    <p class="cv-org">Cyberbit Cyber Range</p>
-                </div>
-            </article>
+            {% include certifications.html %}
         </div>
     </section>
 
@@ -315,38 +227,14 @@ scripts: |
                 </div>
             </article>
 
+            <p class="cv-aside"><a href="{{ '/experience/' | relative_url }}">Full experience and education</a></p>
         </div>
     </section>
 
     <section class="cv-block" id="education" aria-labelledby="h-education">
         <h2 id="h-education">Education</h2>
         <div class="cv-body">
-            <article class="cv-entry has-logo">
-                <div class="org-logo"><img src="{{ '/assets/logos/nsu.png' | relative_url }}" alt="Nova Southeastern University seal" width="28" height="28"></div>
-                <div>
-                    <div class="cv-entry-head">
-                        <h3>M.S. Cybersecurity Management</h3>
-                        <span class="cv-date">Jan 2025 to Dec 2026</span>
-                    </div>
-                    <p class="cv-org">Nova Southeastern University · Fort Lauderdale, FL</p>
-                    <p class="cv-note">GPA 3.67</p>
-                    <p class="cv-callout"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 10h16"/><path d="M12 3 4 7v3h16V7z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg><span>NSU is designated by the NSA as a National Center of Academic Excellence in Cyber Defense <span class="nowrap">(CAE-CD)</span> and Cyber Research <span class="nowrap">(CAE-R)</span>.</span></p>
-                    <p class="cv-text"><strong>Relevant coursework:</strong><br>Information Security Governance · Information System Auditing · Information Security Operations Management · Telecommunications and Computer Networking · Ethics in Computing</p>
-                    <p class="cv-text"><strong>Capstone:</strong> Governing AI in Tourism: Information Security Policy Development and Compliance Plan for Collette Travel. I worked on scope, risk management, the recommended solution, and cost planning with a real business advisor.</p>
-                    <p class="cv-text"><strong>Activities:</strong> Member, NSU_eHACKERs Cybersecurity Student Club</p>
-                </div>
-            </article>
-            <article class="cv-entry has-logo">
-                <div class="org-logo"><img src="{{ '/assets/logos/gtu.png' | relative_url }}" alt="Gujarat Technological University logo" width="23" height="28"></div>
-                <div>
-                    <div class="cv-entry-head">
-                        <h3>B.E. Computer Engineering</h3>
-                        <span class="cv-date">2020 to 2024</span>
-                    </div>
-                    <p class="cv-org">Gujarat Technological University, India</p>
-                    <p class="cv-text">Foundation in programming, networking, operating systems, and databases.</p>
-                </div>
-            </article>
+            {% include education.html %}
         </div>
     </section>
 

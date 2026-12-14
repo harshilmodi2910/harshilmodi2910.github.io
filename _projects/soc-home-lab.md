@@ -6,6 +6,10 @@ featured: true
 technologies: ["Wazuh 4.14", "Sysmon", "Atomic Red Team", "Kali Linux", "VirtualBox", "MITRE ATT&CK"]
 categories: ["SOC", "Detection"]
 github_url: "https://github.com/harshilmodi2910/wazuh-soc-home-lab"
+projects_group: featured
+card_image: "/public/projects/soc-home-lab/cover.svg"
+card_image_alt: "Illustration of the lab: a terminal window running an Atomic Red Team test against the Windows 11 endpoint"
+finding: "Found: a port scan from Kali raised no alert at all. The Windows firewall dropped the packets before anything was logged."
 ---
 
 ## Overview
@@ -37,3 +41,7 @@ I ran five scenarios against the Windows endpoint. For each one I wrote down wha
 - **No alert doesn't mean nothing happened.** The port scan produced zero events because of the firewall profile, not because the attacker was clever.
 - **Logs are sensitive data.** The test account's password was readable in the full command line captured by the alert.
 - **Clock sync matters.** Correlating across sources means managing time on every one of them.
+
+## Limitations
+
+Wazuh alert timestamps and Sysmon event times differed by up to about 35 seconds, in both directions (Wazuh earlier in some samples, later in others), because the VM clocks weren't synchronized and, for some alerts, because of delivery delay. Alerts are matched to tests by sequence and command line, not by exact timestamp.

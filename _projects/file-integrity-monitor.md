@@ -1,10 +1,13 @@
 ---
 title: "File-Integrity-Monitor"
-description: "A Python command-line file integrity monitor: it hashes a directory into a JSON baseline, then reports which files were added, removed, or modified since. Standard library only."
+description: "Hashes a directory into a JSON baseline, then reports which files were added, removed, or modified since. Standard library only."
 rank: 6
 technologies: ["Python", "SHA-256 / BLAKE2", "pytest", "GitHub Actions"]
 categories: ["Detection", "Blue Team"]
 github_url: "https://github.com/harshilmodi2910/File-Integrity-Monitor"
+card_title: "File Integrity Monitor"
+projects_group: detection
+finding: "Learned: renames show up as a removal plus an addition, and permission or ownership changes go unnoticed."
 ---
 
 ## Overview

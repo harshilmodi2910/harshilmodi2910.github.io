@@ -4,6 +4,8 @@ description: "Practical attack and traffic-analysis simulations on the Cyberbit 
 rank: 10
 technologies: ["Cyberbit Cyber Range", "Wireshark", "SQL Injection", "Packet Analysis"]
 categories: ["Hands-on Labs", "Web Security", "Network Analysis"]
+projects_group: labs
+finding: "Found: TODO"
 ---
 
 ## Overview

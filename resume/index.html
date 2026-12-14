@@ -85,11 +85,11 @@ head: '<link rel="stylesheet" href="/resume/resume.css?v=3">'
                 </div>
                 <p class="cv-org">Way to Web Pvt. Ltd, Ahmedabad, India</p>
                 <ul class="cv-list">
-                    <li>Developed and maintained backend architecture and RESTful APIs for 4 client web applications using Python, Django, and Flask, focusing on input sanitization and secure data handling practices.</li>
-                    <li>Used Wireshark and tcpdump to inspect HTTP request/response flows during API integration, validating secure data transmission and analyzing packet behavior across endpoints.</li>
-                    <li>Created lightweight Python automation scripts to streamline local development setups and standardize configuration management across engineering environments.</li>
-                    <li>Designed and optimized database schemas across MySQL, PostgreSQL, and MongoDB, writing indexed queries to preserve data integrity and keep retrieval fast.</li>
-                    <li>Diagnosed and resolved 5 to 10 software and deployment bugs weekly within an agile workflow, keeping applications stable through feature releases.</li>
+                    <li>Built and maintained backends and REST APIs for 4 client web apps in Python, Django, and Flask, paying attention to input validation and how sensitive data was handled.</li>
+                    <li>Used Wireshark and tcpdump to inspect HTTP requests and responses while integrating APIs, to check that data moved between endpoints the way we expected.</li>
+                    <li>Wrote small Python scripts to set up local development environments and keep configuration consistent across the team's machines.</li>
+                    <li>Designed database schemas in MySQL, PostgreSQL, and MongoDB and wrote indexed queries to keep lookups fast.</li>
+                    <li>Fixed 5 to 10 software and deployment bugs a week as part of an agile team shipping regular feature releases.</li>
                 </ul>
             </article>
 
@@ -100,10 +100,10 @@ head: '<link rel="stylesheet" href="/resume/resume.css?v=3">'
                 </div>
                 <p class="cv-org">Matangi Printing Press Pvt. Ltd., Ahmedabad, India</p>
                 <ul class="cv-list">
-                    <li>Configured and deployed desktop workstations, network printers, and baseline firewall/router settings while executing OS patch management and security hotfixes to eliminate known vulnerabilities.</li>
+                    <li>Configured and deployed desktop workstations, network printers, and baseline firewall and router settings, and applied OS patches and security hotfixes to close known vulnerabilities on managed machines.</li>
                     <li>Administered user accounts, service permissions, and secure email configurations within Microsoft 365, maintaining baseline access controls for internal staff.</li>
                     <li>Provided first-line technical support, diagnosing and resolving daily hardware, software, and LAN connectivity issues to minimize employee downtime.</li>
-                    <li>Maintained inventory records for IT hardware, software licenses, and peripheral assets, tracking device lifecycles to prevent unauthorized equipment access and support compliance.</li>
+                    <li>Kept the IT asset inventory current for hardware, software licenses, and peripherals, including when devices were issued, moved, or retired.</li>
                 </ul>
             </article>
         </div>
@@ -193,22 +193,27 @@ head: '<link rel="stylesheet" href="/resume/resume.css?v=3">'
 
     <!-- Certifications -->
     <div class="cv-block" role="region" aria-labelledby="cv-certs">
-        <h2 id="cv-certs">Certifications</h2>
+        <h2 id="cv-certs">Certifications &amp; training</h2>
         <div class="cv-body">
+            {% comment %} the list lives in _data/certifications.yml {% endcomment %}
+            {% for cert in site.data.certifications.certifications %}
             <article class="cv-entry cv-entry-tight">
                 <div class="cv-entry-head">
-                    <h3>CompTIA Security+ (SY0-701)</h3>
-                    <span class="cv-date">Sep 2026</span>
+                    <h3>{{ cert.name }}</h3>
+                    <span class="cv-date">{{ cert.date }}</span>
                 </div>
-                <p class="cv-org">CompTIA</p>
+                <p class="cv-org">{{ cert.issuer }} · <a class="cv-link" href="{{ cert.verify_url }}" target="_blank" rel="noopener" aria-label="Verify {{ cert.short }}">Verify</a></p>
             </article>
+            {% endfor %}
+            {% if site.data.certifications.training.size > 0 %}
+            <h3 class="cv-subgroup">Training</h3>
+            {% for item in site.data.certifications.training %}
             <article class="cv-entry cv-entry-tight">
-                <div class="cv-entry-head">
-                    <h3>AWS Certified Cloud Practitioner (CLF-C02)</h3>
-                    <span class="cv-date">Oct 2026</span>
-                </div>
-                <p class="cv-org">Amazon Web Services</p>
+                <h3>{{ item.name | escape }}</h3>
+                <p class="cv-org">{{ item.provider }}</p>
             </article>
+            {% endfor %}
+            {% endif %}
         </div>
     </div>
 
@@ -219,7 +224,7 @@ head: '<link rel="stylesheet" href="/resume/resume.css?v=3">'
             <dl class="cv-skills">
                 <div>
                     <dt>Security operations</dt>
-                    <dd>SIEM and log analysis (Wazuh, Splunk academic), packet analysis (Wireshark, tcpdump), vulnerability assessment (Nessus, Nmap, Metasploit), adversary simulation (Atomic Red Team, MITRE ATT&amp;CK), endpoint telemetry (Sysmon), web app security (Burp Suite, Nikto), secure SDLC</dd>
+                    <dd>SIEM and log analysis (Wazuh, Splunk (academic)), packet analysis (Wireshark, tcpdump), vulnerability assessment (Nessus, Nmap, Metasploit), adversary simulation (Atomic Red Team, MITRE ATT&amp;CK), endpoint telemetry (Sysmon), web app security (Burp Suite, Nikto), secure SDLC</dd>
                 </div>
                 <div>
                     <dt>GRC</dt>

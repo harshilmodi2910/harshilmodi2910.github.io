@@ -1,0 +1,36 @@
+# Certifications and training, newest first.
+# Used by _includes/certifications.html (Skills and home pages) and /resume/.
+# Replace each VERIFY_URL_* placeholder with the credential's real verification link.
+
+certifications:
+  - name: "AWS Certified Cloud Practitioner (CLF-C02)"
+    short: "AWS Cloud Practitioner"
+    issuer: "Amazon Web Services"
+    date: "Oct 2026"
+    logo: "/assets/logos/aws.png"
+    logo_alt: "Amazon Web Services logo"
+    logo_w: 44
+    logo_h: 27
+    verify_url: "VERIFY_URL_AWS_CLOUD_PRACTITIONER"
+
+  - name: "CompTIA Security+ (SY0-701)"
+    short: "CompTIA Security+"
+    issuer: "CompTIA"
+    date: "Sep 2026"
+    logo: "/assets/logos/comptia.png"
+    logo_alt: "CompTIA logo"
+    logo_w: 44
+    logo_h: 10
+    verify_url: "VERIFY_URL_SECURITY_PLUS"
+
+  - name: "TestOut Security Pro"
+    short: "TestOut Security Pro"
+    issuer: "TestOut"
+    date: "Oct 2025"
+    mono: "TO"
+    verify_url: "VERIFY_URL_TESTOUT_SECURITY_PRO"
+
+training:
+  - name: "Hands-On Security Labs: SQL Injection & Wireshark Packet Filtering"
+    provider: "Cyberbit Cyber Range"
+    mono: "CB"

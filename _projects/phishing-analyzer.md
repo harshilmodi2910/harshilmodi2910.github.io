@@ -5,6 +5,9 @@ rank: 4
 technologies: ["Python", "Email Security", "SPF / DKIM / DMARC", "JSON"]
 categories: ["Email Security", "Blue Team"]
 github_url: "https://github.com/harshilmodi2910/Phishing-Analyzer"
+card_title: "Phishing Email Analyzer"
+projects_group: detection
+finding: "Found: TODO"
 ---
 
 ## Overview

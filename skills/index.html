@@ -1,0 +1,100 @@
+---
+layout: default
+ribbons: true
+title: "Skills"
+description: "Harshil Modi's security toolbox: SOC operations, cloud and identity, GRC frameworks, development, cryptography, plus certifications."
+---
+
+{% comment %}
+  The full skills page. The chips are shared with the home page (_includes/skill-groups.html);
+  the cards below hold the detail that does not fit there (taken from the resume).
+{% endcomment %}
+<div class="cv">
+    <header class="cv-head">
+        <div>
+            <h1 class="cv-name">Skills</h1>
+            <p class="cv-role">The tools, frameworks, and habits I work with</p>
+        </div>
+    </header>
+
+    <section class="cv-block" id="toolbox" aria-labelledby="h-toolbox">
+        <h2 id="h-toolbox">Toolbox</h2>
+        <div class="cv-body">
+            {% include skill-groups.html %}
+        </div>
+    </section>
+
+    <section class="cv-block" id="depth" aria-labelledby="h-depth">
+        <h2 id="h-depth">In depth</h2>
+        <div class="cv-body">
+            <div class="detail-cards">
+                <article class="detail-card" style="--i:0">
+                    <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-pulse"/></svg></span>
+                    <h3>Security operations</h3>
+                    <p>SIEM and log analysis (Wazuh, Splunk (academic)), packet analysis (Wireshark, tcpdump), vulnerability assessment (Nessus, Nmap, Metasploit (coursework)), adversary simulation (Atomic Red Team, MITRE ATT&amp;CK), endpoint telemetry (Sysmon), web app security (Burp Suite, Nikto (coursework)), secure SDLC (coursework).</p>
+                </article>
+                <article class="detail-card" style="--i:1">
+                    <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-scale"/></svg></span>
+                    <h3>Governance, risk &amp; compliance</h3>
+                    <p>NIST CSF, ISO 27001 (coursework), PCI DSS (coursework), CIS Benchmarks, information system auditing (coursework), third-party risk assessment (coursework), security policy and frameworks, AI governance and DCWF work roles.</p>
+                </article>
+                <article class="detail-card" style="--i:2">
+                    <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-key"/></svg></span>
+                    <h3>Cloud &amp; identity</h3>
+                    <p>AWS (EC2, S3, IAM, VPC) (coursework), Active Directory, Microsoft Entra ID (coursework), IAM (least privilege, ACLs), cloud architecture, the shared responsibility model.</p>
+                </article>
+                <article class="detail-card" style="--i:3">
+                    <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-network"/></svg></span>
+                    <h3>Networking &amp; systems</h3>
+                    <p>Linux (Ubuntu, Kali), Windows 11, Windows Server, macOS (coursework), TCP/IP, DNS, DHCP, VPN, firewalls, routing and switching, subnetting, the OSI model, VirtualBox.</p>
+                </article>
+                <article class="detail-card" style="--i:4">
+                    <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-terminal"/></svg></span>
+                    <h3>Development &amp; tools</h3>
+                    <p>Python (automation, REST APIs, Django, Flask), SQL (PostgreSQL, MySQL), MongoDB, Bash (coursework), PowerShell (coursework), Git, GitHub Actions, Jira Service Desk.</p>
+                </article>
+                <article class="detail-card" style="--i:5">
+                    <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-lock"/></svg></span>
+                    <h3>Cryptography</h3>
+                    <p>Symmetric and asymmetric encryption (AES, RSA, ECC), PKI (coursework), TLS/SSL (coursework), digital signatures.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="cv-block" id="working-style" aria-labelledby="h-working-style">
+        <h2 id="h-working-style">Working style</h2>
+        <div class="cv-body">
+            <ul class="skill-chips">
+                <li class="skill" style="--i:0"><svg class="skill-icon" aria-hidden="true"><use href="#si-pulse"/></svg>Incident triage &amp; prioritization</li>
+                <li class="skill" style="--i:1"><svg class="skill-icon" aria-hidden="true"><use href="#si-bug"/></svg>Root cause analysis</li>
+                <li class="skill" style="--i:2"><svg class="skill-icon" aria-hidden="true"><use href="#si-fileshield"/></svg>Technical documentation</li>
+                <li class="skill" style="--i:3"><svg class="skill-icon" aria-hidden="true"><use href="#si-users"/></svg>Cross-functional communication</li>
+                <li class="skill" style="--i:4"><svg class="skill-icon" aria-hidden="true"><use href="#si-scale"/></svg>Risk assessment</li>
+                <li class="skill" style="--i:5"><svg class="skill-icon" aria-hidden="true"><use href="#si-handshake"/></svg>End-user support</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="cv-block" id="languages" aria-labelledby="h-languages">
+        <h2 id="h-languages">Languages</h2>
+        <div class="cv-body">
+            <ul class="lang-list">
+                <li><span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-globe"/></svg></span><span><strong>English</strong> Fluent</span></li>
+                <li><span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-globe"/></svg></span><span><strong>Gujarati</strong> Native</span></li>
+                <li><span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-globe"/></svg></span><span><strong>Hindi</strong> Fluent</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="cv-block" id="certifications" aria-labelledby="h-certifications">
+        <h2 id="h-certifications">Certifications &amp; training</h2>
+        <div class="cv-body">
+            {% include certifications.html %}
+            <p class="cv-aside">
+                See them put to use in <a href="{{ '/projects/' | relative_url }}">my projects</a> and
+                <a href="{{ '/experience/' | relative_url }}">experience</a>.
+            </p>
+        </div>
+    </section>
+</div>

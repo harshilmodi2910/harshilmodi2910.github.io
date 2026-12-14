@@ -1,0 +1,10 @@
+# Headings on the Projects page, in order. Each project picks one with
+# projects_group in its front matter (_projects/*.md); "featured" is the top section.
+- id: detection
+  title: "Detection & SOC"
+- id: tools
+  title: "Security tools"
+- id: grc
+  title: "GRC & compliance"
+- id: labs
+  title: "Coursework & labs"

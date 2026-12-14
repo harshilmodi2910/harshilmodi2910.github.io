@@ -1,0 +1,96 @@
+---
+layout: default
+ribbons: true
+title: "Experience"
+description: "Harshil Modi's experience as a network analyst, Python developer, and IT support intern, with education at Nova Southeastern University and Gujarat Technological University."
+---
+
+{% comment %}
+  The full experience page: every point from the resume (the home page keeps a shorter list),
+  the tools used in each role, and education (shared with the home page, _includes/education.html).
+{% endcomment %}
+<div class="cv">
+    <header class="cv-head">
+        <div>
+            <h1 class="cv-name">Experience</h1>
+            <p class="cv-role">Network operations, secure backend development, and IT support</p>
+        </div>
+        <div class="cv-actions">
+            <a href="{{ '/resume/' | relative_url }}" class="cv-btn">Resume</a>
+            <a href="{{ '/Harshil_Modi_Resume.pdf' | relative_url }}" class="cv-btn cv-btn-solid" download>Download PDF</a>
+        </div>
+    </header>
+
+    <section class="cv-block" id="work" aria-labelledby="h-work">
+        <h2 id="h-work">Work</h2>
+        <div class="cv-body timeline">
+
+            <article class="cv-entry has-logo">
+                <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">W2W</span></div>
+                <div>
+                    <div class="cv-entry-head">
+                        <h3>Network Analyst</h3>
+                        <span class="cv-date">Apr 2024 – Jan 2025</span>
+                    </div>
+                    <p class="cv-org">Way to Web Pvt. Ltd · Ahmedabad, India</p>
+                    <ul class="cv-list">
+                        <li>Monitored network traffic using Wireshark and tcpdump, analyzing TCP/IP packets and triaging 200+ weekly firewall alerts to identify and contain suspicious activity.</li>
+                        <li>Conducted monthly vulnerability scans using Nmap and Nessus across 3 internal subnets (50+ endpoints), identifying unpatched systems and tracking remediation to reduce attack surface exposure.</li>
+                        <li>Automated weekly network configuration backups for switches and routers using Python; resolved 15+ weekly Tier 1/2 support tickets in Jira Service Desk involving DHCP, DNS, and VPN issues within established SLAs.</li>
+                        <li>Analyzed system, firewall, and server logs to detect unauthorized access attempts and traffic anomalies, escalating threats and mapping recurring activity to MITRE ATT&amp;CK techniques.</li>
+                        <li>Managed Active Directory accounts, ACLs, and least-privilege permissions for 50 employees; performed pre-deployment application security checks with Burp Suite and authorized wireless security assessments.</li>
+                    </ul>
+                    <p class="cv-tech">Wireshark, tcpdump, Nmap, Nessus, Burp Suite, Active Directory, Python, Jira Service Desk, MITRE ATT&amp;CK</p>
+                </div>
+            </article>
+
+            <article class="cv-entry has-logo">
+                <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">W2W</span></div>
+                <div>
+                    <div class="cv-entry-head">
+                        <h3>Python Developer</h3>
+                        <span class="cv-date">Feb 2023 – Apr 2024</span>
+                    </div>
+                    <p class="cv-org">Way to Web Pvt. Ltd · Ahmedabad, India</p>
+                    <ul class="cv-list">
+                        <li>Built and maintained backends and REST APIs for 4 client web apps in Python, Django, and Flask, paying attention to input validation and how sensitive data was handled.</li>
+                        <li>Used Wireshark and tcpdump to inspect HTTP requests and responses while integrating APIs, to check that data moved between endpoints the way we expected.</li>
+                        <li>Wrote small Python scripts to set up local development environments and keep configuration consistent across the team's machines.</li>
+                        <li>Designed database schemas in MySQL, PostgreSQL, and MongoDB and wrote indexed queries to keep lookups fast.</li>
+                        <li>Fixed 5 to 10 software and deployment bugs a week as part of an agile team shipping regular feature releases.</li>
+                    </ul>
+                    <p class="cv-tech">Python, Django, Flask, MySQL, PostgreSQL, MongoDB, Wireshark, tcpdump</p>
+                </div>
+            </article>
+
+            <article class="cv-entry has-logo">
+                <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">MPP</span></div>
+                <div>
+                    <div class="cv-entry-head">
+                        <h3>IT Support Intern</h3>
+                        <span class="cv-date">Mar 2022 – Jan 2023</span>
+                    </div>
+                    <p class="cv-org">Matangi Printing Press Pvt. Ltd. · Ahmedabad, India</p>
+                    <ul class="cv-list">
+                        <li>Configured and deployed desktop workstations, network printers, and baseline firewall and router settings, and applied OS patches and security hotfixes to close known vulnerabilities on managed machines.</li>
+                        <li>Administered user accounts, service permissions, and secure email configurations within Microsoft 365, maintaining baseline access controls for internal staff.</li>
+                        <li>Provided first-line technical support, diagnosing and resolving daily hardware, software, and LAN connectivity issues to minimize employee downtime.</li>
+                        <li>Kept the IT asset inventory current for hardware, software licenses, and peripherals, including when devices were issued, moved, or retired.</li>
+                    </ul>
+                    <p class="cv-tech">Microsoft 365, firewalls and routers, OS patch management, LAN troubleshooting</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="cv-block" id="education" aria-labelledby="h-education">
+        <h2 id="h-education">Education</h2>
+        <div class="cv-body">
+            {% include education.html %}
+            <p class="cv-aside">
+                Certifications and the full toolbox are on the <a href="{{ '/skills/' | relative_url }}">skills page</a>.
+            </p>
+        </div>
+    </section>
+</div>

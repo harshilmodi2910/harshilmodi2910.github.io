@@ -6,7 +6,13 @@ featured: true
 technologies: ["Python", "Sockets", "ThreadPool Concurrency", "pytest", "GitHub Actions"]
 categories: ["Network Security", "Red Team"]
 github_url: "https://github.com/harshilmodi2910/reconpy"
+card_title: "ReconPy"
+projects_group: tools
+card_note: "Built for authorized use only: scan hosts and networks you own or have written permission to test."
+finding: "Learned: banner grabbing beats guessing from the port number. SSH on port 8080 is still reported as SSH."
 ---
+
+Built for authorized use only: scan hosts and networks you own or have written permission to test.
 
 ## Why I built it
 
