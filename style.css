@@ -1204,6 +1204,7 @@ body > canvas { opacity: 0.55; pointer-events: none; }
    the shape; below its middle the portrait follows the shape's curve. */
 .photo-blob {
   position: relative;
+  z-index: 2; /* above the terminal, so the name tag hanging from it is never cut off (phones stack the terminal right under it) */
   flex-shrink: 0;
   line-height: 0;
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
