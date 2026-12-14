@@ -1,0 +1,85 @@
+commit 17882fe1291108b0d753ac720e5b6e2f6db901b8
+Author: Harshil Modi <283294583+harshilmodi2910@users.noreply.github.com>
+Date:   Mon Dec 14 00:28:32 2026 -0500
+
+    Intro: hatch the portrait from a real-time 3D egg
+    
+    A three.js egg built in the browser: a true egg profile swept around its
+    axis, a speckled, softly glossy shell with pore bump, and a zigzag crack
+    that cuts it into thick pieces (cap, a ring of chips, bottom cup). It
+    rocks, a glowing seam spreads while light builds inside, then it bursts:
+    the cap spins away, chips scatter with sparks and a flash, and the
+    portrait springs up as the cup sinks. The flat SVG egg stays as the
+    fallback when WebGL is not available.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+diff --git a/index.md b/index.md
+index 28c7cdd..18c16c0 100644
+--- a/index.md
++++ b/index.md
+@@ -15,6 +15,15 @@ scripts: |
+     const el = document.getElementById('loader-shield');
+     if (el) el._shield = mountShield(el, { shapes: '/assets/3d/cyber-security-shapes.json', spin: true, label: 'Loading' });
+   </script>
++  <script type="module">
++    // The intro portrait hatches from a 3D egg (the flat SVG egg in the page is the fallback)
++    const blob = document.querySelector('.photo-blob.is-egg');
++    if (blob) {
++      import('/assets/js/egg3d.js?v=5').then(({ mountEgg }) => {
++        if (blob.classList.contains('is-egg') && !blob.classList.contains('is-hatching')) blob._egg3d = mountEgg(blob);
++      }).catch(() => {});
++    }
++  </script>
+   <script src="/assets/js/binary-field.js?v=3" defer></script>
+   <script src="/assets/js/terminal.js?v=2" defer></script>
+ ---
+@@ -110,6 +119,11 @@ scripts: |
+                 function hatch() {
+                     if (started) return;
+                     started = true;
++                    // the 3D egg, once it has drawn; else the flat one
++                    var egg3d = blob._egg3d;
++                    if (egg3d && egg3d.ready) { egg3d.play(); return; }
++                    if (egg3d) egg3d.dispose();
++                    blob.classList.remove('is-egg3d');
+                     blob.classList.add('is-hatching');
+                     setTimeout(function () {
+                         blob.classList.remove('is-egg', 'is-hatching');
+diff --git a/style.css b/style.css
+index c11c676..9287702 100644
+--- a/style.css
++++ b/style.css
+@@ -1128,6 +1128,23 @@ body > canvas { opacity: 0.55; pointer-events: none; }
+ .is-hatching .egg-flash { animation: egg-flash 0.7s ease-out 1.12s both; }
+ .is-hatching .egg-shards polygon { animation: egg-shard 0.8s cubic-bezier(0.2, 0.8, 0.4, 1) 1.15s both; }
+ 
++/* the 3D egg (assets/js/egg3d.js): a canvas larger than the portrait, so shell
++   pieces can fly out; the flat egg hides once it has drawn */
++.egg3d-canvas {
++  position: absolute;
++  left: -40%;
++  top: -40%;
++  width: 180%;
++  height: 180%;
++  z-index: 2;
++  pointer-events: none;
++}
++.photo-blob.is-egg3d .egg-hatch { display: none; }
++.photo-blob.is-emerging .intro-photo {
++  transform-origin: 50% 80%;
++  animation: egg-emerge 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s both;
++}
++
+ @keyframes egg-wobble {
+   0%, 40%, 55%, 100% { transform: rotate(0); }
+   10% { transform: rotate(-7deg); }
+@@ -1171,7 +1188,7 @@ body > canvas { opacity: 0.55; pointer-events: none; }
+   100% { opacity: 1; transform: none; }
+ }
+ @media (prefers-reduced-motion: reduce) {
+-  .egg-hatch { display: none !important; }
++  .egg-hatch, .egg3d-canvas { display: none !important; }
+   .photo-blob.is-egg .intro-photo { opacity: 1; transform: none; animation: none; }
+ }
+ .intro-name { font-size: clamp(2.75rem, 7.5vw, 4.75rem); }

@@ -1,0 +1,58 @@
+commit 6c57e3dc7e8b1f18325355d9565704adcc9cb7e0
+Author: Harshil Modi <283294583+harshilmodi2910@users.noreply.github.com>
+Date:   Mon Dec 14 00:58:13 2026 -0500
+
+    Intro: a hen lays the egg and a chick hatches out of it
+    
+    A hen scurries in, squats and strains, pops out the egg with a puff of
+    feathers, hops, looks back at it and walks off while the egg bounces and
+    rolls into place. As it cracks, a chick pushes the cap up on its head and
+    peeks out, then the shell bursts, the chick hops out beside the portrait
+    and the portrait springs up out of the cup.
+    
+    The hen and chick are built from simple shapes in egg3d.js, like the
+    egg. The canvas is now three times the portrait's width so the hen has
+    room, and the hero clips it sideways. The hen is sized and placed to stay
+    on screen, and the chick lands clear of the text column.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+diff --git a/index.md b/index.md
+index 18c16c0..f9c1037 100644
+--- a/index.md
++++ b/index.md
+@@ -16,10 +16,10 @@ scripts: |
+     if (el) el._shield = mountShield(el, { shapes: '/assets/3d/cyber-security-shapes.json', spin: true, label: 'Loading' });
+   </script>
+   <script type="module">
+-    // The intro portrait hatches from a 3D egg (the flat SVG egg in the page is the fallback)
++    // A hen lays a 3D egg and a chick hatches from it, then the intro portrait springs out (the flat SVG egg in the page is the fallback)
+     const blob = document.querySelector('.photo-blob.is-egg');
+     if (blob) {
+-      import('/assets/js/egg3d.js?v=5').then(({ mountEgg }) => {
++      import('/assets/js/egg3d.js?v=6').then(({ mountEgg }) => {
+         if (blob.classList.contains('is-egg') && !blob.classList.contains('is-hatching')) blob._egg3d = mountEgg(blob);
+       }).catch(() => {});
+     }
+diff --git a/style.css b/style.css
+index 9287702..ce1698a 100644
+--- a/style.css
++++ b/style.css
+@@ -1129,12 +1129,14 @@ body > canvas { opacity: 0.55; pointer-events: none; }
+ .is-hatching .egg-shards polygon { animation: egg-shard 0.8s cubic-bezier(0.2, 0.8, 0.4, 1) 1.15s both; }
+ 
+ /* the 3D egg (assets/js/egg3d.js): a canvas larger than the portrait, so shell
+-   pieces can fly out; the flat egg hides once it has drawn */
++   pieces can fly out, and three times as wide, so the hen can walk in, lay the egg
++   and walk off; the flat egg hides once it has drawn. The hero clips it sideways. */
++.hero { overflow-x: clip; }
+ .egg3d-canvas {
+   position: absolute;
+-  left: -40%;
++  left: -100%;
+   top: -40%;
+-  width: 180%;
++  width: 300%;
+   height: 180%;
+   z-index: 2;
+   pointer-events: none;
