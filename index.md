@@ -49,7 +49,7 @@ scripts: |
                 </defs>
                 <use href="#photo-blob-shape" class="photo-blob-glow" filter="url(#photo-blob-blur)"/>
                 <use href="#photo-blob-shape" class="photo-blob-shape" fill="url(#photo-blob-fill)"/>
-                <image href="{{ '/photos/harshil-portrait.webp' | relative_url }}?v=4" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet" clip-path="url(#photo-portrait-clip)"/>
+                <image href="{{ '/photos/harshil-portrait.webp' | relative_url }}?v=5" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet" clip-path="url(#photo-portrait-clip)"/>
             </svg>
             <!-- Hanging name tag: drops down on two strings and swings when the portrait
                  is clicked (or the tag gets keyboard focus) -->
