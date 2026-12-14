@@ -1781,7 +1781,7 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   min-height: 360px;
 }
 
-/* ---------- Binary grid behind the whole page (drawn by assets/js/binary-field.js) ---------- */
+/* ---------- Binary grid behind every page (drawn by assets/js/binary-field.js, loaded by the layout) ---------- */
 .intro-text { position: relative; }
 body > canvas.binary-field {
   position: fixed;
@@ -1797,6 +1797,9 @@ body > canvas.binary-field {
 }
 @media (max-width: 760px) {
   body > canvas.binary-field { -webkit-mask-image: none; mask-image: none; opacity: 0.45; }
+}
+@media print {
+  body > canvas.binary-field { display: none; }
 }
 
 /* ---------- Intro: the text lives in a terminal window (typed out by assets/js/terminal.js) ---------- */
