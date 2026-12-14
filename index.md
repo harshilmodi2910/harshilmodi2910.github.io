@@ -5,20 +5,6 @@ loader: true
 title: "Cybersecurity Analyst Portfolio"
 description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management, Nova Southeastern University) with hands-on experience in network monitoring, vulnerability scanning, SIEM detection, and GRC. CompTIA Security+ and AWS Cloud Practitioner."
 scripts: |
-  <script type="importmap">{"imports": {"three": "/assets/three/three.module.js"}}</script>
-  <script type="module">
-    // (plain paths: Jekyll does not run Liquid inside front matter; the site is served from the domain root)
-    // The page loader: the 3D shield turns while the page loads (assets/js/loader.js closes it)
-    // A dynamic import, so three.js never holds the page back: on a fast load the
-    // page opens before the shield is even needed, and the shield is not mounted at all
-    const el = document.getElementById('loader-shield');
-    if (el && document.documentElement.classList.contains('is-loading')) {
-      import('/assets/js/shield3d.js?v=16').then(({ mountShield }) => {
-        if (!document.documentElement.classList.contains('is-loading')) return;
-        el._shield = mountShield(el, { shapes: '/assets/3d/cyber-security-shapes.json', spin: true, label: 'Loading' });
-      }).catch(() => el.classList.add('is-failed'));
-    }
-  </script>
   <script src="/assets/js/binary-field.js?v=3" defer></script>
   <script src="/assets/js/terminal.js?v=2" defer></script>
 ---
@@ -49,7 +35,7 @@ scripts: |
                 </defs>
                 <use href="#photo-blob-shape" class="photo-blob-glow" filter="url(#photo-blob-blur)"/>
                 <use href="#photo-blob-shape" class="photo-blob-shape" fill="url(#photo-blob-fill)"/>
-                <image href="{{ '/photos/harshil-portrait.webp' | relative_url }}?v=3" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet" clip-path="url(#photo-portrait-clip)"/>
+                <image href="{{ '/photos/harshil-portrait.webp' | relative_url }}?v=6" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet" clip-path="url(#photo-portrait-clip)"/>
             </svg>
             <!-- Hanging name tag: drops down on two strings and swings when the portrait
                  is clicked (or the tag gets keyboard focus) -->
