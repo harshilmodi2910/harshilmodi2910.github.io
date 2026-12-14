@@ -1854,7 +1854,7 @@ html.is-loading .page-loader {
   /* if loader.js never runs, the cover still goes away */
   animation: loader-failsafe 0.4s ease 4s forwards;
 }
-/* the line fades in right away; loader.js keeps it up at least 0.6s */
+/* the line fades in right away; loader.js keeps it up at least 1s */
 .page-loader > * {
   opacity: 0;
   animation: loader-appear 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
