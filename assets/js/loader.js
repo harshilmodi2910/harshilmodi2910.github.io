@@ -15,9 +15,9 @@
     if (!cover || !root.classList.contains('is-loading')) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    var MIN_SHOWN = 1500; // the line is on screen at least this long
-    var LIMIT = 5000;     // never cover the page for longer than this
-    var FADE = reduce ? 200 : 700; // matches the .is-leaving transition in style.css
+    var MIN_SHOWN = 600;  // the line is on screen at least this long
+    var LIMIT = 3000;     // never cover the page for longer than this
+    var FADE = reduce ? 200 : 400; // matches the .is-leaving transition in style.css
 
     var done = false; // performance.now() counts from the start of navigation
 

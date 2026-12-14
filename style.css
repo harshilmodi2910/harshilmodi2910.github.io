@@ -1836,7 +1836,7 @@ body > canvas.binary-field {
 
 /* ---------- Page loader: a terminal line while the page loads (assets/js/loader.js) ---------- */
 .page-loader { display: none; }
-html.is-loading { overflow: hidden; animation: loader-unlock 0s 6s forwards; }
+html.is-loading { overflow: hidden; animation: loader-unlock 0s 4s forwards; }
 @keyframes loader-unlock { to { overflow: visible; } }
 html.is-loading .page-loader {
   position: fixed;
@@ -1850,15 +1850,15 @@ html.is-loading .page-loader {
   background:
     radial-gradient(60% 50% at 50% 45%, rgba(139, 92, 246, 0.12), transparent 70%),
     var(--color-bg);
-  transition: opacity 0.7s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 0.7s;
+  transition: opacity 0.4s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 0.4s;
   /* if loader.js never runs, the cover still goes away */
-  animation: loader-failsafe 0.4s ease 6s forwards;
+  animation: loader-failsafe 0.4s ease 4s forwards;
 }
-/* the line fades in right away; loader.js keeps it up at least 1.5s */
+/* the line fades in right away; loader.js keeps it up at least 0.6s */
 .page-loader > * {
   opacity: 0;
-  animation: loader-appear 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
-  transition: opacity 0.45s ease, transform 0.7s cubic-bezier(0.65, 0, 0.35, 1), filter 0.7s ease;
+  animation: loader-appear 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.65, 0, 0.35, 1), filter 0.4s ease;
 }
 @keyframes loader-appear { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 /* leaving: the line lifts a little and blurs out ahead of the cover */
@@ -1874,11 +1874,11 @@ html.is-loading .page-loader {
 
 /* the page under the cover eases in as the cover lifts */
 html.is-loading:not(.is-revealing) #main,
-html.is-loading:not(.is-revealing) .navbar { opacity: 0; transform: translateY(10px); animation: loader-page-failsafe 0s 6s forwards; }
+html.is-loading:not(.is-revealing) .navbar { opacity: 0; transform: translateY(10px); animation: loader-page-failsafe 0s 4s forwards; }
 @keyframes loader-page-failsafe { to { opacity: 1; transform: none; } }
 html.is-revealing #main,
 html.is-revealing .navbar {
-  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
 }
 @media (prefers-reduced-motion: reduce) {
   .page-loader, .page-loader > * { transition-duration: 0.2s !important; }
