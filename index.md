@@ -15,15 +15,6 @@ scripts: |
     const el = document.getElementById('loader-shield');
     if (el) el._shield = mountShield(el, { shapes: '/assets/3d/cyber-security-shapes.json', spin: true, label: 'Loading' });
   </script>
-  <script type="module">
-    // The intro portrait hatches from a 3D egg (the flat SVG egg in the page is the fallback)
-    const blob = document.querySelector('.photo-blob.is-egg');
-    if (blob) {
-      import('/assets/js/egg3d.js?v=5').then(({ mountEgg }) => {
-        if (blob.classList.contains('is-egg') && !blob.classList.contains('is-hatching')) blob._egg3d = mountEgg(blob);
-      }).catch(() => {});
-    }
-  </script>
   <script src="/assets/js/binary-field.js?v=3" defer></script>
   <script src="/assets/js/terminal.js?v=2" defer></script>
 ---
@@ -56,89 +47,6 @@ scripts: |
                 <use href="#photo-blob-shape" class="photo-blob-shape" fill="url(#photo-blob-fill)"/>
                 <image href="{{ '/photos/harshil-portrait.webp' | relative_url }}?v=3" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet" clip-path="url(#photo-portrait-clip)"/>
             </svg>
-            <!-- Hatching egg: when the page opens the egg wobbles, cracks along a zigzag,
-                 the top shell flies off and the portrait pops up out of the bottom half.
-                 Drawn in the same 0-100 box as the portrait so the two line up. The script
-                 below hides the portrait only once it knows the hatch will run (so with no
-                 JS, or with reduced motion, the portrait just shows) and removes the egg after. -->
-            <svg class="egg-hatch" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-                <defs>
-                    <radialGradient id="egg-shell-fill" cx="0.38" cy="0.32" r="0.8">
-                        <stop offset="0" stop-color="#fffdf8"/>
-                        <stop offset="0.55" stop-color="#f1ebf9"/>
-                        <stop offset="1" stop-color="#c9bce4"/>
-                    </radialGradient>
-                    <radialGradient id="egg-flash-fill">
-                        <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
-                        <stop offset="0.4" stop-color="#c4b5fd" stop-opacity="0.8"/>
-                        <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
-                    </radialGradient>
-                    <path id="egg-outline" d="M50 18C68 18 82 44 82 66C82 84 68 96 50 96C32 96 18 84 18 66C18 44 32 18 50 18Z"/>
-                    <clipPath id="egg-clip-top"><polygon points="0,0 100,0 100,57 82,57 75,61 68,53 61,60 54,52 47,61 40,53 33,62 26,54 18,60 0,60"/></clipPath>
-                    <clipPath id="egg-clip-bottom"><polygon points="0,60 18,60 26,54 33,62 40,53 47,61 54,52 61,60 68,53 75,61 82,57 100,57 100,100 0,100"/></clipPath>
-                    <g id="egg-shell">
-                        <use href="#egg-outline" fill="url(#egg-shell-fill)" stroke="rgba(139,92,246,0.45)" stroke-width="0.6"/>
-                        <g class="egg-spots" fill="#8b5cf6">
-                            <ellipse cx="38" cy="36" rx="2.2" ry="1.6"/>
-                            <ellipse cx="62" cy="31" rx="1.4" ry="1.1"/>
-                            <ellipse cx="66" cy="47" rx="2.6" ry="1.9"/>
-                            <ellipse cx="30" cy="52" rx="1.5" ry="1.2"/>
-                            <ellipse cx="48" cy="44" rx="1.1" ry="0.9"/>
-                            <ellipse cx="36" cy="76" rx="2.4" ry="1.7"/>
-                            <ellipse cx="64" cy="72" rx="1.6" ry="1.2"/>
-                            <ellipse cx="52" cy="86" rx="1.9" ry="1.3"/>
-                            <ellipse cx="72" cy="62" rx="1.2" ry="1"/>
-                        </g>
-                        <ellipse cx="38" cy="34" rx="6" ry="10" fill="#ffffff" opacity="0.55" transform="rotate(-24 38 34)"/>
-                    </g>
-                </defs>
-                <ellipse class="egg-shadow" cx="50" cy="97" rx="24" ry="2.6"/>
-                <g class="egg-body">
-                    <g class="egg-bottom"><use href="#egg-shell" clip-path="url(#egg-clip-bottom)"/></g>
-                    <g class="egg-top"><use href="#egg-shell" clip-path="url(#egg-clip-top)"/></g>
-                    <polyline class="egg-crack" pathLength="1" points="18,60 26,54 33,62 40,53 47,61 54,52 61,60 68,53 75,61 82,57"/>
-                </g>
-                <circle class="egg-flash" cx="50" cy="57" r="22" fill="url(#egg-flash-fill)"/>
-                <g class="egg-shards" fill="#efe8fa" stroke="rgba(139,92,246,0.5)" stroke-width="0.3">
-                    <polygon style="--dx:-34px; --dy:-26px; --r:-160deg" points="26,54 30,57 25,59"/>
-                    <polygon style="--dx:-22px; --dy:-40px; --r:120deg" points="40,53 43,57 38,57"/>
-                    <polygon style="--dx:-6px; --dy:-46px; --r:-90deg" points="47,58 50,55 51,60"/>
-                    <polygon style="--dx:14px; --dy:-44px; --r:200deg" points="54,52 57,56 53,57"/>
-                    <polygon style="--dx:28px; --dy:-34px; --r:-140deg" points="68,53 71,57 66,57"/>
-                    <polygon style="--dx:36px; --dy:-18px; --r:170deg" points="75,59 79,58 77,62"/>
-                </g>
-            </svg>
-            <script>
-            (function () {
-                var blob = document.currentScript.parentNode;
-                var egg = blob.querySelector('.egg-hatch');
-                if (!egg) return;
-                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { egg.remove(); return; }
-                blob.classList.add('is-egg');
-                var started = false;
-                function hatch() {
-                    if (started) return;
-                    started = true;
-                    // the 3D egg, once it has drawn; else the flat one
-                    var egg3d = blob._egg3d;
-                    if (egg3d && egg3d.ready) { egg3d.play(); return; }
-                    if (egg3d) egg3d.dispose();
-                    blob.classList.remove('is-egg3d');
-                    blob.classList.add('is-hatching');
-                    setTimeout(function () {
-                        blob.classList.remove('is-egg', 'is-hatching');
-                        egg.remove();
-                    }, 2400);
-                }
-                // hatch as the page loader lifts; with no loader, as soon as the page is shown
-                if (document.documentElement.classList.contains('is-loading')) {
-                    document.addEventListener('loader:done', function () { setTimeout(hatch, 250); }, { once: true });
-                    setTimeout(hatch, 6500); // the loader's own failsafe opens the page at 6s
-                } else {
-                    requestAnimationFrame(function () { setTimeout(hatch, 300); });
-                }
-            })();
-            </script>
         </div>
         <div class="intro-text">
             <div class="term" id="intro-term">
