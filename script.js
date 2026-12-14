@@ -19,16 +19,27 @@
 
     var navToggle = document.getElementById('nav-toggle');
     var menu = document.getElementById('nav-menu');
+    var scrim = document.getElementById('nav-scrim');
+    // phone menu (style.css animates it): the panel, the dimmed page behind it and
+    // the page scroll lock go on and off together
     function setMenu(open) {
         menu.classList.toggle('open', open);
+        if (scrim) scrim.classList.toggle('open', open);
+        root.classList.toggle('nav-open', open);
         navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
     }
     if (navToggle && menu) {
         navToggle.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
         menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+        if (scrim) scrim.addEventListener('click', function () { setMenu(false); });
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); navToggle.focus(); }
         });
+        // back at desktop width the bar shows its own links: drop the open state
+        var wide = window.matchMedia('(min-width: 1041px)');
+        var onWide = function () { if (wide.matches && menu.classList.contains('open')) setMenu(false); };
+        if (wide.addEventListener) wide.addEventListener('change', onWide);
     }
 
     // Network scroll progress: --scroll (0 at the top, 1 at the bottom) drives the wire
