@@ -2,7 +2,6 @@
 title: "reconpy"
 description: "A network reconnaissance tool built to understand what happens during the recon phase, not just read about it."
 rank: 3
-featured: true
 technologies: ["Python", "Sockets", "ThreadPool Concurrency", "pytest", "GitHub Actions"]
 categories: ["Network Security", "Red Team"]
 github_url: "https://github.com/harshilmodi2910/reconpy"

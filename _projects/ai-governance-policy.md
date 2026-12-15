@@ -2,6 +2,7 @@
 title: "Governing AI in Tourism: Security Policy and Compliance Plan"
 description: "A graduate capstone with Collette Travel: an information security policy and compliance plan for using AI tools across the business, built with the company's HR director as our business advisor."
 rank: 8
+featured: true
 technologies: ["AI Governance", "Security Policy", "Risk Assessment", "Compliance Planning", "DCWF Work Roles"]
 categories: ["GRC", "AI Security", "Academic"]
 projects_group: featured

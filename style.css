@@ -468,14 +468,22 @@ a { color: inherit; }
   cursor: var(--cursor-hit, pointer);
   transition: border-color var(--transition), background var(--transition), color var(--transition);
 }
-.cv-btn:hover { border-color: var(--color-text-muted); }
+.cv-btn:hover,
+.cv-btn:focus-visible { border-color: var(--color-accent); color: var(--color-accent); }
 
 .cv-btn-solid {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-on-accent);
 }
-.cv-btn-solid:hover { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
+.cv-btn-solid:hover,
+.cv-btn-solid:focus-visible { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
+
+/* "All projects" under the home page project list: a button of its own, not a link in the sentence */
+.more-row { margin-top: var(--s4); }
+.more-arrow { width: 16px; height: 16px; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.more-btn:hover .more-arrow,
+.more-btn:focus-visible .more-arrow { transform: translateX(3px); }
 
 /* Homepage intro: photo beside the name */
 .intro {
@@ -855,11 +863,19 @@ a { color: inherit; }
 }
 .cv-callout .icon { flex: none; width: 18px; height: 18px; margin-top: 0.1em; color: var(--color-accent); }
 
-.role-glitch .bit {
-  color: var(--color-accent);
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-style: normal;
-  font-size: 0.82em;
+.role-glitch .bit { position: relative; }
+@media screen {
+  /* the real letter keeps its place (and stays in print); the glyph covers it */
+  .role-glitch .bit { color: transparent; }
+  .role-glitch .bit::after {
+    content: attr(data-glyph);
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+    top: 0;
+    color: var(--color-accent);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2011,6 +2027,26 @@ body > canvas.binary-field {
   .page-loader,
   .skip-link { display: none !important; }
   .cv-block > h2 { position: static; }
+
+  /* Browsers drop backgrounds when printing, which left the dark terminal's
+     light text, the gradient "Modi" and the filled Resume button blank. Print
+     them as dark ink on paper instead. (html raises these above the screen
+     rules for the terminal, which come later in this file.) */
+  html .term {
+    --color-text: #111;
+    --color-text-secondary: #333;
+    --color-text-muted: #555;
+    --color-accent: #4338ca;
+    --term-green: #15803d;
+    background: none;
+    box-shadow: none;
+    border-color: #999;
+  }
+  html .term .intro-name,
+  html .term-cmd { color: #111; }
+  html .intro-name .ital,
+  html .term .intro-name .ital { background: none; color: #4338ca; -webkit-text-fill-color: currentColor; }
+  html .cv-btn-solid { background: none; color: #111; border-color: #111; }
 }
 
 /* ---------- Intro: the text lives in a terminal window (typed out by assets/js/terminal.js) ---------- */

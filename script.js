@@ -114,8 +114,10 @@
 
     // Role line: one letter at a time flips to 0, 1 or #, picked at random from
     // C, b (Cyber), s, r, y (security) and n, y (Analyst). Each flip shows for a
-    // moment, then the letter comes back as the next one flips. Screen readers get
-    // the plain text from a hidden copy. Off for reduced motion.
+    // moment, then the letter comes back as the next one flips. The real letter
+    // always stays in the HTML: the glyph is drawn over it by CSS on screen only
+    // (.bit::after), so print, copy and screen readers get "Cybersecurity
+    // Analyst". Off for reduced motion; the line is plain text without JS.
     var role = document.querySelector('.role-glitch');
     if (role && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         var text = role.textContent;            // "Cybersecurity Analyst"
@@ -127,7 +129,8 @@
             role.appendChild(document.createTextNode(text.slice(0, at)));
             var b = document.createElement('span');
             b.className = 'bit';
-            b.textContent = glyph;
+            b.textContent = text.charAt(at);
+            b.setAttribute('data-glyph', glyph);
             role.appendChild(b);
             role.appendChild(document.createTextNode(text.slice(at + 1)));
         };
@@ -141,6 +144,7 @@
             setTimeout(flip, 450 + Math.random() * 450);
         };
         setTimeout(flip, 600);
+        window.addEventListener('beforeprint', function () { role.textContent = text; });
     }
 
     // Clicking an email link still opens the mail app; it also copies the address.

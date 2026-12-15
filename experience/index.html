@@ -6,8 +6,8 @@ description: "Harshil Modi's experience as a network analyst, Python developer, 
 ---
 
 {% comment %}
-  The full experience page: every point from the resume (the home page keeps a shorter list),
-  the tools used in each role, and education (shared with the home page, _includes/education.html).
+  The full experience page: every bullet and tools row from _data/experience.yml (the home page
+  shows the first 3 bullets of each role from the same file), and education (shared with the home page, _includes/education.html).
 {% endcomment %}
 <div class="cv">
     <header class="cv-head">
@@ -16,78 +16,15 @@ description: "Harshil Modi's experience as a network analyst, Python developer, 
             <p class="cv-role">Network operations, secure backend development, and IT support</p>
         </div>
         <div class="cv-actions">
-            <a href="{{ '/resume/' | relative_url }}" class="cv-btn">Resume</a>
-            <a href="{{ '/Harshil_Modi_Resume.pdf' | relative_url }}" class="cv-btn cv-btn-solid" download>Download PDF</a>
+            <a href="{{ '/resume/' | relative_url }}" class="cv-btn cv-btn-solid">Resume</a>
+            <a href="{{ '/Harshil_Modi_Resume.pdf' | relative_url }}" class="cv-btn" download>Download PDF</a>
         </div>
     </header>
 
     <section class="cv-block" id="work" aria-labelledby="h-work">
         <h2 id="h-work">Work</h2>
         <div class="cv-body timeline">
-
-            <article class="cv-entry has-logo">
-                <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">W2W</span></div>
-                <div>
-                    <div class="cv-entry-head">
-                        <h3>Network Analyst</h3>
-                        <span class="cv-date">Apr 2024 – Jan 2025</span>
-                    </div>
-                    <p class="cv-org">Way to Web Pvt. Ltd · Ahmedabad, India</p>
-                    <ul class="cv-list">
-                        <li>Monitored network traffic with Wireshark and tcpdump and, under senior supervision, triaged 200+ firewall alerts a week to flag and contain suspicious activity.</li>
-                        <li>Ran monthly Nmap and Nessus scans across 3 internal subnets (50+ endpoints) with a senior engineer, flagged unpatched systems, and tracked remediation until fixes were confirmed.</li>
-                        <li>Analyzed system, firewall, and server logs for unauthorized access attempts and traffic anomalies, wrote incident notes for anything I escalated, and mapped recurring activity to MITRE ATT&amp;CK techniques with senior review.</li>
-                        <li>Handled onboarding and offboarding for about 50 employees in Active Directory and Microsoft Entra ID: created accounts, assigned security groups, reset passwords, set up MFA, and disabled access when people left.</li>
-                        <li>Helped review user access and remove permissions people no longer needed, keeping group membership and ACLs close to least privilege.</li>
-                        <li>Supported Windows Server services (DNS, DHCP, file shares, backups), set up and troubleshot VPN access, and resolved 15+ Tier 1/2 tickets a week in Jira Service Desk within SLA.</li>
-                        <li>Automated weekly configuration backups for switches and routers with Python, and wrote small PowerShell and Bash scripts for routine admin tasks.</li>
-                        <li>Wrote SOPs, runbooks, and network diagrams, and helped collect evidence for internal audits and security policy reviews.</li>
-                        <li>Ran pre-deployment application security checks with Burp Suite and authorized wireless security assessments, both under senior supervision.</li>
-                    </ul>
-                    <p class="cv-tech">Wireshark, tcpdump, Nmap, Nessus, Burp Suite, Active Directory, Microsoft Entra ID, Windows Server, Python, PowerShell, Bash, Jira Service Desk, MITRE ATT&amp;CK</p>
-                </div>
-            </article>
-
-            <article class="cv-entry has-logo">
-                <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">W2W</span></div>
-                <div>
-                    <div class="cv-entry-head">
-                        <h3>Python Developer</h3>
-                        <span class="cv-date">Feb 2023 – Apr 2024</span>
-                    </div>
-                    <p class="cv-org">Way to Web Pvt. Ltd · Ahmedabad, India</p>
-                    <ul class="cv-list">
-                        <li>Built and maintained backends and REST APIs for 4 client web apps in Python, Django, and Flask, paying attention to input validation and how sensitive data was handled.</li>
-                        <li>Built login and authentication features (sessions, JWT, password hashing) and, with a senior developer reviewing my work, fixed security bugs like SQL injection, XSS, and secrets left in code.</li>
-                        <li>Worked in Git with feature branches and pull requests, and took part in code reviews.</li>
-                        <li>Used Wireshark and tcpdump to inspect HTTP requests and responses while integrating APIs, to check that data moved between endpoints the way we expected.</li>
-                        <li>Wrote small Python scripts to set up local development environments and keep configuration consistent across the team's machines.</li>
-                        <li>Designed database schemas in MySQL, PostgreSQL, and MongoDB and wrote indexed queries to keep lookups fast.</li>
-                        <li>Fixed 5 to 10 software and deployment bugs a week as part of an agile team shipping regular feature releases.</li>
-                    </ul>
-                    <p class="cv-tech">Python, Django, Flask, MySQL, PostgreSQL, MongoDB, Git, Wireshark, tcpdump</p>
-                </div>
-            </article>
-
-            <article class="cv-entry has-logo">
-                <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">MPP</span></div>
-                <div>
-                    <div class="cv-entry-head">
-                        <h3>IT Support Intern</h3>
-                        <span class="cv-date">Mar 2022 – Jan 2023</span>
-                    </div>
-                    <p class="cv-org">Matangi Printing Press Pvt. Ltd. · Ahmedabad, India</p>
-                    <ul class="cv-list">
-                        <li>Configured and deployed desktop workstations, network printers, and baseline firewall and router settings, and applied OS patches and security hotfixes to close known vulnerabilities on managed machines.</li>
-                        <li>Administered user accounts, service permissions, and email settings in Microsoft 365, including spam filtering and mailbox rules, and passed user phishing reports to a senior admin.</li>
-                        <li>Provided first-line technical support, diagnosing and resolving daily hardware, software, and LAN connectivity issues to keep employee downtime low.</li>
-                        <li>Ran backups and helped recover lost files and data for staff.</li>
-                        <li>Kept the IT asset inventory current for hardware, software licenses, and peripherals, including when devices were issued, moved, or retired.</li>
-                    </ul>
-                    <p class="cv-tech">Microsoft 365, firewalls and routers, OS patch management, backups, LAN troubleshooting</p>
-                </div>
-            </article>
-
+            {% include work-history.html tools=true %}
         </div>
     </section>
 
