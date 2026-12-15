@@ -2343,6 +2343,134 @@ html.is-revealing .navbar {
   .navbar .nav-container { padding: 0 var(--s2) 0 var(--s3); }
 }
 
+/* ---------- Side rail (desktop) ----------
+   From 1041px up the floating nav stands on the left edge as a vertical card:
+   logo at the top, one icon per page, the theme switch at the bottom. Hover it
+   (or tab into it) and it widens to show the page names. The network-path
+   progress runs down its right edge, top to bottom as the page scrolls. The
+   page keeps a gutter on the left for it, and --nav-height drops to 0 because
+   nothing sits across the top any more. Phones and tablets keep the top bar. */
+@media (min-width: 1041px) {
+  :root { --nav-height: 0px; --rail-w: 72px; --rail-open: 212px; --rail-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+  body { padding-left: calc(var(--rail-w) + 2 * var(--nav-gap)); }
+
+  .navbar {
+    position: fixed;
+    top: var(--nav-gap);
+    bottom: var(--nav-gap);
+    left: var(--nav-gap);
+    width: var(--rail-w);
+    height: auto;
+    margin: 0;
+    border-radius: 20px;
+    transition: width 0.4s var(--rail-ease), box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .navbar:hover,
+  .navbar:focus-within { width: var(--rail-open); box-shadow: 0 24px 60px -24px rgba(20, 16, 40, 0.6); }
+
+  .navbar .nav-container {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: var(--s4);
+    max-width: none;
+    height: 100%;
+    padding: 16px 12px;
+    overflow: hidden;
+  }
+  .nav-logo { gap: 12px; padding-left: 4px; font-size: 1.05rem; }
+  .nav-logo img { width: 40px; height: 40px; }
+
+  /* names and labels fade in as the rail widens */
+  .nav-name,
+  .navbar .nav-label {
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.2s ease, transform 0.3s var(--rail-ease);
+  }
+  .navbar:hover .nav-name,
+  .navbar:hover .nav-label,
+  .navbar:focus-within .nav-name,
+  .navbar:focus-within .nav-label { opacity: 1; transform: none; transition-delay: 0.08s; }
+
+  .navbar .nav-menu {
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    min-height: 0;
+  }
+  .navbar .nav-menu .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 1rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .navbar .nav-icon {
+    display: block;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s var(--rail-ease), color 0.25s ease;
+  }
+  .navbar .nav-menu .nav-link:hover .nav-icon,
+  .navbar .nav-menu .nav-link:focus-visible .nav-icon { transform: scale(1.1); color: var(--color-accent); }
+  .navbar .nav-menu .nav-link[aria-current="page"] {
+    color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  }
+  .navbar .nav-theme { margin-top: auto; padding-left: 4px; }
+  /* the hover glow, in the accent colour instead of grey */
+  .navbar .nav-menu .nav-link::before,
+  .navbar .nav-menu .nav-link::after { background: radial-gradient(transparent, color-mix(in srgb, var(--color-accent) 40%, transparent)); }
+
+  /* the network path, turned to run down the right edge */
+  .navbar .net-progress {
+    top: 96px;
+    bottom: 84px;
+    left: calc(100% - 12px);
+    right: auto;
+    width: 24px;
+    height: auto;
+    padding: 0;
+  }
+  .navbar .net-track { position: absolute; inset: 12px 0; height: auto; margin: 0; }
+  .navbar .net-cable {
+    top: calc(var(--i) / var(--n) * 100%);
+    left: 50%;
+    width: 14px;
+    height: calc(100% / var(--n));
+    margin: 0 0 0 -7px;
+    --wire: linear-gradient(90deg, transparent 6px, #000 6px 8px, transparent 8px);
+  }
+  .navbar .net-cable::after {
+    background:
+      linear-gradient(180deg, transparent 0 40px, rgba(255, 255, 255, 0.8) 52px, transparent 64px) 0 0 / 100% 64px,
+      linear-gradient(180deg, var(--c1), var(--c2));
+    clip-path: inset(0 0 calc((1 - var(--f)) * 100%) 0);
+    animation-name: net-flow-down;
+  }
+  .navbar .net-packet { top: calc(var(--scroll, 0) * 100%); left: 50%; }
+  .navbar .net-node { top: calc(var(--i) / var(--n) * 100%); left: 50%; }
+  /* device names open to the right */
+  .navbar .net-node::before,
+  .navbar .net-packet + .net-node::before,
+  .navbar .net-node:last-child::before {
+    top: 50%;
+    left: calc(100% + 8px);
+    right: auto;
+    transform: translate(-3px, -50%);
+  }
+  .navbar .net-node:hover::before,
+  .navbar .net-packet + .net-node:hover::before,
+  .navbar .net-node:last-child:hover::before { transform: translate(0, -50%); }
+}
+@keyframes net-flow-down { to { background-position: 0 64px, 0 0; } }
+
 /* Crosshair mouse pointer (mouse and trackpad only; touch screens have none).
    A scope: two rings, four ticks, a small plus in the centre. Over anything
    clickable the same scope is drawn in an indigo-violet-pink gradient. One
