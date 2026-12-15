@@ -44,6 +44,22 @@
             document.documentElement.setAttribute('data-theme', t);
         })();
     </script>
+    <!-- A refresh starts at the top of the page (or at the #section in the address),
+         not where the visitor had scrolled to. Back and forward still return to the
+         old position. -->
+    <script>
+        (function () {
+            var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            if (!nav || nav.type !== 'reload' || !('scrollRestoration' in history)) return;
+            // The browser restores the old position during and after load, so the
+            // top is set again once everything is in (instantly, not smooth-scrolled).
+            history.scrollRestoration = 'manual';
+            if (location.hash) return;
+            var top = function () { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); };
+            top();
+            window.addEventListener('load', function () { top(); requestAnimationFrame(top); });
+        })();
+    </script>
     {% if page.loader %}<script>document.documentElement.classList.add('is-loading');</script>{% endif %}
 
     <!-- Fonts -->
