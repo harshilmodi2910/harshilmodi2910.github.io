@@ -2299,50 +2299,6 @@ html.is-revealing .navbar {
 }
 @keyframes loader-dots { to { width: 2.4em; } }
 
-/* ---------- Floating nav ----------
-   The bar is a rounded glass card that floats --nav-gap below the top of the
-   window instead of a full-width strip. Gap + card = --nav-height, so everything
-   that offsets by the nav height (sticky headings, anchors, the phone panel)
-   still lines up. The network-path progress runs along its bottom edge, and
-   the shadow deepens once the page scrolls under it (script.js adds is-scrolled). */
-:root { --nav-gap: 12px; }
-.navbar {
-  top: var(--nav-gap);
-  width: min(1240px, calc(100% - 2 * var(--nav-gap)));
-  height: calc(var(--nav-height) - var(--nav-gap));
-  margin: var(--nav-gap) auto 0;
-  border: 1px solid var(--color-border);
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow: 0 10px 30px -18px rgba(20, 16, 40, 0.35);
-  transition: box-shadow 0.35s ease, border-color 0.35s ease, background-color 0.35s ease;
-}
-.navbar.is-scrolled {
-  border-color: color-mix(in srgb, var(--color-accent) 22%, var(--color-border));
-  box-shadow: 0 18px 44px -20px rgba(20, 16, 40, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
-}
-.navbar .nav-container { padding: 0 var(--s3) 0 var(--s4); }
-.navbar .net-progress { padding: 0 clamp(10px, 2.5vw, 36px); }
-@media (max-width: 1040px) {
-  /* the phone panel drops from under the card, as a card of its own */
-  .navbar .nav-menu {
-    top: calc(100% + 8px);
-    border: 1px solid var(--color-border);
-    border-radius: 18px;
-    clip-path: inset(0 0 100% 0 round 18px);
-  }
-  .navbar .nav-menu.open { clip-path: inset(0 0 0 0 round 18px); }
-  /* the dimmed page covers everything behind the card */
-  .nav-scrim { inset: 0; }
-}
-@media (max-width: 560px) {
-  :root { --nav-gap: 8px; }
-  .navbar { border-radius: 16px; }
-  .navbar .nav-container { padding: 0 var(--s2) 0 var(--s3); }
-}
-
 /* Crosshair mouse pointer (mouse and trackpad only; touch screens have none).
    A scope: two rings, four ticks, a small plus in the centre. Over anything
    clickable the same scope is drawn in an indigo-violet-pink gradient. One

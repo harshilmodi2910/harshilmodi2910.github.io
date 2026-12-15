@@ -17,14 +17,6 @@
         });
     }
 
-    // floating nav: a deeper shadow once the page has scrolled under it
-    var navbar = document.querySelector('.navbar');
-    if (navbar) {
-        var onScroll = function () { navbar.classList.toggle('is-scrolled', window.scrollY > 8); };
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-    }
-
     var navToggle = document.getElementById('nav-toggle');
     var menu = document.getElementById('nav-menu');
     var scrim = document.getElementById('nav-scrim');
