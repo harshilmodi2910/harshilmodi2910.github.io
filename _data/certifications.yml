@@ -1,27 +1,29 @@
 # Certifications and training, newest first.
 # Used by _includes/certifications.html (Skills and home pages) and /resume/.
-# Replace each VERIFY_URL_* placeholder with the credential's real verification link.
+# verify_url: the credential's public verification page (Credly). TestOut still needs its link.
 
 certifications:
   - name: "AWS Certified Cloud Practitioner (CLF-C02)"
     short: "AWS Cloud Practitioner"
     issuer: "Amazon Web Services"
     date: "Oct 2026"
-    logo: "/assets/logos/aws.png"
-    logo_alt: "Amazon Web Services logo"
-    logo_w: 44
-    logo_h: 27
-    verify_url: "VERIFY_URL_AWS_CLOUD_PRACTITIONER"
+    logo: "/assets/logos/badge-aws-ccp.png"
+    logo_alt: "AWS Certified Cloud Practitioner badge"
+    logo_w: 56
+    logo_h: 56
+    badge: true
+    verify_url: "https://www.credly.com/badges/88fce638-3c45-4241-aab1-07d6b6bf4002/public_url"
 
   - name: "CompTIA Security+ (SY0-701)"
     short: "CompTIA Security+"
     issuer: "CompTIA"
     date: "Sep 2026"
-    logo: "/assets/logos/comptia.png"
-    logo_alt: "CompTIA logo"
-    logo_w: 44
-    logo_h: 10
-    verify_url: "VERIFY_URL_SECURITY_PLUS"
+    logo: "/assets/logos/badge-security-plus.png"
+    logo_alt: "CompTIA Security+ badge"
+    logo_w: 56
+    logo_h: 56
+    badge: true
+    verify_url: "https://www.credly.com/badges/7f970468-ae78-4a08-93b2-b0f59c0046b2/public_url"
 
   - name: "TestOut Security Pro"
     short: "TestOut Security Pro"

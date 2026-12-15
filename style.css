@@ -1074,6 +1074,15 @@ a { color: inherit; }
   letter-spacing: 0.02em;
   color: #4a4a4a;
 }
+/* certification badges (Credly) stand on their own, at full size, without the tile */
+.org-logo--badge {
+  height: 56px;
+  padding: 0;
+  margin-top: -0.35rem;
+  border: 0;
+  background: none;
+}
+.org-logo--badge img { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18)); }
 /* organisations without a logo file: a violet monogram tile in the site's accent */
 .org-logo--mono {
   border-color: rgba(139, 92, 246, 0.35);
