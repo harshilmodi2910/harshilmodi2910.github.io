@@ -2266,8 +2266,7 @@ html.is-revealing .navbar {
 /* Crosshair mouse pointer (mouse and trackpad only; touch screens have none).
    A thin indigo ring with four ticks everywhere; over anything clickable the
    ring tightens and the ticks close in. 32px with the hotspot in the middle; the
-   browser's own crosshair
-   and hand are the fallbacks. */
+   browser's own crosshair and hand are the fallbacks. */
 @media (pointer: fine) {
   :root {
     --cursor-hit: url("/assets/cursor/crosshair-hit.svg?v=2") 16 16, pointer;
