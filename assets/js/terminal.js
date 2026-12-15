@@ -19,7 +19,7 @@
     lines.forEach(function (l) { l.classList.add('is-pending'); });
 
     var skipped = false, timer = null;
-    var CMD = 42, OUT = 11, NAME = 70, ENTER = 260, GAP = 120;
+    var CMD = 22, OUT = 6, NAME = 36, ENTER = 140, GAP = 60;
 
     // Text nodes to type in a line: for commands only the command itself, for
     // output every visible text node (screen-reader-only copies are left alone)
@@ -106,7 +106,7 @@
     window.addEventListener('beforeprint', skip); // print the finished terminal, never half-typed
     // start once the page loader (assets/js/loader.js) is gone
     var started = false;
-    function begin() { if (!started) { started = true; wait(350, run); } }
+    function begin() { if (!started) { started = true; wait(200, run); } }
     if (document.documentElement.classList.contains('is-loading')) {
         document.addEventListener('loader:done', begin);
         setTimeout(begin, 9000); // in case the loader script never ran
