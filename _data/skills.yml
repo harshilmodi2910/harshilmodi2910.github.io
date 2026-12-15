@@ -3,10 +3,12 @@
 # (familiar through coursework). Give each chip either an icon (a symbol id from
 # _includes/skill-icons.html) or a logo (a file in assets/skills/). tile: true puts a
 # dark logo on a small white tile in dark mode.
+# Keep the "In depth" cards on skills/index.html in step with this list.
 
 - title: "Security operations & AppSec"
   used:
     - { name: "Wazuh SIEM", icon: pulse }
+    - { name: "Splunk", logo: splunk.svg }
     - { name: "Wireshark", logo: wireshark.svg }
     - { name: "tcpdump", icon: terminal }
     - { name: "Nessus", icon: radar }
@@ -16,15 +18,24 @@
     - { name: "Atomic Red Team", icon: flask }
     - { name: "Sysmon", icon: eye }
   coursework:
-    - { name: "Splunk (academic)", logo: splunk.svg }
     - { name: "Metasploit", logo: metasploit.svg }
     - { name: "Nikto", icon: bug }
     - { name: "Secure SDLC", icon: shield }
 
-- title: "Cloud, identity & networking"
+- title: "Identity & access management"
   used:
     - { name: "Active Directory", icon: users }
-    - { name: "IAM & Least Privilege", icon: key }
+    - { name: "User Provisioning & Deprovisioning", icon: users }
+    - { name: "Role-Based Access Control (RBAC)", icon: key }
+    - { name: "Least Privilege", icon: lock }
+    - { name: "Access Control Lists (ACLs)", icon: checklist }
+    - { name: "Account Lifecycle & Access Reviews", icon: audit }
+  coursework:
+    - { name: "Microsoft Entra ID (Azure AD)", logo: azure.svg }
+    - { name: "AWS IAM", logo: aws.svg, tile: true }
+
+- title: "Cloud & networking"
+  used:
     - { name: "TCP/IP & OSI", icon: layers }
     - { name: "DNS / DHCP / VPN", icon: globe }
     - { name: "Firewalls & Routing", icon: flame }
@@ -33,8 +44,7 @@
     - { name: "Windows 11", logo: windows.svg }
     - { name: "VirtualBox", logo: virtualbox.svg }
   coursework:
-    - { name: "AWS (EC2, S3, IAM, VPC)", logo: aws.svg, tile: true }
-    - { name: "Microsoft Entra ID", logo: azure.svg }
+    - { name: "AWS (EC2, S3, VPC)", logo: aws.svg, tile: true }
     - { name: "PKI, TLS & Crypto", icon: lock }
     - { name: "macOS", icon: laptop }
 
@@ -43,21 +53,17 @@
     - { name: "NIST CSF", icon: scale }
     - { name: "CIS Benchmarks", icon: checklist }
     - { name: "Security Policy", icon: fileshield }
-    - { name: "AI Governance", icon: cpu }
     - { name: "DCWF Work Roles", icon: briefcase }
   coursework:
     - { name: "ISO 27001", icon: award }
     - { name: "PCI DSS", icon: card }
-    - { name: "IS Auditing", icon: audit }
+    - { name: "Information System Auditing", icon: audit }
     - { name: "Third-Party Risk", icon: handshake }
 
 - title: "Development & automation"
   used:
-    - { name: "Python", logo: python.svg }
-    - { name: "Django", logo: django.svg, tile: true }
-    - { name: "Flask", logo: flask.svg, tile: true }
-    - { name: "PostgreSQL", logo: postgresql.svg }
-    - { name: "MySQL", logo: mysql.svg, tile: true }
+    - { name: "Python (automation, REST APIs, Django, Flask)", logo: python.svg }
+    - { name: "SQL (PostgreSQL, MySQL)", logo: postgresql.svg }
     - { name: "MongoDB", logo: mongodb.svg }
     - { name: "Git", logo: git.svg }
     - { name: "GitHub Actions", logo: githubactions.svg }
@@ -65,3 +71,10 @@
   coursework:
     - { name: "Bash", logo: bash.svg, tile: true }
     - { name: "PowerShell", logo: powershell.svg }
+
+- title: "AI"
+  used:
+    - { name: "LLM APIs (OpenRouter)", icon: cpu }
+    - { name: "Prompt engineering", icon: terminal }
+    - { name: "AI-assisted development (Claude Code)", icon: laptop }
+    - { name: "AI governance", icon: scale }
