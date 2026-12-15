@@ -65,6 +65,7 @@
     - { name: "Python (automation, REST APIs, Django, Flask)", logo: python.svg }
     - { name: "SQL (PostgreSQL, MySQL)", logo: postgresql.svg }
     - { name: "MongoDB", logo: mongodb.svg }
+    - { name: "Database Management", icon: layers }
     - { name: "Git", logo: git.svg }
     - { name: "GitHub Actions", logo: githubactions.svg }
     - { name: "Jira Service Desk", logo: jira.svg }
