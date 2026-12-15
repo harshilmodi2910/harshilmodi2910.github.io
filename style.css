@@ -2264,13 +2264,18 @@ html.is-revealing .navbar {
 @keyframes loader-dots { to { width: 2.4em; } }
 
 /* Crosshair mouse pointer (mouse and trackpad only; touch screens have none).
-   A thin indigo ring with four ticks everywhere; over anything clickable the
-   ring tightens and the ticks close in. 32px with the hotspot in the middle; the
+   A thin plus with a centre dot; over anything clickable a small ring closes
+   around the dot. One colour per theme, 24px, hotspot in the middle. The
    browser's own crosshair and hand are the fallbacks. */
 @media (pointer: fine) {
   :root {
-    --cursor-hit: url("/assets/cursor/crosshair-hit.svg?v=2") 16 16, pointer;
-    cursor: url("/assets/cursor/crosshair.svg?v=2") 16 16, crosshair;
+    --cursor: url("/assets/cursor/cursor-light.svg?v=1") 12 12, crosshair;
+    --cursor-hit: url("/assets/cursor/cursor-light-hit.svg?v=1") 12 12, pointer;
+    cursor: var(--cursor);
+  }
+  [data-theme="dark"] {
+    --cursor: url("/assets/cursor/cursor-dark.svg?v=1") 12 12, crosshair;
+    --cursor-hit: url("/assets/cursor/cursor-dark-hit.svg?v=1") 12 12, pointer;
   }
   a, button, summary, label[for], select, [role="button"] { cursor: var(--cursor-hit); }
 }
