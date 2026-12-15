@@ -7,6 +7,9 @@
 // - faint: CSS fades it further behind the reading column (see .binary-field)
 // Drawn from a pre-rendered glyph atlas (drawImage is far cheaper than fillText per
 // cell), 24 redraws a second, paused in background tabs, still for reduced motion.
+// Scrolling stays cheap: the canvas is one row taller than the window and is slid
+// with a CSS transform for the part of a row, so it is only redrawn when a new row
+// comes into view, and the shimmer holds still while the page is moving.
 (function () {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -60,7 +63,8 @@
         w = window.innerWidth; h = window.innerHeight;
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
+        canvas.height = Math.round((h + CELL_H) * dpr); // one spare row to slide into
+        canvas.style.height = (h + CELL_H) + 'px';
         var c = Math.ceil(w / CELL_W) + 1, r = Math.ceil(h / CELL_H) + 2;
         if (c !== cols || r !== rows) {
             cols = c; rows = r;
@@ -69,20 +73,30 @@
             for (var i = 0; i < digits.length; i++) digits[i] = Math.random() < 0.5 ? 1 : 0;
         }
         buildAtlas();
+        fullNext = true;
         draw(0);
     }
 
-    var t = 0, last = performance.now();
+    var t = 0, last = performance.now(), parity = 0, fullNext = true;
+    // dt > 0 is a shimmer step: it redraws every other row (alternating), which halves
+    // the work and still refreshes each row 12 times a second. dt = 0 (a scroll or a
+    // resize) redraws everything.
     function draw(dt) {
         if (!w || !h) return;
         ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        var half = dt > 0 && !fullNext;
+        if (!half) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        fullNext = false;
+        parity ^= 1;
 
         // The grid moves with the page: rows are numbered in page space and kept in a
         // ring buffer, so a row that scrolls off the top comes back in at the bottom
         var sy = window.scrollY || 0;
         var firstRow = Math.floor(sy / CELL_H);
-        var offY = firstRow * CELL_H - sy;
+        var offY = 0; // rows are drawn from the top of the canvas; place() slides it
+        if (firstRow !== drawnRow) { half = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+        drawnRow = firstRow;
+        place(sy);
         var cells = digits.length;
 
         if (!reduce && dt > 0) {
@@ -113,8 +127,11 @@
         var R = 110, lastG = GRADS - 1, lastA = ALPHAS - 1;
         for (var y = 0; y < rows; y++) {
             var vr = firstRow + y;                       // row number in page space
+            if (half && (y & 1) !== parity) continue;     // the other half's turn next step
+            if (half) ctx.clearRect(0, Math.round(y * CELL_H * dpr), canvas.width, Math.round(CELL_H * dpr) + 1);
             var ring = ((vr % rows) + rows) % rows;      // its slot in the buffer
-            var cy = y * CELL_H + offY + CELL_H / 2;     // on screen
+            var cy = y * CELL_H + offY + CELL_H / 2;     // on the canvas
+            var sy2 = cy + firstRow * CELL_H - sy;       // on screen, for the pointer
             var py = vr * CELL_H + CELL_H / 2;           // on the page: waves scroll with it
             for (var x = 0; x < cols; x++) {
                 var i = ring * cols + x;
@@ -123,7 +140,7 @@
                 wave = wave * 0.65 + 0.35 * (0.5 + 0.5 * Math.sin(cx * 0.004 - py * 0.012 + t * 0.32));
                 var near = 0;
                 if (hover > 0.01) {
-                    var dx = cx - mx, dy = cy - my;
+                    var dx = cx - mx, dy = sy2 - my;
                     if (dx < R && dx > -R && dy < R && dy > -R) {
                         var d = Math.sqrt(dx * dx + dy * dy);
                         if (d < R) near = (1 - d / R) * hover;
@@ -131,7 +148,7 @@
                     if (near > 0.15 && !reduce && Math.random() < near * dt * 6) { digits[i] ^= 1; glow[i] = 1; }
                 }
                 var lvl = Math.max(wave * wave, near, glow[i]);
-                if (glow[i] > 0) glow[i] = Math.max(0, glow[i] - dt * 1.6);
+                if (glow[i] > 0) glow[i] = Math.max(0, glow[i] - dt * (half ? 3.2 : 1.6)); // half steps come twice as far apart
                 var g = Math.min(1, x / cols * 0.7 + wave * 0.3 + near * 0.4);
                 var gi = (g * lastG + 0.5) | 0, ai = (lvl * lastA + 0.5) | 0;
                 ctx.drawImage(atlas, (digits[i] * GRADS + gi) * aw, ai * ah, aw, ah,
@@ -140,20 +157,36 @@
         }
     }
 
+    // Slide the canvas up by the part of a row the page has scrolled past the last
+    // drawn row (a compositor transform: no redraw)
+    var drawnRow = 0;
+    function place(sy) {
+        canvas.style.transform = 'translate3d(0,' + (drawnRow * CELL_H - sy) + 'px,0)';
+    }
+    // follow a scroll: slide if the same rows are still in view, redraw if not
+    function follow() {
+        var sy = window.scrollY || 0;
+        if (Math.floor(sy / CELL_H) !== drawnRow) draw(0);
+        else place(sy);
+    }
+
     // the motion is slow, so 24 redraws a second is plenty and keeps it light on phones
-    var STEP = 1 / 24, acc = 0, scrolled = false;
+    var STEP = 1 / 24, acc = 0, scrolled = false, lastScroll = -1e4;
     function frame(now) {
         var dt = Math.min((now - last) / 1000, 0.1);
         last = now;
         if (!document.hidden) {
-            acc += dt;
-            if (acc >= STEP) {
-                var step = Math.min(acc, 0.1);
-                acc = 0;
-                t += step;
-                draw(step);
-            } else if (scrolled) {
-                draw(0); // follow the scroll every frame, or the grid would lag the page
+            if (scrolled) lastScroll = now;
+            if (now - lastScroll < 200) {
+                if (scrolled) follow(); // moving: keep up with the page, no shimmer
+            } else {
+                acc += dt;
+                if (acc >= STEP) {
+                    var step = Math.min(acc, 0.1);
+                    acc = 0;
+                    t += step;
+                    draw(step);
+                }
             }
             scrolled = false;
         }
@@ -178,7 +211,7 @@
         // reduced motion: no animation loop, but the grid still has to follow the scroll
         if (queued) return;
         queued = true;
-        requestAnimationFrame(function () { queued = false; draw(0); });
+        requestAnimationFrame(function () { queued = false; follow(); });
     }, { passive: true });
     new MutationObserver(function () { buildAtlas(); draw(0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     resize();

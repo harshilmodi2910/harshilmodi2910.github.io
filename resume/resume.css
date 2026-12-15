@@ -40,6 +40,7 @@
     }
 
     .cv-block > h2 { position: static; font-size: 13pt; }
+    .cv-block > h2::before { display: none; } /* no section numbers on the printed resume */
     .cv-body { max-width: none; }
     .cv-entry { break-inside: avoid; }
     .cv-entry + .cv-entry { margin-top: 0.8rem; }

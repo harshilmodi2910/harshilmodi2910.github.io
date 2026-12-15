@@ -17,6 +17,33 @@
         });
     }
 
+    // While the page is scrolling, decorative motion pauses so scrolling gets the
+    // frame budget: html.is-scrolling (CSS pauses the nav's data flow), and the
+    // morphing shape behind the portrait. The shape also rests while off screen.
+    var scrollTimer = null;
+    var blob = document.querySelector('svg.photo-frame');
+    var blobSeen = true;
+    function blobPlay() {
+        if (!blob || !blob.pauseAnimations) return;
+        if (blobSeen && !root.classList.contains('is-scrolling')) blob.unpauseAnimations();
+        else blob.pauseAnimations();
+    }
+    window.addEventListener('scroll', function () {
+        if (!scrollTimer) { root.classList.add('is-scrolling'); blobPlay(); }
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(function () {
+            scrollTimer = null;
+            root.classList.remove('is-scrolling');
+            blobPlay();
+        }, 200);
+    }, { passive: true });
+    if (blob && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+            blobSeen = entries[entries.length - 1].isIntersecting;
+            blobPlay();
+        }).observe(blob);
+    }
+
     var navToggle = document.getElementById('nav-toggle');
     var menu = document.getElementById('nav-menu');
     var scrim = document.getElementById('nav-scrim');
@@ -48,6 +75,7 @@
     var bar = document.querySelector('.net-progress');
     if (bar) {
         var nodes = bar.querySelectorAll('.net-node');
+        var cables = bar.querySelectorAll('.net-cable');
         var ticking = false;
         var update = function () {
             var max = root.scrollHeight - window.innerHeight;
@@ -60,6 +88,9 @@
                 if (lit) current = i;
             }
             for (var j = 0; j <= last; j++) nodes[j].classList.toggle('is-current', j === current);
+            // only the hop the packet is on carries the flowing light (one animation, not seven)
+            var hop = p > 0.002 && p < 0.998 ? Math.min(cables.length - 1, Math.floor(p * cables.length)) : -1;
+            for (var c = 0; c < cables.length; c++) cables[c].classList.toggle('is-flowing', c === hop);
             ticking = false;
         };
         var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
