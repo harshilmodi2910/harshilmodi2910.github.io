@@ -2264,18 +2264,19 @@ html.is-revealing .navbar {
 @keyframes loader-dots { to { width: 2.4em; } }
 
 /* Crosshair mouse pointer (mouse and trackpad only; touch screens have none).
-   A thin plus with a centre dot; over anything clickable a small ring closes
-   around the dot. One colour per theme, 24px, hotspot in the middle. The
+   A scope: two rings, four ticks, a small plus in the centre. Over anything
+   clickable the same scope is drawn in an indigo-violet-pink gradient. One
+   colour set per theme, 32px, hotspot in the middle. The
    browser's own crosshair and hand are the fallbacks. */
 @media (pointer: fine) {
   :root {
-    --cursor: url("/assets/cursor/cursor-light.svg?v=1") 12 12, crosshair;
-    --cursor-hit: url("/assets/cursor/cursor-light-hit.svg?v=1") 12 12, pointer;
+    --cursor: url("/assets/cursor/cursor-light.svg?v=2") 16 16, crosshair;
+    --cursor-hit: url("/assets/cursor/cursor-light-hit.svg?v=2") 16 16, pointer;
     cursor: var(--cursor);
   }
   [data-theme="dark"] {
-    --cursor: url("/assets/cursor/cursor-dark.svg?v=1") 12 12, crosshair;
-    --cursor-hit: url("/assets/cursor/cursor-dark-hit.svg?v=1") 12 12, pointer;
+    --cursor: url("/assets/cursor/cursor-dark.svg?v=2") 16 16, crosshair;
+    --cursor-hit: url("/assets/cursor/cursor-dark-hit.svg?v=2") 16 16, pointer;
   }
   a, button, summary, label[for], select, [role="button"] { cursor: var(--cursor-hit); }
 }
