@@ -9,15 +9,16 @@
 // Then the cover fades and lifts while the page eases in underneath, and the page is
 // told ("loader:done") so the intro terminal starts typing. If this script never
 // runs, a CSS timer hides the cover anyway (see .page-loader).
+// Whether the cover shows at all (once per session, never with reduced motion) is
+// decided by the inline script in _layouts/default.html: no "is-loading", no loader.
 (function () {
     var root = document.documentElement;
     var cover = document.querySelector('.page-loader');
     if (!cover || !root.classList.contains('is-loading')) return;
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     var MIN_SHOWN = 1000; // the line is on screen at least this long
     var LIMIT = 3000;     // never cover the page for longer than this
-    var FADE = reduce ? 200 : 400; // matches the .is-leaving transition in style.css
+    var FADE = 400; // matches the .is-leaving transition in style.css
 
     var done = false; // performance.now() counts from the start of navigation
 

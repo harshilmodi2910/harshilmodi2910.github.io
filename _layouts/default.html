@@ -60,7 +60,22 @@
             window.addEventListener('load', function () { top(); requestAnimationFrame(top); });
         })();
     </script>
-    {% if page.loader %}<script>document.documentElement.classList.add('is-loading');</script>{% endif %}
+    {% if page.loader %}
+    <!-- Page loader: shown once per browser session (per tab), decided before first
+         paint. Later loads in the session, visitors who ask for reduced motion, and
+         browsers with storage blocked skip it: .page-loader stays display:none and
+         loader.js / terminal.js see no "is-loading" and carry on at once. -->
+    <script>
+        (function () {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            try {
+                if (sessionStorage.getItem('hm_loader_seen')) return;
+                sessionStorage.setItem('hm_loader_seen', '1');
+            } catch (e) { return; }
+            document.documentElement.classList.add('is-loading');
+        })();
+    </script>
+    {% endif %}
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,7 +83,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=118">
+    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=119">
 
     <!-- Favicon -->
     <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=3" sizes="48x48" />
@@ -199,7 +214,7 @@
         });
     </script>
     {% endif %}
-    {% if page.loader %}<script src="{{ '/assets/js/loader.js' | relative_url }}?v=6" defer></script>{% endif %}
+    {% if page.loader %}<script src="{{ '/assets/js/loader.js' | relative_url }}?v=7" defer></script>{% endif %}
     <script src="{{ '/script.js' | relative_url }}?v=19" defer></script>
     <!-- the 0/1 grid behind every page; a page can opt out with `binary: false` -->
     {% unless page.binary == false %}<script src="{{ '/assets/js/binary-field.js' | relative_url }}?v=5" defer></script>{% endunless %}
