@@ -9,7 +9,7 @@
             <span class="cv-date">Issued {{ cert.date }}</span>
         </div>
         <p class="cv-org">{{ cert.issuer }}</p>
-        {% if cert.verify_url contains 'https://' %}<div class="cv-links"><a class="cv-link" href="{{ cert.verify_url }}" target="_blank" rel="noopener noreferrer" aria-label="Verify {{ cert.short }}{% if cert.verify_url contains 'credly.com' %} on Credly{% endif %}">{% if cert.verify_url contains 'credly.com' %}Verify on Credly{% else %}Verify{% endif %}</a></div>{% endif %}
+        {% if cert.verify_url contains 'https://' %}<div class="cv-links"><a class="cv-link" href="{{ cert.verify_url }}" target="_blank" rel="noopener noreferrer" aria-label="Verify {{ cert.short }}{% if cert.verify_site %} on {{ cert.verify_site }}{% endif %}">Verify{% if cert.verify_site %} on {{ cert.verify_site }}{% endif %}</a></div>{% endif %}
     </div>
 </article>
 {% endfor %}

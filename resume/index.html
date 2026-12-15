@@ -202,7 +202,7 @@ head: '<link rel="stylesheet" href="/resume/resume.css?v=4">'
                     <h3>{{ cert.name }}</h3>
                     <span class="cv-date">{{ cert.date }}</span>
                 </div>
-                <p class="cv-org">{{ cert.issuer }}{% if cert.verify_url contains 'https://' %} · <a class="cv-link" href="{{ cert.verify_url }}" target="_blank" rel="noopener" aria-label="Verify {{ cert.short }}{% if cert.verify_url contains 'credly.com' %} on Credly{% endif %}">{% if cert.verify_url contains 'credly.com' %}Verify on Credly{% else %}Verify{% endif %}</a>{% endif %}</p>
+                <p class="cv-org">{{ cert.issuer }}{% if cert.verify_url contains 'https://' %} · <a class="cv-link" href="{{ cert.verify_url }}" target="_blank" rel="noopener" aria-label="Verify {{ cert.short }}{% if cert.verify_site %} on {{ cert.verify_site }}{% endif %}">Verify{% if cert.verify_site %} on {{ cert.verify_site }}{% endif %}</a>{% endif %}</p>
             </article>
             {% endfor %}
             {% if site.data.certifications.training.size > 0 %}
