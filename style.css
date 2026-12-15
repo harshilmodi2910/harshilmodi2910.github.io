@@ -2230,6 +2230,24 @@ html.is-loading .page-loader {
 .page-loader.is-leaving { opacity: 0; visibility: hidden; }
 @keyframes loader-failsafe { to { opacity: 0; visibility: hidden; } }
 
+/* Page to page: the browser's cross-document view transition. The old page fades
+   out quickly, the new one fades and rises in; the nav bar is its own layer, so it
+   holds still while the content changes under it. */
+@view-transition { navigation: auto; }
+.navbar { view-transition-name: site-nav; }
+::view-transition-old(root) { animation: vt-out 0.18s cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both; }
+::view-transition-group(site-nav) { animation-duration: 0.3s; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+/* Refresh (no view transition there) and browsers without them: the content fades
+   up once. "backwards" fill only, so no transform is left on #main afterwards. */
+html.page-enter #main { animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
 /* the page under the cover eases in as the cover lifts */
 html.is-loading:not(.is-revealing) #main,
 html.is-loading:not(.is-revealing) .navbar { opacity: 0; transform: translateY(10px); animation: loader-page-failsafe 0s 4s forwards; }

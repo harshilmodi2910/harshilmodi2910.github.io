@@ -76,6 +76,23 @@
         })();
     </script>
     {% endif %}
+    <!-- Smooth page entry. Moving between pages uses the browser's own page transition
+         (style.css, @view-transition). A refresh gets no transition from the browser,
+         so the content fades up instead ("page-enter"); also used by browsers without
+         view transitions. Not while the loader shows, nor with reduced motion. -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            if (root.classList.contains('is-loading')) return;
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            root.classList.add('page-enter');
+            // a view transition is already animating this page in: no second fade
+            window.addEventListener('pagereveal', function (e) {
+                if (e.viewTransition) root.classList.remove('page-enter');
+            }, { once: true });
+            setTimeout(function () { root.classList.remove('page-enter'); }, 900);
+        })();
+    </script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,7 +100,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=119">
+    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=120">
 
     <!-- Favicon -->
     <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=3" sizes="48x48" />
