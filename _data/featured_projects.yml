@@ -2,7 +2,7 @@
   title: "Wazuh SOC Home Lab"
   domain: "github.com/harshilmodi2910"
   liveUrl: "https://github.com/harshilmodi2910/wazuh-soc-home-lab"
-  description: "An isolated VirtualBox detection lab: a Wazuh SIEM ingesting Sysmon telemetry from a Windows 11 endpoint, attacked with Atomic Red Team and Kali. Five MITRE ATT&CK scenarios, each written up with what fired, what was missed, and why."
+  description: "An isolated VirtualBox detection lab: a Wazuh SIEM ingesting Sysmon telemetry from a Windows 11 endpoint, attacked with Atomic Red Team and Kali. Five scenarios, each written up with what fired, what was missed, and why."
   techStack: ["Wazuh", "Sysmon", "Atomic Red Team", "MITRE ATT&CK", "Kali", "VirtualBox"]
   screenshots:
     - "/public/projects/soc-home-lab/cover.svg"

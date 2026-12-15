@@ -1255,6 +1255,29 @@ a { color: inherit; }
 }
 [data-theme="light"] .prose pre { border-color: #1f1b2b; box-shadow: 0 18px 36px -24px rgba(42, 31, 64, 0.45); }
 .prose pre code { padding: 0; background: none; color: inherit; }
+/* screenshots in a write-up: full column width, framed like the code blocks,
+   with a small muted caption; clicking opens the full-size file */
+.prose figure.shot { margin: var(--s4) 0; }
+.prose figure.shot a {
+  display: block;
+  border: 1px solid #2e2a3d;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0d0d12;
+  box-shadow: 0 18px 36px -24px rgba(8, 6, 13, 0.6);
+  cursor: zoom-in;
+  transition: border-color var(--dur) var(--ease-out);
+}
+[data-theme="light"] .prose figure.shot a { border-color: #1f1b2b; box-shadow: 0 18px 36px -24px rgba(42, 31, 64, 0.45); }
+.prose figure.shot a:hover,
+.prose figure.shot a:focus-visible { border-color: color-mix(in srgb, var(--color-accent) 60%, #2e2a3d); }
+.prose figure.shot img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; }
+.prose figure.shot figcaption {
+  margin-top: var(--s2);
+  font-size: var(--text-meta);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
 .prose table {
   display: block;
   overflow-x: auto;
