@@ -160,8 +160,8 @@ scripts: |
     <section class="cv-block" id="skills" aria-labelledby="h-skills">
         <h2 id="h-skills">Skills</h2>
         <div class="cv-body">
-            {% include skill-groups.html %}
-            <p class="cv-aside"><a href="{{ '/skills/' | relative_url }}">All skills, languages and working style</a></p>
+            {% include skill-groups.html home=true %}
+            <p class="cv-aside"><a href="{{ '/skills/' | relative_url }}">See all skills, tools and working style</a></p>
         </div>
     </section>
 

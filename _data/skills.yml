@@ -2,19 +2,20 @@
 # Each group has two tiers: "used" (used in work or projects) and "coursework"
 # (familiar through coursework). Give each chip either an icon (a symbol id from
 # _includes/skill-icons.html) or a logo (a file in assets/skills/). tile: true puts a
-# dark logo on a small white tile in dark mode.
+# dark logo on a small white tile in dark mode. home: true puts a chip in the short
+# list on the home page (used chips only; the Skills page shows everything).
 # Keep the "In depth" cards on skills/index.html in step with this list.
 
 - title: "Security operations & AppSec"
   used:
-    - { name: "Wazuh SIEM", icon: pulse }
-    - { name: "Splunk", logo: splunk.svg }
-    - { name: "Wireshark", logo: wireshark.svg }
+    - { name: "Wazuh SIEM", icon: pulse, home: true }
+    - { name: "Splunk", logo: splunk.svg, home: true }
+    - { name: "Wireshark", logo: wireshark.svg, home: true }
     - { name: "tcpdump", icon: terminal }
-    - { name: "Nessus", icon: radar }
+    - { name: "Nessus", icon: radar, home: true }
     - { name: "Nmap", icon: network }
-    - { name: "Burp Suite", logo: burpsuite.svg }
-    - { name: "MITRE ATT&CK", icon: crosshair }
+    - { name: "Burp Suite", logo: burpsuite.svg, home: true }
+    - { name: "MITRE ATT&CK", icon: crosshair, home: true }
     - { name: "Atomic Red Team", icon: flask }
     - { name: "Sysmon", icon: eye }
   coursework:
@@ -24,10 +25,10 @@
 
 - title: "Identity & access management"
   used:
-    - { name: "Active Directory", icon: users }
+    - { name: "Active Directory", icon: users, home: true }
     - { name: "User Provisioning & Deprovisioning", icon: users }
-    - { name: "Role-Based Access Control (RBAC)", icon: key }
-    - { name: "Least Privilege", icon: lock }
+    - { name: "Role-Based Access Control (RBAC)", icon: key, home: true }
+    - { name: "Least Privilege", icon: lock, home: true }
     - { name: "Access Control Lists (ACLs)", icon: checklist }
     - { name: "Account Lifecycle & Access Reviews", icon: audit }
   coursework:
@@ -36,11 +37,11 @@
 
 - title: "Cloud & networking"
   used:
-    - { name: "TCP/IP & OSI", icon: layers }
+    - { name: "TCP/IP & OSI", icon: layers, home: true }
     - { name: "DNS / DHCP / VPN", icon: globe }
-    - { name: "Firewalls & Routing", icon: flame }
-    - { name: "Linux (Ubuntu, Kali)", logo: linux.svg }
-    - { name: "Windows Server", logo: windows.svg }
+    - { name: "Firewalls & Routing", icon: flame, home: true }
+    - { name: "Linux (Ubuntu, Kali)", logo: linux.svg, home: true }
+    - { name: "Windows Server", logo: windows.svg, home: true }
     - { name: "Windows 11", logo: windows.svg }
     - { name: "VirtualBox", logo: virtualbox.svg }
   coursework:
@@ -50,9 +51,9 @@
 
 - title: "Governance, risk & compliance"
   used:
-    - { name: "NIST CSF", icon: scale }
-    - { name: "CIS Benchmarks", icon: checklist }
-    - { name: "Security Policy", icon: fileshield }
+    - { name: "NIST CSF", icon: scale, home: true }
+    - { name: "CIS Benchmarks", icon: checklist, home: true }
+    - { name: "Security Policy", icon: fileshield, home: true }
     - { name: "DCWF Work Roles", icon: briefcase }
   coursework:
     - { name: "ISO 27001", icon: award }
@@ -62,11 +63,11 @@
 
 - title: "Development & automation"
   used:
-    - { name: "Python (automation, REST APIs, Django, Flask)", logo: python.svg }
-    - { name: "SQL (PostgreSQL, MySQL)", logo: postgresql.svg }
+    - { name: "Python (automation, REST APIs, Django, Flask)", logo: python.svg, home: true }
+    - { name: "SQL (PostgreSQL, MySQL)", logo: postgresql.svg, home: true }
     - { name: "MongoDB", logo: mongodb.svg }
     - { name: "Database Management", icon: layers }
-    - { name: "Git", logo: git.svg }
+    - { name: "Git", logo: git.svg, home: true }
     - { name: "GitHub Actions", logo: githubactions.svg }
     - { name: "Jira Service Desk", logo: jira.svg }
   coursework:
@@ -75,7 +76,7 @@
 
 - title: "AI"
   used:
-    - { name: "LLM APIs (OpenRouter)", icon: cpu }
+    - { name: "LLM APIs (OpenRouter)", icon: cpu, home: true }
     - { name: "Prompt engineering", icon: terminal }
     - { name: "AI-assisted development (Claude Code)", icon: laptop }
-    - { name: "AI governance", icon: scale }
+    - { name: "AI governance", icon: scale, home: true }

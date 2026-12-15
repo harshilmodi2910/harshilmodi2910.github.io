@@ -1,4 +1,4 @@
-{% comment %} Skill chips in groups, shared by the home page and the Skills page. The list lives in _data/skills.yml. {% endcomment %}
+{% comment %} Skill chips in groups, shared by the home page and the Skills page. The list lives in _data/skills.yml. With home=true it shows only the chips marked home: true, without the tier labels. {% endcomment %}
 {% include skill-icons.html %}
 {% assign chip_i = 0 %}
 {% for group in site.data.skills %}
@@ -7,8 +7,9 @@
     {% for tier in (1..2) %}
     {% if tier == 1 %}{% assign chips = group.used %}{% assign tier_label = "Used in work or projects" %}{% assign tier_class = "" %}
     {% else %}{% assign chips = group.coursework %}{% assign tier_label = "Familiar through coursework" %}{% assign tier_class = " skill-chips-coursework" %}{% endif %}
+    {% if include.home %}{% if tier == 1 %}{% assign chips = chips | where: "home", true %}{% else %}{% assign chips = "" | split: "" %}{% endif %}{% endif %}
     {% if chips.size > 0 %}
-    <p class="skill-tier">{{ tier_label }}</p>
+    {% unless include.home %}<p class="skill-tier">{{ tier_label }}</p>{% endunless %}
     <ul class="skill-chips{{ tier_class }}" aria-label="{{ group.title | escape }}: {{ tier_label | downcase }}">
         {% for chip in chips %}
         <li class="skill" style="--i:{{ chip_i }}">{% if chip.logo %}<img class="skill-logo{% if chip.tile %} skill-logo-tile{% endif %}" src="{{ '/assets/skills/' | append: chip.logo | relative_url }}" alt="" width="16" height="16">{% else %}<svg class="skill-icon" aria-hidden="true"><use href="#si-{{ chip.icon }}"/></svg>{% endif %}{{ chip.name | escape }}</li>
