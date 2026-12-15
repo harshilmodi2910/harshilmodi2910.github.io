@@ -210,7 +210,7 @@ a { color: inherit; }
   border-radius: 50%;
   background: transparent;
   color: var(--color-text-secondary);
-  cursor: pointer;
+  cursor: var(--cursor-hit, pointer);
   transition: color var(--transition), border-color var(--transition);
 }
 .theme-toggle:hover,
@@ -465,7 +465,7 @@ a { color: inherit; }
   font-size: var(--text-small);
   font-weight: 500;
   text-decoration: none;
-  cursor: pointer;
+  cursor: var(--cursor-hit, pointer);
   transition: border-color var(--transition), background var(--transition), color var(--transition);
 }
 .cv-btn:hover { border-color: var(--color-text-muted); }
@@ -1868,7 +1868,7 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 }
 
 /* revealed while the mouse is over the portrait (a tap toggles it on touch), or the badge has focus */
-.photo-blob { cursor: pointer; }
+.photo-blob { cursor: var(--cursor-hit, pointer); }
 .photo-blob.is-tag-open .name-tag,
 .name-tag:focus-within {
   pointer-events: auto;
@@ -2262,3 +2262,15 @@ html.is-revealing .navbar {
   .loader-dots::after { width: 0; animation: loader-dots 1.2s steps(4, end) infinite; }
 }
 @keyframes loader-dots { to { width: 2.4em; } }
+
+/* Crosshair mouse pointer (mouse and trackpad only; touch screens have none).
+   The plain one everywhere, a "locked on" one with a red centre over anything
+   clickable. 32px with the hotspot in the middle; the browser's own crosshair
+   and hand are the fallbacks. */
+@media (pointer: fine) {
+  :root {
+    --cursor-hit: url("/assets/cursor/crosshair-hit.svg?v=1") 16 16, pointer;
+    cursor: url("/assets/cursor/crosshair.svg?v=1") 16 16, crosshair;
+  }
+  a, button, summary, label[for], select, [role="button"] { cursor: var(--cursor-hit); }
+}
