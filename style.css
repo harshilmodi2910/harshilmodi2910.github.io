@@ -642,7 +642,6 @@ a { color: inherit; }
 .contact-cards > li:last-child { grid-column: 1 / -1; }
 @media (max-width: 560px) {
   .contact-cards { grid-template-columns: minmax(0, 1fr); }
-  .contact-hint { display: none; }
   .stat { padding: var(--s3); }
   .stat-num { font-size: 1.5rem; }
 }
@@ -690,11 +689,12 @@ a { color: inherit; }
 .contact-text { display: grid; gap: 0.1rem; flex: 1; min-width: 0; }
 .contact-label { font-size: var(--text-meta); color: var(--color-text-muted); letter-spacing: 0.02em; }
 .contact-value { font-weight: 600; overflow-wrap: anywhere; }
-.contact-hint { flex: none; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-muted); }
 .contact-arrow { flex: none; width: 18px; height: 18px; color: var(--color-text-muted); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease; }
 .contact-card:hover .contact-arrow,
 .contact-card:focus-visible .contact-arrow { color: var(--color-accent); transform: translate(2px, -2px); }
 .contact-card[download]:hover .contact-arrow { transform: translateY(2px); }
+.contact-card:hover .contact-copy,
+.contact-card:focus-visible .contact-copy { transform: scale(1.1); }
 
 /* languages: icon tile, name, level */
 .lang-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); }
