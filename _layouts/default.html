@@ -80,6 +80,21 @@
          (style.css, @view-transition). A refresh gets no transition from the browser,
          so the content fades up instead ("page-enter"); also used by browsers without
          view transitions. Not while the loader shows, nor with reduced motion. -->
+    <!-- Sections fade up as they scroll into view (watched by the inline script after
+         </main>). The
+         switch is made here, before the first paint, so a section is never drawn,
+         hidden and drawn again. A timer shows everything if script.js never runs. -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            if (!('IntersectionObserver' in window)) return;
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            root.classList.add('js-reveal');
+            setTimeout(function () {
+                Array.prototype.forEach.call(document.querySelectorAll('.cv-block'), function (b) { b.classList.add('in'); });
+            }, 4000);
+        })();
+    </script>
     <script>
         (function () {
             var root = document.documentElement;
@@ -100,7 +115,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=122">
+    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=123">
 
     <!-- Favicon -->
     <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=3" sizes="48x48" />
@@ -187,6 +202,20 @@
     <main id="main">
         {{ content }}
     </main>
+    <!-- Sections fade up as they scroll into view ("js-reveal", set in <head>). Inline
+         here, right after the content, so it starts at once instead of waiting for the
+         script files below to download. -->
+    <script>
+        (function () {
+            if (!document.documentElement.classList.contains('js-reveal')) return;
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+                });
+            }, { rootMargin: '0px 0px -8% 0px' });
+            Array.prototype.forEach.call(document.querySelectorAll('.cv-block'), function (b) { io.observe(b); });
+        })();
+    </script>
 
     <footer class="footer" id="contact">
         <div class="footer-inner">
@@ -232,7 +261,7 @@
     </script>
     {% endif %}
     {% if page.loader %}<script src="{{ '/assets/js/loader.js' | relative_url }}?v=7" defer></script>{% endif %}
-    <script src="{{ '/script.js' | relative_url }}?v=19" defer></script>
+    <script src="{{ '/script.js' | relative_url }}?v=21" defer></script>
     <!-- the 0/1 grid behind every page; a page can opt out with `binary: false` -->
     {% unless page.binary == false %}<script src="{{ '/assets/js/binary-field.js' | relative_url }}?v=5" defer></script>{% endunless %}
     {% if page.scripts %}{{ page.scripts }}{% endif %}

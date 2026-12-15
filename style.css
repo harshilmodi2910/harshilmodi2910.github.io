@@ -1782,14 +1782,14 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 }
 .project-note { color: var(--color-text-muted); }
 
-/* Sections fade up as they scroll in. Only applied when the script has
-   run, so content is always visible without JavaScript. */
-.js-reveal .reveal {
+/* Sections fade up as they scroll in. "js-reveal" is set in the layout's <head>
+   before the first paint (never without JavaScript, never for reduced motion). */
+.js-reveal .cv-block {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 600ms ease, transform 600ms ease;
 }
-.js-reveal .reveal.in { opacity: 1; transform: none; }
+.js-reveal .cv-block.in { opacity: 1; transform: none; }
 
 
 /* Scroll progress: a network path along the bottom edge of the nav
