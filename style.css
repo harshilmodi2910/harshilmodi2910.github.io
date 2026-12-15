@@ -1830,6 +1830,12 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   transition: opacity 600ms ease, transform 600ms ease;
 }
 .js-reveal .cv-block.in { opacity: 1; transform: none; }
+/* while a page opens: the sections already on screen take their final state at
+   once (see the script after </main> in the layout) */
+.reveal-instant .cv-block,
+.reveal-instant .cv-block *,
+.reveal-instant .cv-block *::before,
+.reveal-instant .cv-block *::after { transition: none !important; }
 
 
 /* Scroll progress: a network path along the bottom edge of the nav

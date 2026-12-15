@@ -88,7 +88,8 @@
     // heading gets the active style. Near the very bottom the last section wins.
     var sections = document.querySelectorAll('.cv-block');
     if (sections.length) {
-        var current = null, pending = false;
+        // the layout marks the first one before the page is drawn
+        var current = document.querySelector('.cv-block.is-current'), pending = false;
         var pick = function () {
             pending = false;
             var line = window.innerHeight * 0.4, found = null;

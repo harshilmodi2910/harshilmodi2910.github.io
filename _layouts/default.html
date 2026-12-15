@@ -115,7 +115,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=125">
+    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=126">
 
     <!-- Favicon -->
     <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=3" sizes="48x48" />
@@ -202,18 +202,38 @@
     <main id="main">
         {{ content }}
     </main>
-    <!-- Sections fade up as they scroll into view ("js-reveal", set in <head>). Inline
-         here, right after the content, so it starts at once instead of waiting for the
-         script files below to download. -->
+    <!-- Sections. Inline, right after the content, so this happens before the first
+         paint instead of after the script files below download:
+         - the sections already on screen, and the heading of the one being read, are
+           set as they will stay, with no animation of their own: the page as a whole
+           is already fading in, and a second, later motion reads as lag
+         - sections further down fade up as they scroll into view ("js-reveal", set
+           in <head>) -->
     <script>
         (function () {
-            if (!document.documentElement.classList.contains('js-reveal')) return;
-            var io = new IntersectionObserver(function (entries) {
+            var root = document.documentElement;
+            var blocks = Array.prototype.slice.call(document.querySelectorAll('.cv-block'));
+            if (!blocks.length) return;
+            root.classList.add('reveal-instant');
+            var vh = window.innerHeight, line = vh * 0.4;
+            var reveal = root.classList.contains('js-reveal');
+            var io = reveal && new IntersectionObserver(function (entries) {
                 entries.forEach(function (e) {
                     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
                 });
             }, { rootMargin: '0px 0px -8% 0px' });
-            Array.prototype.forEach.call(document.querySelectorAll('.cv-block'), function (b) { io.observe(b); });
+            var marked = false;
+            blocks.forEach(function (b) {
+                var r = b.getBoundingClientRect();
+                if (!marked && r.top <= line && r.bottom > line) { b.classList.add('is-current'); marked = true; }
+                if (!reveal) return;
+                if (r.top < vh * 0.92) b.classList.add('in');
+                else io.observe(b);
+            });
+            // animations back on once that state has been painted
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () { root.classList.remove('reveal-instant'); });
+            });
         })();
     </script>
 
@@ -265,7 +285,7 @@
     </script>
     {% endif %}
     {% if page.loader %}<script src="{{ '/assets/js/loader.js' | relative_url }}?v=7" defer></script>{% endif %}
-    <script src="{{ '/script.js' | relative_url }}?v=21" defer></script>
+    <script src="{{ '/script.js' | relative_url }}?v=22" defer></script>
     <!-- the 0/1 grid behind every page; a page can opt out with `binary: false` -->
     {% unless page.binary == false %}<script src="{{ '/assets/js/binary-field.js' | relative_url }}?v=6" defer></script>{% endunless %}
     {% if page.scripts %}{{ page.scripts }}{% endif %}
