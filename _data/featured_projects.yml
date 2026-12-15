@@ -20,7 +20,7 @@
 
 - id: "ai-governance-policy"
   title: "Governing AI in Tourism: Security Policy and Compliance Plan"
-  description: "A graduate capstone with Collette Travel: an information security policy and compliance plan for using AI tools across the business, built with the company's HR director as our business advisor."
+  description: "A graduate capstone with a U.S.-based tour company: an information security policy and compliance plan for using AI tools across the business, built with the company's HR director as our business advisor."
   techStack: ["AI Governance", "Security Policy", "Risk Assessment", "Compliance Planning", "DCWF Work Roles"]
   screenshots:
     - "/public/projects/ai-governance-policy/ai-governance-capstone.webp"

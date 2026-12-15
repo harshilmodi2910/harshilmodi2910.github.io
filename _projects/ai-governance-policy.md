@@ -1,6 +1,6 @@
 ---
 title: "Governing AI in Tourism: Security Policy and Compliance Plan"
-description: "A graduate capstone with Collette Travel: an information security policy and compliance plan for using AI tools across the business, built with the company's HR director as our business advisor."
+description: "A graduate capstone with a U.S.-based tour company: an information security policy and compliance plan for using AI tools across the business, built with the company's HR director as our business advisor."
 rank: 8
 featured: true
 technologies: ["AI Governance", "Security Policy", "Risk Assessment", "Compliance Planning", "DCWF Work Roles"]
@@ -13,7 +13,7 @@ finding: "Found: Our business advisor was the HR director, not someone from IT. 
 
 ## Overview
 
-For our capstone at Nova Southeastern University, my teammate and I worked with **Collette Travel**, a travel company, on one question: how can the business use AI tools without creating new security and compliance problems? We wrote an **information security policy and compliance plan** focused on AI use across the company, with its HR director as our business advisor.
+For our capstone at Nova Southeastern University, my teammate and I worked with a U.S.-based tour company on one question: how can the business use AI tools without creating new security and compliance problems? We wrote an **information security policy and compliance plan** focused on AI use across the company, with its HR director as our business advisor.
 
 ## How it was framed
 
