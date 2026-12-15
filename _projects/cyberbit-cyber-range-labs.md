@@ -5,7 +5,7 @@ rank: 10
 technologies: ["Cyberbit Cyber Range", "Wireshark", "SQL Injection", "Packet Analysis"]
 categories: ["Hands-on Labs", "Web Security", "Network Analysis"]
 projects_group: labs
-finding: "Found: TODO"
+finding: "Found: Running the SQL injection myself first made the detection part a lot easier. I already knew what the bad query looked like before I had to find it in the logs."
 ---
 
 ## Overview

@@ -5,7 +5,7 @@ rank: 9
 technologies: ["NIST CSF", "SWOT Analysis", "Risk Assessment", "Executive Reporting"]
 categories: ["GRC", "Academic"]
 projects_group: grc
-finding: "Found: TODO"
+finding: "Found: Some fixes looked right on paper but were too much for a small team to run, so the report ranks risks by what the firm could realistically handle first."
 ---
 
 ## Overview

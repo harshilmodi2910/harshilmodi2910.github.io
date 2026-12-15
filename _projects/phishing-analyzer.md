@@ -7,7 +7,7 @@ categories: ["Email Security", "Blue Team"]
 github_url: "https://github.com/harshilmodi2910/Phishing-Analyzer"
 card_title: "Phishing Email Analyzer"
 projects_group: detection
-finding: "Found: TODO"
+finding: "Learned: A missing Authentication-Results header has to count against the email too. Otherwise a message that skips SPF, DKIM and DMARC completely ends up looking cleaner than one that fails them."
 ---
 
 ## Overview
