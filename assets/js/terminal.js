@@ -103,6 +103,7 @@
 
     term.addEventListener('click', function (e) { if (!e.target.closest('a')) skip(); });
     term.addEventListener('keydown', skip);
+    window.addEventListener('beforeprint', skip); // print the finished terminal, never half-typed
     // start once the page loader (assets/js/loader.js) is gone
     var started = false;
     function begin() { if (!started) { started = true; wait(350, run); } }

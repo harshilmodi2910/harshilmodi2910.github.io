@@ -1,0 +1,23 @@
+{% comment %}
+  Work history from _data/experience.yml, shared by the Experience page and the home page.
+  limit=N shows only the first N bullets of each role (the home page uses 3);
+  tools=true adds the tools row under each role (the Experience page).
+{% endcomment %}
+{% for job in site.data.experience %}
+<article class="cv-entry has-logo">
+    <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">{{ job.logo | escape }}</span></div>
+    <div>
+        <div class="cv-entry-head">
+            <h3>{{ job.title | escape }}</h3>
+            <span class="cv-date">{{ job.dates | escape }}</span>
+        </div>
+        <p class="cv-org">{{ job.org | escape }}</p>
+        <ul class="cv-list">
+            {% for bullet in job.bullets %}{% if include.limit and forloop.index > include.limit %}{% break %}{% endif %}
+            <li>{{ bullet | escape }}</li>
+            {% endfor %}
+        </ul>
+        {% if include.tools %}<p class="cv-tech">{{ job.tools | escape }}</p>{% endif %}
+    </div>
+</article>
+{% endfor %}

@@ -18,12 +18,12 @@
     - "/public/projects/logsentry/cover.svg"
   detailsUrl: "/projects/logsentry/"
 
-- id: "reconpy"
-  title: "ReconPy"
-  domain: "github.com/harshilmodi2910"
-  liveUrl: "https://github.com/harshilmodi2910/reconpy"
-  description: "A concurrent TCP port scanner with banner-based service identification and TTL-based OS fingerprinting, backed by 39 unit and integration tests running in GitHub Actions on Windows, Linux, and macOS."
-  techStack: ["Python", "Sockets", "Concurrency", "GitHub Actions", "pytest"]
+- id: "ai-governance-policy"
+  title: "Governing AI in Tourism: Security Policy and Compliance Plan"
+  description: "A graduate capstone with Collette Travel: an information security policy and compliance plan for using AI tools across the business, built with the company's HR director as our business advisor."
+  techStack: ["AI Governance", "Security Policy", "Risk Assessment", "Compliance Planning", "DCWF Work Roles"]
+  # PLACEHOLDER image: swap for a real 800 x 460 capstone image when there is one
   screenshots:
-    - "/public/projects/reconpy/cover.svg"
-  detailsUrl: "/projects/reconpy/"
+    - "/public/projects/ai-governance-policy/cover-PLACEHOLDER.svg"
+  screenshot_alt: "Image placeholder for the AI governance capstone"
+  detailsUrl: "/projects/ai-governance-policy/"

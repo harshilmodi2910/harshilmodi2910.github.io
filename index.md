@@ -5,7 +5,7 @@ loader: true
 title: "Cybersecurity Analyst Portfolio"
 description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management, Nova Southeastern University) with hands-on experience in network monitoring, vulnerability scanning, SIEM detection, and GRC. CompTIA Security+ and AWS Cloud Practitioner."
 scripts: |
-  <script src="/assets/js/terminal.js?v=2" defer></script>
+  <script src="/assets/js/terminal.js?v=3" defer></script>
 ---
 
 <div class="hero">
@@ -133,7 +133,7 @@ scripts: |
             <article class="cv-entry feature">
                 {% if project.screenshots %}
                 <a class="feature-media" href="{{ project.detailsUrl | relative_url }}" tabindex="-1" aria-hidden="true">
-                    <img src="{{ project.screenshots[0] | relative_url }}" alt="" width="800" height="460">
+                    <img src="{{ project.screenshots[0] | relative_url }}" alt="{{ project.screenshot_alt | default: '' | escape }}" width="800" height="460">
                 </a>
                 {% endif %}
                 <div>
@@ -142,7 +142,7 @@ scripts: |
                     <p class="cv-tech">{{ project.techStack | join: ', ' }}</p>
                     <div class="cv-links">
                         <a class="cv-link" href="{{ project.detailsUrl | relative_url }}">Write-up</a>
-                        <a class="cv-link" href="{{ project.liveUrl }}" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                        {% if project.liveUrl %}<a class="cv-link" href="{{ project.liveUrl }}" target="_blank" rel="noopener noreferrer">Source on GitHub</a>{% endif %}
                     </div>
                 </div>
             </article>
@@ -152,7 +152,9 @@ scripts: |
             <p class="cv-aside">
                 Also:
                 {% for project in others %}<a href="{{ project.url | relative_url }}">{{ project.card_title | default: project.title }}</a>{% unless forloop.last %}{% if forloop.rindex == 2 %}, and {% else %}, {% endif %}{% endunless %}{% endfor %}.
-                <a href="{{ '/projects/' | relative_url }}">All projects</a>
+            </p>
+            <p class="more-row">
+                <a class="cv-btn more-btn" href="{{ '/projects/' | relative_url }}">All projects<svg class="more-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </p>
         </div>
     </section>
@@ -160,8 +162,8 @@ scripts: |
     <section class="cv-block" id="skills" aria-labelledby="h-skills">
         <h2 id="h-skills">Skills</h2>
         <div class="cv-body">
-            {% include skill-groups.html %}
-            <p class="cv-aside"><a href="{{ '/skills/' | relative_url }}">All skills, languages and working style</a></p>
+            {% include skill-groups.html home=true %}
+            <p class="cv-aside"><a href="{{ '/skills/' | relative_url }}">See all skills, tools and working style</a></p>
         </div>
     </section>
 
@@ -176,56 +178,7 @@ scripts: |
         <h2 id="h-experience">Experience</h2>
         <div class="cv-body">
 
-            <article class="cv-entry has-logo">
-                <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">W2W</span></div>
-                <div>
-                    <div class="cv-entry-head">
-                        <h3>Network Analyst</h3>
-                        <span class="cv-date">Apr 2024 – Jan 2025</span>
-                    </div>
-                    <p class="cv-org">Way to Web Pvt. Ltd · Ahmedabad, India</p>
-                    <ul class="cv-list">
-                        <li>Monitored traffic with Wireshark and tcpdump, triaging 200+ weekly firewall alerts to identify and contain suspicious activity</li>
-                        <li>Ran monthly Nmap and Nessus scans across 3 internal subnets (50+ endpoints), tracking remediation of unpatched systems</li>
-                        <li>Analyzed system, firewall, and server logs for unauthorized access and anomalies, mapping recurring activity to MITRE ATT&amp;CK</li>
-                        <li>Managed Active Directory accounts, ACLs, and least-privilege permissions for 50 employees; ran pre-deployment Burp Suite checks</li>
-                        <li>Automated network configuration backups in Python and resolved 15+ weekly Tier 1/2 tickets (DHCP, DNS, VPN) within SLA</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="cv-entry has-logo">
-                <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">W2W</span></div>
-                <div>
-                    <div class="cv-entry-head">
-                        <h3>Python Developer</h3>
-                        <span class="cv-date">Feb 2023 – Apr 2024</span>
-                    </div>
-                    <p class="cv-org">Way to Web Pvt. Ltd · Ahmedabad, India</p>
-                    <ul class="cv-list">
-                        <li>Built backend architecture and RESTful APIs for 4 client web apps in Python, Django, and Flask with input sanitization and secure data handling</li>
-                        <li>Inspected HTTP request/response flows with Wireshark during API integration to validate secure data transmission</li>
-                        <li>Designed and optimized schemas across MySQL, PostgreSQL, and MongoDB with indexed queries for integrity and speed</li>
-                        <li>Diagnosed and fixed 5–10 software and deployment bugs weekly in an agile workflow</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="cv-entry has-logo">
-                <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">MPP</span></div>
-                <div>
-                    <div class="cv-entry-head">
-                        <h3>IT Support Intern</h3>
-                        <span class="cv-date">Mar 2022 – Jan 2023</span>
-                    </div>
-                    <p class="cv-org">Matangi Printing Press Pvt. Ltd. · Ahmedabad, India</p>
-                    <ul class="cv-list">
-                        <li>Deployed workstations, network printers, and baseline firewall/router settings; applied OS patches and security hotfixes</li>
-                        <li>Administered user accounts, permissions, and secure email configuration in Microsoft 365</li>
-                        <li>Provided helpdesk support for hardware, software, and LAN issues, and kept IT asset inventory and license records current</li>
-                    </ul>
-                </div>
-            </article>
+            {% include work-history.html limit=3 %}
 
             <p class="cv-aside"><a href="{{ '/experience/' | relative_url }}">Full experience and education</a></p>
         </div>
