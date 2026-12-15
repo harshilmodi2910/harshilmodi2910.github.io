@@ -509,26 +509,33 @@ a { color: inherit; }
   color: var(--color-text-secondary);
 }
 
+/* The two buttons side by side, and the GitHub / LinkedIn / Email row centred
+   under them (the block is only as wide as the buttons) */
 .intro-links {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
   align-items: center;
-  gap: var(--s2) 0.3rem;
+  gap: var(--s2) var(--s3);
+  width: fit-content;
   margin-top: var(--s4);
   font-size: var(--text-small);
+}
+.intro-social {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
 }
 
 .intro-links .link { display: inline-flex; align-items: center; gap: var(--s2); }
 
 /* Intro GitHub / LinkedIn / Email: corner brackets draw in on hover */
-.intro-links .cv-btn + .cv-btn { margin-left: calc(var(--s3) - 0.3rem); }
-.intro-break { flex-basis: 100%; height: 0; }
-/* line the first text link up with the buttons above it */
-.intro-break + .link { margin-left: -0.55rem; }
 @media (max-width: 480px) {
-  .intro-links { column-gap: 0; }
+  .intro-social { gap: 0.15rem; }
   .intro-links .link { padding: 0.4rem 0.45rem; gap: 0.4rem; }
-  .intro-break + .link { margin-left: -0.45rem; }
 }
 .intro-links .link {
   position: relative;
@@ -1376,7 +1383,7 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 
 /* Profile portrait: a card that pairs with the terminal beside it. The cut-out
    photo stands in a dark, softly lit violet panel (dark in both themes, like the
-   terminal), with thin corner marks, a faint grid and an availability bar below. */
+   terminal), with thin corner marks, a faint grid and an education line below. */
 .portrait {
   --portrait-w: 340px;
   position: relative;
@@ -1475,9 +1482,10 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 .portrait-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 0.75rem;
-  padding: 0.8rem 0.9rem 0.8rem 1.1rem;
+  padding: 0.95rem 1.1rem;
+  white-space: nowrap;
   border-top: 1px solid #2e2a3d;
   background: #111018;
   line-height: 1.2;
@@ -1491,54 +1499,22 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   letter-spacing: 0.02em;
   color: #d4d4d8;
 }
-.portrait-dot {
-  position: relative;
-  width: 8px;
-  height: 8px;
+.portrait-icon {
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
-  border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.15);
-}
-.portrait-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: #4ade80;
-  animation: portrait-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-@keyframes portrait-ping {
-  0% { transform: scale(1); opacity: 0.6; }
-  70%, 100% { transform: scale(2.6); opacity: 0; }
-}
-.portrait-link {
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  border: 1px solid #2e2a3d;
-  border-radius: 8px;
-  color: #a1a1aa;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-}
-.portrait-link svg { width: 15px; height: 15px; }
-.portrait-link:hover,
-.portrait-link:focus-visible {
-  color: #fff;
-  border-color: #8b5cf6;
-  background: rgba(139, 92, 246, 0.18);
-  outline: none;
+  color: #c4b5fd;
 }
 @media (prefers-reduced-motion: reduce) {
   .portrait, .portrait-img { transition: none; }
   .portrait:hover, .portrait:hover .portrait-img { transform: none; }
-  .portrait-dot::after { animation: none; }
 }
-html.is-scrolling .portrait-dot::after { animation-play-state: paused; }
 @media (max-width: 1040px) { .portrait { --portrait-w: 290px; } }
-@media (max-width: 560px) { .portrait { --portrait-w: min(280px, 82vw); } }
+@media (max-width: 560px) {
+  .portrait { --portrait-w: min(280px, 82vw); }
+  .portrait-bar { padding-left: 0.6rem; padding-right: 0.6rem; }
+  .portrait-status { gap: 0.5rem; }
+}
 
 .intro-name { font-size: clamp(2.75rem, 7.5vw, 4.75rem); }
 .intro-name .ital {

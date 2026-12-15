@@ -18,8 +18,7 @@
     }
 
     // While the page is scrolling, decorative motion pauses so scrolling gets the
-    // frame budget: html.is-scrolling (CSS pauses the nav's data flow and the
-    // portrait's status dot).
+    // frame budget: html.is-scrolling (CSS pauses the nav's data flow).
     var scrollTimer = null;
     window.addEventListener('scroll', function () {
         if (!scrollTimer) root.classList.add('is-scrolling');
