@@ -1,5 +1,5 @@
 ---
-title: "Phishing-Analyzer"
+title: "Phishing Email Analyzer"
 description: "Scores raw .eml files for phishing risk from 0–100 using seven weighted signals, including SPF/DKIM/DMARC results, link analysis, and display-name spoofing."
 rank: 4
 technologies: ["Python", "Email Security", "SPF / DKIM / DMARC", "JSON"]

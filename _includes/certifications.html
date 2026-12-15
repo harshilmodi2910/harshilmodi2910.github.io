@@ -2,7 +2,7 @@
 {% for cert in site.data.certifications.certifications %}
 <article class="cv-entry cv-entry-tight has-logo">
     {% if cert.logo %}<div class="org-logo"><img src="{{ cert.logo | relative_url }}" alt="{{ cert.logo_alt }}" width="{{ cert.logo_w }}" height="{{ cert.logo_h }}"></div>
-    {% else %}<div class="org-logo" aria-hidden="true"><span class="org-logo-mono">{{ cert.mono }}</span></div>{% endif %}
+    {% else %}<div class="org-logo org-logo--mono" aria-hidden="true"><span class="org-logo-mono">{{ cert.mono }}</span></div>{% endif %}
     <div>
         <div class="cv-entry-head">
             <h3>{{ cert.name }}</h3>
@@ -17,7 +17,7 @@
 <h3 class="cv-subgroup">Training</h3>
 {% for item in site.data.certifications.training %}
 <article class="cv-entry cv-entry-tight has-logo">
-    <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">{{ item.mono }}</span></div>
+    <div class="org-logo org-logo--mono" aria-hidden="true"><span class="org-logo-mono">{{ item.mono }}</span></div>
     <div>
         <h3>{{ item.name | escape }}</h3>
         <p class="cv-org">{{ item.provider }}</p>

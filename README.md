@@ -1,6 +1,6 @@
 # harshilmodi2910.github.io
 
-Personal portfolio of **Harshil Modi**, cybersecurity analyst. Live at **https://harshilmodi2910.github.io**.
+Personal portfolio of **Harshil Modi**, cybersecurity analyst. Live at **https://cyber.harshilmodi.com**.
 
 Built with Jekyll and served by GitHub Pages.
 

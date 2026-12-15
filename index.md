@@ -69,6 +69,14 @@ scripts: |
 
 <div class="cv cv-after-hero">
 
+    <!-- Key numbers from the work history (_data/experience.yml) -->
+    <section class="glance" aria-label="At a glance">
+        <div class="glance-item"><span class="glance-num">200+</span><span class="glance-label">firewall alerts triaged a week</span></div>
+        <div class="glance-item"><span class="glance-num">50+</span><span class="glance-label">endpoints scanned monthly across 3 subnets</span></div>
+        <div class="glance-item"><span class="glance-num">~50</span><span class="glance-label">employees on- and offboarded in Active Directory</span></div>
+        <div class="glance-item"><span class="glance-num">15+</span><span class="glance-label">Tier 1/2 tickets resolved a week within SLA</span></div>
+    </section>
+
     <section class="cv-block" id="about" aria-labelledby="h-about">
         <h2 id="h-about">About</h2>
         <div class="cv-body">

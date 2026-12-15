@@ -1,5 +1,5 @@
 ---
-title: "reconpy"
+title: "ReconPy"
 description: "A network reconnaissance tool built to understand what happens during the recon phase, not just read about it."
 rank: 3
 technologies: ["Python", "Sockets", "ThreadPool Concurrency", "pytest", "GitHub Actions"]

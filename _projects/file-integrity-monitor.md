@@ -1,5 +1,5 @@
 ---
-title: "File-Integrity-Monitor"
+title: "File Integrity Monitor"
 description: "Hashes a directory into a JSON baseline, then reports which files were added, removed, or modified since. Standard library only."
 rank: 6
 technologies: ["Python", "SHA-256 / BLAKE2", "pytest", "GitHub Actions"]

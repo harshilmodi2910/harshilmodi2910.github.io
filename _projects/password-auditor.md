@@ -1,5 +1,5 @@
 ---
-title: "password-auditor"
+title: "Password Auditor"
 description: "Scores password strength, estimates brute-force times under assumed guess rates, and flags weak hashing algorithms like MD5, SHA-1, and NTLM."
 rank: 7
 technologies: ["Python", "Password Security", "Hashing", "pytest", "GitHub Actions"]
