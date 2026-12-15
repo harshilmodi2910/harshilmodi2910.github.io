@@ -1,6 +1,5 @@
-// Intro terminal: the lines appear one at a time, as if typed into a shell.
-// - commands (the "$ ..." lines) type at a human pace, then a short "enter" pause
-// - output types faster
+// Intro terminal: "$ whoami" and the name are typed as if into a shell, then the
+// rest of the lines drop into place one after another (a short fade and slide).
 // - it waits for the page loader to close, so the typing is seen from the start
 // - each line keeps its final height while it types, so nothing below it jumps
 // - a click or a key press inside the terminal finishes the animation at once
@@ -94,11 +93,33 @@
     // remember the full text of every line up front, so skipping can restore it
     lines.forEach(function (l) { l._nodes = textNodes(l); });
 
+    // typed up to and including the name; every line after it drops in
+    var nameLine = term.querySelector('.intro-name');
+    var typedCount = nameLine ? lines.indexOf(nameLine) + 1 : lines.length;
+    var DROP_STAGGER = 110; // ms between one line and the next
+    var DROP_TIME = 420;    // matches the term-drop animation in style.css
+
     var idx = 0;
     function run() {
         if (skipped) return;
-        if (idx >= lines.length) return finishAll();
-        typeLine(lines[idx++], run);
+        if (idx < typedCount) return typeLine(lines[idx++], run);
+        dropRest();
+    }
+
+    function dropRest() {
+        var rest = lines.slice(typedCount);
+        parkCaret(); // the caret rides in with the last prompt line
+        rest.forEach(function (line, k) {
+            setTimeout(function () {
+                if (skipped) return;
+                line.classList.remove('is-pending');
+                line.classList.add('is-dropping');
+            }, k * DROP_STAGGER);
+        });
+        wait(Math.max(0, rest.length - 1) * DROP_STAGGER + DROP_TIME, function () {
+            rest.forEach(function (l) { l.classList.remove('is-dropping'); });
+            finishAll();
+        });
     }
 
     term.addEventListener('click', function (e) { if (!e.target.closest('a')) skip(); });

@@ -2173,6 +2173,12 @@ body > canvas.binary-field {
 
 /* typing states (set by terminal.js; without JS everything shows) */
 .term-line.is-pending { visibility: hidden; }
+/* after the name is typed, the other lines drop into place one by one */
+.term-line.is-dropping { animation: term-drop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes term-drop {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: none; }
+}
 
 @media (max-width: 1040px) {
   .term { max-width: none; }
