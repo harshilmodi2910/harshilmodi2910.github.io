@@ -671,7 +671,7 @@ a { color: inherit; }
   border: 1px solid var(--color-border);
   border-radius: 12px;
   background: var(--color-card);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.35s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
 }
 .detail-card:hover,
 .stat:hover,
@@ -679,8 +679,37 @@ a { color: inherit; }
 .contact-card:focus-visible {
   transform: translateY(-3px);
   border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
-  box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--color-accent) 55%, transparent);
 }
+/* The hover shadow sits on its own layer and only fades in: animating box-shadow
+   itself repaints the card on every frame, which stutters on slower machines */
+.detail-card,
+.stat,
+.contact-card,
+.project-card,
+.featured-card { position: relative; isolation: isolate; }
+.detail-card::after,
+.stat::after,
+.contact-card::after,
+.project-card::after,
+.featured-card::after,
+.feature-media::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: var(--card-shadow, 0 14px 30px -18px color-mix(in srgb, var(--color-accent) 55%, transparent));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.detail-card:hover::after,
+.stat:hover::after,
+.contact-card:hover::after,
+.contact-card:focus-visible::after,
+.project-card:hover::after,
+.featured-card:hover::after,
+.feature:hover .feature-media::after { opacity: 1; }
 .detail-card .fact-icon,
 .stat .fact-icon,
 .contact-card .fact-icon { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -759,7 +788,7 @@ a { color: inherit; }
     opacity: 1;
     transform: none;
     transition: opacity 0.5s ease calc(var(--i, 0) * 0.07s), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 0.07s),
-      border-color 0.25s ease, box-shadow 0.35s ease;
+      border-color 0.25s ease;
   }
   .js-reveal .cv-block.in :is(.detail-card, .stat):hover { transform: translateY(-3px); transition-delay: 0s; }
 }
@@ -1563,12 +1592,14 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 .cv-block > h2::after {
   content: '';
   display: block;
-  width: 28px;
+  width: 100%;
   height: 2px;
   margin-top: var(--s2);
   border-radius: 2px;
   background: var(--color-accent);
-  transition: width 0.4s ease;
+  /* shows 28px; grows to full width by unclipping, which needs no layout */
+  clip-path: inset(0 calc(100% - 28px) 0 0 round 2px);
+  transition: clip-path 0.4s ease;
 }
 
 /* Section headings: a small numbered label ("01 /") in mono above the name, and
@@ -1594,10 +1625,10 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 .cv-block:focus-within > h2::before { color: var(--color-accent); }
 .cv-block:hover > h2::after,
 .cv-block.is-current > h2::after,
-.cv-block:focus-within > h2::after { width: 100%; }
+.cv-block:focus-within > h2::after { clip-path: inset(0 0 0 0 round 2px); }
 /* While the pointer is over one section, only that heading stays active */
 .cv:has(.cv-block:hover) .cv-block.is-current:not(:hover) > h2::before { color: var(--color-text-muted); }
-.cv:has(.cv-block:hover) .cv-block.is-current:not(:hover) > h2::after { width: 28px; }
+.cv:has(.cv-block:hover) .cv-block.is-current:not(:hover) > h2::after { clip-path: inset(0 calc(100% - 28px) 0 0 round 2px); }
 .cv-entry + .cv-entry { margin-top: 3rem; }
 
 @media (max-width: 760px) {
@@ -1658,18 +1689,20 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 }
 .feature-media {
   display: block;
+  position: relative;
+  isolation: isolate;
   border-radius: 8px;
-  overflow: hidden;
   border: 1px solid var(--color-border);
-  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+  transition: transform 250ms ease, border-color 250ms ease;
+  --card-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
 }
-.feature-media img { width: 100%; height: auto; }
+[data-theme="light"] .feature-media { --card-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.25); }
+/* rounded here rather than clipped by the link, so the hover shadow isn't clipped */
+.feature-media img { display: block; width: 100%; height: auto; border-radius: 7px; }
 .feature:hover .feature-media {
   transform: translateY(-3px);
   border-color: var(--color-border-hover);
-  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
 }
-[data-theme="light"] .feature:hover .feature-media { box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.25); }
 .feature h3 { margin-top: -0.15rem; }
 @media (max-width: 760px) {
   .feature { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
@@ -1691,13 +1724,12 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   border: 1px solid var(--color-border);
   border-radius: 10px;
   background: var(--color-surface);
-  overflow: hidden;
-  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+  transition: transform 250ms ease, border-color 250ms ease;
+  --card-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.3);
 }
 .featured-card:hover {
   transform: translateY(-3px);
   border-color: var(--color-border-hover);
-  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.3);
 }
 /* Projects page: each project in a group as a compact card, with the group's icon
    in a violet tile, the tools as small chips, and a lift on hover */
@@ -1709,15 +1741,16 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   border: 1px solid var(--color-border);
   border-radius: 12px;
   background: var(--color-surface);
-  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+  transition: transform 250ms ease, border-color 250ms ease;
+  --card-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(139, 92, 246, 0.08);
 }
+[data-theme="light"] .project-card { --card-shadow: 0 14px 30px -18px rgba(42, 31, 64, 0.3); }
 .project-card + .project-card { margin-top: var(--s3); }
 .project-card:hover {
   transform: translateY(-3px);
   border-color: rgba(139, 92, 246, 0.45);
-  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(139, 92, 246, 0.08);
 }
-[data-theme="light"] .project-card:hover { border-color: rgba(79, 70, 229, 0.35); box-shadow: 0 14px 30px -18px rgba(42, 31, 64, 0.3); }
+[data-theme="light"] .project-card:hover { border-color: rgba(79, 70, 229, 0.35); }
 .project-card-icon {
   display: grid;
   place-items: center;
@@ -1759,7 +1792,9 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   .project-card, .project-card-icon { transition: none; }
   .project-card:hover, .project-card:hover .project-card-icon { transform: none; }
 }
-.featured-media { display: block; border-bottom: 1px solid var(--color-border); }
+/* the image is rounded to the card's top corners here, instead of the card
+   clipping its contents, so the card's hover shadow isn't clipped */
+.featured-media { display: block; overflow: hidden; border-radius: 9px 9px 0 0; border-bottom: 1px solid var(--color-border); }
 .featured-media img { display: block; width: 100%; height: auto; }
 .featured-body { padding: var(--s3) var(--s3) var(--s4); }
 .featured-body h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; }

@@ -383,9 +383,17 @@
         },
 
         // Draw ribbons
-        _onDraw: function()
+        _onDraw: function( now )
         {
             if (!this._context || !this._canvas) return;
+            // The motion is tuned per frame at 60 frames a second: on faster screens
+            // (120/144 Hz) skip the extra frames, and draw nothing in a hidden tab.
+            if( document.hidden || ( now && this._lastDraw && now - this._lastDraw < 15 ) )
+            {
+                requestAnimationFrame( this._onDraw );
+                return;
+            }
+            this._lastDraw = now || 0;
             
             // Clear the canvas before drawing
             this._context.clearRect( 0, 0, this._width, this._height );
