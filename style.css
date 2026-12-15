@@ -1374,33 +1374,172 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   height: 371px;
 }
 
-/* Profile portrait: a background-removed photo standing in front of a softly
-   morphing violet shape (16s SVG morph, drawn in index.md). The head rises above
-   the shape; below its middle the portrait follows the shape's curve. */
-.photo-blob {
+/* Profile portrait: a card that pairs with the terminal beside it. The cut-out
+   photo stands in a dark, softly lit violet panel (dark in both themes, like the
+   terminal), with thin corner marks, a faint grid and an availability bar below. */
+.portrait {
+  --portrait-w: 340px;
   position: relative;
-  z-index: 2; /* above the terminal, so the name tag hanging from it is never cut off (phones stack the terminal right under it) */
+  z-index: 2;
   flex-shrink: 0;
-  line-height: 0;
+  width: var(--portrait-w);
+  margin: 0;
+  border: 1px solid #2e2a3d;
+  border-radius: 14px;
+  background: #0d0d12;
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+[data-theme="light"] .portrait {
+  border-color: #1f1b2b;
+  box-shadow: 0 30px 56px -26px rgba(42, 31, 64, 0.5);
+}
+.portrait:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.55);
+  box-shadow: 0 36px 70px -28px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(139, 92, 246, 0.12), 0 18px 50px -20px rgba(139, 92, 246, 0.45);
+}
+.portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  /* a soft studio light behind the head, falling off into ink at the edges */
+  background:
+    radial-gradient(60% 46% at 50% 36%, rgba(139, 92, 246, 0.55), rgba(139, 92, 246, 0.14) 55%, transparent 80%),
+    radial-gradient(90% 60% at 50% 110%, rgba(99, 102, 241, 0.28), transparent 70%),
+    linear-gradient(180deg, #17132a 0%, #0f0d1a 60%, #0b0a12 100%);
+}
+/* faint technical grid, fading out toward the edges */
+.portrait-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(196, 181, 253, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(196, 181, 253, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 40%, #000 30%, transparent 85%);
+  mask-image: radial-gradient(70% 60% at 50% 40%, #000 30%, transparent 85%);
+  pointer-events: none;
+}
+.portrait-img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 128%;
+  max-width: none;
+  height: auto;
+  translate: -50% 4%;
+  /* a touch of grade so the cut-out sits in the light instead of on top of it */
+  filter: saturate(0.92) contrast(1.04) drop-shadow(0 10px 30px rgba(0, 0, 0, 0.45));
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 50% 100%;
 }
-.photo-blob:hover { transform: scale(1.02); }
-.photo-blob .intro-photo {
-  display: block;
-  overflow: visible; /* room for the glow */
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
+.portrait:hover .portrait-img { transform: scale(1.025); }
+/* the bottom of the photo melts into the bar below */
+.portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 22%;
+  background: linear-gradient(transparent, rgba(13, 13, 18, 0.85));
+  pointer-events: none;
 }
-/* shape colours from the theme palette: violet on dark, lavender on light */
-.photo-blob-stop-a { stop-color: #8b5cf6; stop-opacity: 0.34; }
-.photo-blob-stop-b { stop-color: #c4b5fd; stop-opacity: 0.2; }
-.photo-blob-shape { stroke: rgba(196, 181, 253, 0.28); stroke-width: 0.35; }
-.photo-blob-glow { fill: #8b5cf6; opacity: 0.32; }
-[data-theme="light"] .photo-blob-stop-a { stop-color: #c4b5fd; stop-opacity: 0.85; }
-[data-theme="light"] .photo-blob-stop-b { stop-color: #ede9fe; stop-opacity: 0.95; }
-[data-theme="light"] .photo-blob-shape { stroke: rgba(139, 92, 246, 0.3); }
-[data-theme="light"] .photo-blob-glow { opacity: 0.2; }
+/* thin corner marks, like a camera viewfinder */
+.portrait-corners i {
+  position: absolute;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  border: 0 solid rgba(196, 181, 253, 0.55);
+  transition: border-color 0.4s ease, inset 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.portrait-corners i:nth-child(1) { top: 14px; left: 14px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.portrait-corners i:nth-child(2) { top: 14px; right: 14px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.portrait-corners i:nth-child(3) { bottom: 14px; left: 14px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.portrait-corners i:nth-child(4) { bottom: 14px; right: 14px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+.portrait:hover .portrait-corners i { border-color: #c4b5fd; }
+.portrait-tag {
+  position: absolute;
+  z-index: 1;
+  top: 15px;
+  left: 50%;
+  translate: -50% 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: rgba(221, 214, 254, 0.6);
+  white-space: nowrap;
+}
+.portrait-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 0.9rem 0.8rem 1.1rem;
+  border-top: 1px solid #2e2a3d;
+  background: #111018;
+  line-height: 1.2;
+}
+.portrait-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: #d4d4d8;
+}
+.portrait-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.15);
+}
+.portrait-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: portrait-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes portrait-ping {
+  0% { transform: scale(1); opacity: 0.6; }
+  70%, 100% { transform: scale(2.6); opacity: 0; }
+}
+.portrait-link {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 1px solid #2e2a3d;
+  border-radius: 8px;
+  color: #a1a1aa;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+.portrait-link svg { width: 15px; height: 15px; }
+.portrait-link:hover,
+.portrait-link:focus-visible {
+  color: #fff;
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.18);
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait, .portrait-img { transition: none; }
+  .portrait:hover, .portrait:hover .portrait-img { transform: none; }
+  .portrait-dot::after { animation: none; }
+}
+html.is-scrolling .portrait-dot::after { animation-play-state: paused; }
+@media (max-width: 1040px) { .portrait { --portrait-w: 290px; } }
+@media (max-width: 560px) { .portrait { --portrait-w: min(280px, 82vw); } }
+
 .intro-name { font-size: clamp(2.75rem, 7.5vw, 4.75rem); }
 .intro-name .ital {
   background: linear-gradient(120deg, var(--color-accent), #a78bfa);
@@ -1756,166 +1895,12 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   max-width: 1120px;
   margin: 0 auto;
 }
-.intro .intro-photo { width: 360px; height: 360px; }
 /* Side by side, the portrait lines up with the terminal window, not with the whole
    text column (the buttons and links under the terminal would pull it down) */
 @media (min-width: 901px) {
   .intro-main { grid-template-rows: auto auto; row-gap: 0; }
   .intro-main > .intro-text { grid-row: 1 / span 2; display: grid; grid-template-rows: subgrid; }
-  /* the head and shape sit a little below the middle of the photo's box, so lift the
-     box by that much to centre what you actually see */
-  .intro-main > .photo-blob { grid-row: 1; align-self: center; translate: 0 -5.5%; }
-}
-
-/* Hanging name tag: a pin on the shirt's right chest (below the chin, so the
-   badge never covers the face), two strings and a badge that drops down and
-   swings like a pendulum when the portrait is clicked */
-.name-tag {
-  position: absolute;
-  top: 64%;
-  left: 74%;
-  z-index: 3;
-  width: 164px;
-  margin-left: -82px;
-  line-height: 1.2;
-  pointer-events: none;
-  transform-origin: 50% 0;
-}
-.name-tag-pin {
-  position: absolute;
-  top: -5px;
-  left: 50%;
-  width: 10px;
-  height: 10px;
-  margin-left: -5px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ddd6fe, #8b5cf6 60%, #5b21b6);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
-  opacity: 0;
-  transform: scale(0);
-  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-/* the two strings form a "V" from the pin down to the badge's hole */
-.name-tag-strings {
-  position: relative;
-  display: block;
-  height: 28px;
-  transform: scaleY(0);
-  transform-origin: 50% 0;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.name-tag-strings::before,
-.name-tag-strings::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 1.5px;
-  height: 30px;
-  background: linear-gradient(var(--color-accent), #a78bfa);
-  transform-origin: 50% 0;
-}
-.name-tag-strings::before { transform: rotate(18deg); }
-.name-tag-strings::after { transform: rotate(-18deg); }
-.name-tag-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 18px 14px 12px;
-  border: 1px solid rgba(196, 181, 253, 0.35);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--color-surface) 88%, #8b5cf6);
-  box-shadow: 0 14px 30px rgba(8, 6, 13, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  color: var(--color-text);
-  text-align: center;
-  text-decoration: none;
-  opacity: 0;
-  transform: translateY(-36px) scale(0.9);
-  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease, box-shadow 0.25s ease;
-}
-.name-tag-card:hover,
-.name-tag-card:focus-visible {
-  border-color: var(--color-accent);
-  box-shadow: 0 16px 34px rgba(139, 92, 246, 0.35);
-  outline: none;
-}
-.name-tag-hole {
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  width: 18px;
-  height: 6px;
-  margin-left: -9px;
-  border-radius: 3px;
-  background: var(--color-bg);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
-}
-.name-tag-hello {
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-text-muted, #a1a1aa);
-}
-.name-tag-name {
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  background: linear-gradient(120deg, var(--color-accent), #a78bfa);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.name-tag-link {
-  margin-top: 4px;
-  white-space: nowrap;
-  font-size: 0.72rem;
-  color: var(--color-accent);
-}
-[data-theme="light"] .name-tag-card {
-  background: color-mix(in srgb, #ffffff 92%, #8b5cf6);
-  border-color: rgba(139, 92, 246, 0.3);
-  box-shadow: 0 14px 30px rgba(42, 31, 64, 0.18);
-}
-
-/* revealed while the mouse is over the portrait (a tap toggles it on touch), or the badge has focus */
-.photo-blob { cursor: var(--cursor-hit, pointer); }
-.photo-blob.is-tag-open .name-tag,
-.name-tag:focus-within {
-  pointer-events: auto;
-  animation: name-tag-swing 1.6s cubic-bezier(0.36, 0, 0.3, 1) 0.15s both;
-}
-.photo-blob.is-tag-open .name-tag-pin,
-.name-tag:focus-within .name-tag-pin { opacity: 1; transform: scale(1); }
-.photo-blob.is-tag-open .name-tag-strings,
-.name-tag:focus-within .name-tag-strings { transform: scaleY(1); }
-.photo-blob.is-tag-open .name-tag-card,
-.name-tag:focus-within .name-tag-card {
-  opacity: 1;
-  transform: none;
-  transition-delay: 0s, 0.1s, 0s, 0s;
-}
-@keyframes name-tag-swing {
-  0%   { transform: rotate(0deg); }
-  18%  { transform: rotate(14deg); }
-  38%  { transform: rotate(-9deg); }
-  56%  { transform: rotate(5deg); }
-  74%  { transform: rotate(-2.5deg); }
-  88%  { transform: rotate(1deg); }
-  100% { transform: rotate(0deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .photo-blob.is-tag-open .name-tag,
-  .name-tag:focus-within { animation: none; }
-}
-@media (max-width: 560px) {
-  .name-tag { width: 144px; margin-left: -72px; left: 72%; top: 64%; }
-  .name-tag-strings { height: 22px; }
-  .name-tag-strings::before,
-  .name-tag-strings::after { height: 24px; }
-  .name-tag-name { font-size: 1.1rem; }
+  .intro-main > .portrait { grid-row: 1; align-self: center; }
 }
 
 .intro-3d {
@@ -1966,7 +1951,6 @@ body > canvas { opacity: 0.55; pointer-events: none; }
 .intro-3d.is-failed { display: none; }
 
 @media (max-width: 1040px) {
-  .intro .intro-photo { width: 277px; height: 277px; }
 }
 @media (max-width: 900px) {
   .intro { min-height: 0; padding: var(--s5) 0; }
@@ -1974,7 +1958,6 @@ body > canvas { opacity: 0.55; pointer-events: none; }
   .intro-text { width: 100%; max-width: 44rem; }
 }
 @media (max-width: 560px) {
-  .intro .intro-photo { width: 218px; height: 218px; }
   .intro-main { gap: var(--s4); }
 }
 

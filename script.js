@@ -18,31 +18,17 @@
     }
 
     // While the page is scrolling, decorative motion pauses so scrolling gets the
-    // frame budget: html.is-scrolling (CSS pauses the nav's data flow), and the
-    // morphing shape behind the portrait. The shape also rests while off screen.
+    // frame budget: html.is-scrolling (CSS pauses the nav's data flow and the
+    // portrait's status dot).
     var scrollTimer = null;
-    var blob = document.querySelector('svg.photo-frame');
-    var blobSeen = true;
-    function blobPlay() {
-        if (!blob || !blob.pauseAnimations) return;
-        if (blobSeen && !root.classList.contains('is-scrolling')) blob.unpauseAnimations();
-        else blob.pauseAnimations();
-    }
     window.addEventListener('scroll', function () {
-        if (!scrollTimer) { root.classList.add('is-scrolling'); blobPlay(); }
+        if (!scrollTimer) root.classList.add('is-scrolling');
         clearTimeout(scrollTimer);
         scrollTimer = setTimeout(function () {
             scrollTimer = null;
             root.classList.remove('is-scrolling');
-            blobPlay();
         }, 200);
     }, { passive: true });
-    if (blob && 'IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries) {
-            blobSeen = entries[entries.length - 1].isIntersecting;
-            blobPlay();
-        }).observe(blob);
-    }
 
     var navToggle = document.getElementById('nav-toggle');
     var menu = document.getElementById('nav-menu');
@@ -196,32 +182,4 @@
             toast.timer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
         }).catch(function () {});
     });
-    // Photo frame: hold the shape (and its outline) still for visitors who ask for reduced motion
-    var blob = document.querySelector('.photo-frame');
-    if (blob && window.matchMedia('(prefers-reduced-motion: reduce)').matches && blob.pauseAnimations) {
-        blob.pauseAnimations();
-    }
-    // Hanging name tag: with a mouse, it drops down and swings when the pointer is over the
-    // portrait (or the tag itself) and goes away as soon as the pointer leaves. Touch has no
-    // hover, so a tap toggles it; a tap elsewhere or Esc closes it.
-    var photo = document.querySelector('.photo-blob');
-    if (photo && photo.querySelector('.name-tag')) {
-        photo.addEventListener('pointerenter', function (e) {
-            if (e.pointerType === 'mouse') photo.classList.add('is-tag-open');
-        });
-        photo.addEventListener('pointerleave', function (e) {
-            if (e.pointerType === 'mouse') photo.classList.remove('is-tag-open');
-        });
-        photo.addEventListener('click', function (e) {
-            if (e.target.closest('.name-tag-card')) return; // let the link open
-            if (e.pointerType === 'mouse') { photo.classList.add('is-tag-open'); return; }
-            photo.classList.toggle('is-tag-open');
-        });
-        document.addEventListener('click', function (e) {
-            if (!photo.contains(e.target)) photo.classList.remove('is-tag-open');
-        });
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') photo.classList.remove('is-tag-open');
-        });
-    }
 })();

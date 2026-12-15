@@ -11,44 +11,22 @@ scripts: |
 <div class="hero">
     <header class="intro">
         <div class="intro-main">
-        <div class="photo-blob">
-            <!-- A violet organic shape morphs slowly behind the portrait. The portrait is
-                 clipped only below the shape's middle, so the head rises above the shape
-                 and the cut-out's bottom edge follows its curve. One SVG, one timeline. -->
-            <svg class="intro-photo photo-frame" viewBox="0 0 100 100" role="img" aria-label="Harshil Modi">
-                <defs>
-                    <path id="photo-blob-shape" d="M50 21C59.72 20.94 72.93 24.16 79.34 30.66C85.76 37.16 88.79 50.51 88.5 60C88.21 69.49 83.99 80.99 77.58 87.58C71.16 94.16 59.37 99.32 50 99.5C40.63 99.68 27.7 95.22 21.36 88.64C15.03 82.05 12.06 69.6 12 60C11.94 50.4 14.68 37.51 21.01 31.01C27.34 24.51 40.28 21.06 50 21Z">
-                        <animate attributeName="d" dur="16s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" values="M50 21C59.72 20.94 72.93 24.16 79.34 30.66C85.76 37.16 88.79 50.51 88.5 60C88.21 69.49 83.99 80.99 77.58 87.58C71.16 94.16 59.37 99.32 50 99.5C40.63 99.68 27.7 95.22 21.36 88.64C15.03 82.05 12.06 69.6 12 60C11.94 50.4 14.68 37.51 21.01 31.01C27.34 24.51 40.28 21.06 50 21Z;M52.12 19.56C61.36 19.98 72.97 26.48 79.35 33.57C85.74 40.66 91.1 53.01 90.44 62.12C89.79 71.23 82.5 82.18 75.43 88.24C68.35 94.29 57.36 98.53 47.99 98.45C38.61 98.37 25.4 94.52 19.16 87.77C12.92 81.02 9.76 67.39 10.55 57.93C11.34 48.47 16.98 37.41 23.9 31.02C30.83 24.62 42.88 19.13 52.12 19.56Z;M48.67 22.02C58.21 21.57 71.24 23.91 77.96 30.01C84.68 36.12 88.7 49.04 88.98 58.64C89.25 68.24 85.89 80.81 79.62 87.62C73.35 94.43 60.69 99.39 51.38 99.48C42.07 99.57 30.8 94.5 23.74 88.16C16.68 81.82 9.52 70.67 9.02 61.43C8.53 52.19 14.14 39.29 20.75 32.72C27.35 26.15 39.14 22.47 48.67 22.02Z;M51.4 20.02C60.81 20.71 71.48 26.84 78.16 33.74C84.84 40.65 91.73 52.32 91.47 61.45C91.21 70.58 83.73 82.43 76.6 88.52C69.46 94.61 57.98 98.18 48.67 97.98C39.37 97.77 27.02 93.84 20.75 87.28C14.47 80.72 10.87 68.24 11.02 58.64C11.18 49.03 14.97 36.08 21.7 29.65C28.43 23.21 41.99 19.34 51.4 20.02Z;M50 21C59.72 20.94 72.93 24.16 79.34 30.66C85.76 37.16 88.79 50.51 88.5 60C88.21 69.49 83.99 80.99 77.58 87.58C71.16 94.16 59.37 99.32 50 99.5C40.63 99.68 27.7 95.22 21.36 88.64C15.03 82.05 12.06 69.6 12 60C11.94 50.4 14.68 37.51 21.01 31.01C27.34 24.51 40.28 21.06 50 21Z"/>
-                    </path>
-                    <linearGradient id="photo-blob-fill" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0" class="photo-blob-stop-a"/>
-                        <stop offset="1" class="photo-blob-stop-b"/>
-                    </linearGradient>
-                    <filter id="photo-blob-blur" x="-30%" y="-30%" width="160%" height="160%">
-                        <feGaussianBlur stdDeviation="5"/>
-                    </filter>
-                    <clipPath id="photo-portrait-clip" clipPathUnits="userSpaceOnUse">
-                        <rect x="-10" y="-10" width="120" height="70"/>
-                        <use href="#photo-blob-shape"/>
-                    </clipPath>
-                </defs>
-                <use href="#photo-blob-shape" class="photo-blob-glow" filter="url(#photo-blob-blur)"/>
-                <use href="#photo-blob-shape" class="photo-blob-shape" fill="url(#photo-blob-fill)"/>
-                <image href="{{ '/photos/harshil-portrait.webp' | relative_url }}?v=6" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet" clip-path="url(#photo-portrait-clip)"/>
-            </svg>
-            <!-- Hanging name tag: drops down on two strings and swings when the portrait
-                 is clicked (or the tag gets keyboard focus) -->
-            <div class="name-tag">
-                <span class="name-tag-pin" aria-hidden="true"></span>
-                <span class="name-tag-strings" aria-hidden="true"></span>
-                <a class="name-tag-card" href="{{ site.linkedin_url }}" target="_blank" rel="noopener">
-                    <span class="name-tag-hole" aria-hidden="true"></span>
-                    <span class="name-tag-hello">Hello, I'm</span>
-                    <span class="name-tag-name">Harshil Modi</span>
-                    <span class="name-tag-link">Connect on LinkedIn <span aria-hidden="true">↗</span></span>
-                </a>
+        <figure class="portrait">
+            <!-- Portrait card: the cut-out photo standing in a softly lit violet panel,
+                 framed by thin corner marks, with an availability line along the bottom -->
+            <div class="portrait-frame">
+                <span class="portrait-grid" aria-hidden="true"></span>
+                <img class="portrait-img" src="{{ '/photos/harshil-portrait.webp' | relative_url }}?v=6" alt="Harshil Modi" width="720" height="720" fetchpriority="high" decoding="async">
+                <span class="portrait-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="portrait-tag" aria-hidden="true">HM // SOC.ANALYST</span>
             </div>
-        </div>
+            <figcaption class="portrait-bar">
+                <span class="portrait-status"><span class="portrait-dot" aria-hidden="true"></span>Open to SOC &amp; GRC roles</span>
+                <a class="portrait-link" href="{{ site.linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="Harshil Modi on LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+                </a>
+            </figcaption>
+        </figure>
         <div class="intro-text">
             <div class="term" id="intro-term">
                 <div class="term-bar" aria-hidden="true">
