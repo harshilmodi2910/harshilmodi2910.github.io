@@ -2,7 +2,7 @@
 // session...") in the middle. This script decides when the cover goes away, and it
 // goes as soon as the page can be shown:
 // - "ready" means the HTML is parsed, the web fonts are in and the portrait has
-//   decoded. It does not wait for the ribbons or images further down.
+//   decoded. It does not wait for images further down.
 // - The line is always shown for at least MIN_SHOWN (from the start of the visit),
 //   so it never pops in and straight back out.
 // - After LIMIT the page opens whatever is still loading.

@@ -1453,11 +1453,58 @@ a { color: inherit; }
 }
 
 /* ==========================================================
-   A little more life: ribbons, space, a fancier intro
+   A little more life: ambient light, space, a fancier intro
    ========================================================== */
 
-body > canvas { opacity: 0.55; pointer-events: none; }
-[data-theme="light"] body > canvas { opacity: 0.25; }
+/* Ambient light behind the main pages (front matter `ambient: true`): two very
+   large, very faint glows in the brand violet and indigo that drift slowly. CSS
+   only, and only transform and opacity move, so it costs next to nothing. The
+   binary grid draws on top of it. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  --glow-a: rgba(124, 58, 237, 0.16);  /* violet */
+  --glow-b: rgba(79, 70, 229, 0.11);   /* indigo */
+}
+[data-theme="light"] .ambient {
+  --glow-a: rgba(124, 58, 237, 0.08);
+  --glow-b: rgba(79, 70, 229, 0.06);
+}
+.ambient::before,
+.ambient::after {
+  content: "";
+  position: absolute;
+  width: 80vmax;
+  height: 80vmax;
+  border-radius: 50%;
+  will-change: transform;
+}
+.ambient::before {
+  top: -38vmax;
+  left: -22vmax;
+  background: radial-gradient(closest-side, var(--glow-a), transparent);
+}
+.ambient::after {
+  bottom: -42vmax;
+  right: -26vmax;
+  background: radial-gradient(closest-side, var(--glow-b), transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ambient::before { animation: ambient-a 32s ease-in-out infinite alternate; }
+  .ambient::after { animation: ambient-b 40s ease-in-out infinite alternate; }
+}
+@keyframes ambient-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(14vmax, 8vmax, 0) scale(1.12); }
+}
+@keyframes ambient-b {
+  from { transform: translate3d(0, 0, 0) scale(1.08); }
+  to { transform: translate3d(-12vmax, -10vmax, 0) scale(1); }
+}
+@media print { .ambient { display: none; } }
 
 /* solid, so page content never shows through the sticky bar */
 .navbar { background: var(--color-surface); }

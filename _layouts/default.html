@@ -115,7 +115,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=131">
+    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=132">
 
     <!-- Favicon -->
     <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=3" sizes="48x48" />
@@ -164,6 +164,7 @@
     {% if page.head %}{{ page.head }}{% endif %}
 </head>
 <body>
+    {% if page.ambient %}<div class="ambient" aria-hidden="true"></div>{% endif %}
     {% if page.loader %}
     <div class="page-loader" aria-hidden="true">
         <p class="loader-text"><span class="loader-prompt">$</span> establishing secure session<span class="loader-dots"></span></p>
@@ -264,24 +265,6 @@
         </div>
     </footer>
 
-    {% if page.ribbons %}
-    <script src="{{ '/ribbons.js' | relative_url }}?v=4" defer></script>
-    <script>
-        // Ribbons start once the page has loaded and settled, so they never compete
-        // with opening the page or its entrance animation
-        window.addEventListener('load', function () {
-            setTimeout(function () {
-            if (typeof Ribbons === 'undefined') return;
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            new Ribbons({
-                colorSaturation: "88%", colorBrightness: "56%", colorAlpha: 0.28, colorCycleSpeed: 3,
-                verticalPosition: "random", horizontalSpeed: 120, ribbonCount: 2, strokeSize: 0,
-                parallaxAmount: -0.08, animateSections: true, phaseSpeed: 0.012, drawSpeed: 0.2
-            });
-            }, 500);
-        });
-    </script>
-    {% endif %}
     {% if page.loader %}<script src="{{ '/assets/js/loader.js' | relative_url }}?v=7" defer></script>{% endif %}
     <script src="{{ '/script.js' | relative_url }}?v=22" defer></script>
     <!-- the 0/1 grid behind every page; a page can opt out with `binary: false` -->

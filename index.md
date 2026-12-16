@@ -1,6 +1,6 @@
 ---
 layout: default
-ribbons: true
+ambient: true
 loader: true
 title: "Cybersecurity Analyst Portfolio"
 description: "Harshil Modi, cybersecurity graduate (MS Cybersecurity Management, Nova Southeastern University) with hands-on experience in network monitoring, vulnerability scanning, SIEM detection, and GRC. CompTIA Security+ and AWS Cloud Practitioner."
