@@ -28,6 +28,20 @@ Online, rate limited  over a trillion years   (assumed 100 guesses/hour)
 Offline, fast hash    about 900 thousand years   (assumed 10 billion guesses/second)
 ```
 
+### Checking a hash
+
+```
+python -m auditor --hash 5f4dcc3b5aa765d61d8327deb882cf99
+
+  Length:     32
+  Detected:   MD5 or NTLM or LM
+  Rating:     WEAK (broken or obsolete for passwords)
+
+  Note: More than one algorithm fits. The rating uses the worst of them.
+```
+
+That's the MD5 of the word 'password'.
+
 ## How it works
 
 - **Strength score:** length, character variety, repeated or sequential patterns, and distinct characters add up to 100. Passwords on the SecLists 10k common list are capped at 10, and short passwords are capped too
@@ -40,3 +54,7 @@ Offline, fast hash    about 900 thousand years   (assumed 10 billion guesses/sec
 ## A design decision: entropy or rules
 
 Entropy was the obvious way to score, but it rates `Password1!` as ten random picks from 95 characters, and that's one of the first things a wordlist attack tries. So the label comes from rules, the times come from the pool math, and the report says the times only describe blind brute force. The README is upfront that the weights are guesses and that [zxcvbn](https://github.com/dropbox/zxcvbn) is the better choice for anything real.
+
+## One fact about hashing
+
+NTLM hashes are unsalted. It's MD4 of the password with nothing random mixed in, so two accounts with the same password end up with the same hash.

@@ -46,6 +46,12 @@ Summary: 1 added, 1 removed, 1 modified, 0 unreadable
 - **Script-friendly exit codes:** 0 for no changes, 1 for changes or unreadable files, 2 when the tool couldn't do what was asked, so it works from cron
 - **26 pytest tests** covering each kind of change, excludes, symlinks, unreadable files, a corrupted baseline, and the CLI exit codes
 
+## A design decision: where the baseline lives
+
+This took longer than I expected. My first idea was to keep the baseline inside the folder being monitored, but then the baseline reported itself as modified on every check, since it was one of the files being hashed. Excluding it by name worked until I thought about a real file with the same name deeper in the tree. A fixed folder in the home directory fixed that, but then two projects would share one baseline. I ended up with .fim_baseline.json in the current directory, a --baseline-file option, and a skip based on the file's resolved path, so only that exact file is ignored. I'm still not fully sure it beats the home directory option.
+
 ## What it doesn't do
 
 The README's limitations section is long on purpose: permission and ownership changes go unnoticed, the baseline isn't signed, renames look like a removal plus an addition, and there's no watch mode. Each one is written up with what it would take to fix.
+
+For comparison, Wazuh, which I run in my home lab, has its own FIM module (syscheck) that scans on a schedule or in real time and does track permissions and ownership. This tool is a one-shot learning version of that idea.

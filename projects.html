@@ -60,10 +60,11 @@ description: "Security tools, detection labs, and GRC work by Harshil Modi"
                 <span class="project-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{{ group.icon }}</svg></span>
                 <div class="project-card-body">
                     <h3><a href="{{ project.url | relative_url }}">{{ project.card_title | default: project.title }}</a></h3>
-                    <p class="cv-text">{{ project.description }}</p>
+                    <p class="cv-text">{{ project.card_description | default: project.description }}</p>
                     {% if project.card_note %}<p class="project-note">{{ project.card_note }}</p>{% endif %}
                     {% if project.finding %}<p class="project-finding">{{ project.finding }}</p>{% endif %}
-                    {% if project.technologies %}<ul class="tag-chips" aria-label="Built with">{% for tech in project.technologies %}<li>{{ tech }}</li>{% endfor %}</ul>{% endif %}
+                    {% assign tags = project.card_tags | default: project.technologies %}
+                    {% if tags %}<ul class="tag-chips" aria-label="Built with">{% for tech in tags %}<li>{{ tech }}</li>{% endfor %}</ul>{% endif %}
                     <div class="cv-links">
                         <a class="cv-link" href="{{ project.url | relative_url }}">Write-up</a>
                         {% if project.github_url %}<a class="cv-link" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">Source on GitHub</a>{% endif %}

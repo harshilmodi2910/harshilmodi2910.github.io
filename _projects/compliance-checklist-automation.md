@@ -16,12 +16,14 @@ A CLI that reads a Linux system's config files and checks them against **12 rule
 
 ## Rules covered
 
-| Area | Checks |
-|---|---|
-| Password policy | `PASS_MAX_DAYS`, `PASS_MIN_DAYS`, `PASS_WARN_AGE`, `pwquality` minimum length |
-| SSH | `PermitRootLogin no`, `PermitEmptyPasswords no`, `MaxAuthTries ≤ 4`, `X11Forwarding no` |
-| Firewall | UFW enabled |
-| File permissions | `/etc/passwd`, `/etc/shadow`, and `sshd_config` mode and ownership |
+| Area | Checks | CIS IDs |
+|---|---|---|
+| Password policy | `PASS_MAX_DAYS`, `PASS_MIN_DAYS`, `PASS_WARN_AGE`, `pwquality` minimum length | 5.5.1.1, 5.5.1.2, 5.5.1.3, 5.4.1 |
+| SSH | `PermitRootLogin no`, `PermitEmptyPasswords no`, `MaxAuthTries ≤ 4`, `X11Forwarding no` | 5.2.7, 5.2.9, 5.2.12, 5.2.18 |
+| Firewall | UFW enabled | 3.5.1.3 |
+| File permissions | `/etc/passwd`, `/etc/shadow`, and `sshd_config` mode and ownership | 6.1.1, 6.1.5, 5.2.1 |
+
+IDs are from the CIS Ubuntu 22.04 LTS Benchmark v1.0.0. My first draft had six of them wrong, so I checked each one again before publishing.
 
 ## Engineering details
 
