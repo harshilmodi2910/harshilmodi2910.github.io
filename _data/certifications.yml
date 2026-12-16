@@ -1,5 +1,5 @@
 # Certifications and training, newest first.
-# Used by _includes/certifications.html (Skills and home pages) and /resume/.
+# Used by _includes/certifications.html (Skills and home pages).
 # verify_url: the credential's public verification page; verify_site names it on the link ("Verify on Credly").
 
 certifications:

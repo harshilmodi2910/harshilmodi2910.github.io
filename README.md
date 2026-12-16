@@ -12,7 +12,7 @@ Built with Jekyll and served by GitHub Pages.
 | `_projects/` | One Markdown file per project (detail pages at `/projects/<name>/`) |
 | `_data/featured_projects.yml` | Projects shown as large cards on the homepage |
 | `public/projects/<id>/cover.svg` | Cover art for featured projects |
-| `resume/` | HTML resume page; the PDF is `Harshil_Modi_Resume.pdf` |
+| `_archive/resume/` | The old HTML resume page, set aside (not published); the PDF is `Harshil_Modi_Resume.pdf` |
 | `_layouts/`, `style.css`, `polish.css`, `script.js`, `polish.js` | Theme and behavior |
 
 ## Run locally

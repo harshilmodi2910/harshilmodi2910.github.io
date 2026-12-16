@@ -45,7 +45,7 @@ scripts: |
                 </div>
             </div>
             <div class="intro-links">
-                <a class="cv-btn cv-btn-solid" href="{{ '/resume/' | relative_url }}">View Resume</a>
+                <a class="cv-btn cv-btn-solid" href="{{ '/Harshil_Modi_Resume.pdf' | relative_url }}" target="_blank" rel="noopener">View Resume</a>
                 <a class="cv-btn" href="{{ '/Harshil_Modi_Resume.pdf' | relative_url }}" download>Download PDF</a>
                 <div class="intro-social">
                 <a class="link" href="https://github.com/harshilmodi2910" target="_blank" rel="noopener noreferrer">
