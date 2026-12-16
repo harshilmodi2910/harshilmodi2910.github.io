@@ -1,15 +1,15 @@
 {% comment %} Certifications and training, shared by the home page and the Skills page. The list lives in _data/certifications.yml. {% endcomment %}
 {% for cert in site.data.certifications.certifications %}
 <article class="cv-entry cv-entry-tight has-logo">
-    {% if cert.logo %}<div class="org-logo"><img src="{{ cert.logo | relative_url }}" alt="{{ cert.logo_alt }}" width="{{ cert.logo_w }}" height="{{ cert.logo_h }}"></div>
-    {% else %}<div class="org-logo" aria-hidden="true"><span class="org-logo-mono">{{ cert.mono }}</span></div>{% endif %}
+    {% if cert.logo %}<div class="org-logo{% if cert.badge %} org-logo--badge{% endif %}"><img src="{{ cert.logo | relative_url }}" alt="{{ cert.logo_alt }}" width="{{ cert.logo_w }}" height="{{ cert.logo_h }}"></div>
+    {% else %}<div class="org-logo org-logo--mono" aria-hidden="true"><span class="org-logo-mono">{{ cert.mono }}</span></div>{% endif %}
     <div>
         <div class="cv-entry-head">
             <h3>{{ cert.name }}</h3>
             <span class="cv-date">Issued {{ cert.date }}</span>
         </div>
         <p class="cv-org">{{ cert.issuer }}</p>
-        <div class="cv-links"><a class="cv-link" href="{{ cert.verify_url }}" target="_blank" rel="noopener noreferrer" aria-label="Verify {{ cert.short }}">Verify</a></div>
+        {% if cert.verify_url contains 'https://' %}<div class="cv-links"><a class="cv-link" href="{{ cert.verify_url }}" target="_blank" rel="noopener noreferrer" aria-label="Verify {{ cert.short }}{% if cert.verify_site %} on {{ cert.verify_site }}{% endif %}">Verify{% if cert.verify_site %} on {{ cert.verify_site }}{% endif %}</a></div>{% endif %}
     </div>
 </article>
 {% endfor %}
@@ -17,7 +17,7 @@
 <h3 class="cv-subgroup">Training</h3>
 {% for item in site.data.certifications.training %}
 <article class="cv-entry cv-entry-tight has-logo">
-    <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">{{ item.mono }}</span></div>
+    <div class="org-logo org-logo--mono" aria-hidden="true"><span class="org-logo-mono">{{ item.mono }}</span></div>
     <div>
         <h3>{{ item.name | escape }}</h3>
         <p class="cv-org">{{ item.provider }}</p>

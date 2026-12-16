@@ -1,19 +1,19 @@
 ---
 title: "Governing AI in Tourism: Security Policy and Compliance Plan"
-description: "A graduate capstone with Collette Travel: an information security policy and compliance plan for using AI tools across the business, built with the company's HR director as our business advisor."
+description: "A graduate capstone with a U.S.-based tour company: an information security policy and compliance plan for using AI tools across the business, built with the company's HR director as our business advisor."
 rank: 8
 featured: true
 technologies: ["AI Governance", "Security Policy", "Risk Assessment", "Compliance Planning", "DCWF Work Roles"]
 categories: ["GRC", "AI Security", "Academic"]
 projects_group: featured
-card_image: "/public/projects/ai-governance-policy/cover-PLACEHOLDER.svg"
-card_image_alt: "Placeholder image for the AI governance capstone"
-finding: "Found: TODO"
+card_image: "/public/projects/ai-governance-policy/ai-governance-capstone.webp"
+card_image_alt: "Cover graphic for the Governing AI in Tourism capstone: security policy and compliance plan"
+finding: "Found: Our business advisor was the HR director, not someone from IT. That made more sense once we looked at the risks, since most of them came from employees putting traveler data into AI tools and not from the tools themselves."
 ---
 
 ## Overview
 
-For our capstone at Nova Southeastern University, my teammate and I worked with **Collette Travel**, a travel company, on one question: how can the business use AI tools without creating new security and compliance problems? We wrote an **information security policy and compliance plan** focused on AI use across the company, with its HR director as our business advisor.
+For our capstone at Nova Southeastern University, my teammate and I worked with a U.S.-based tour company on one question: how can the business use AI tools without creating new security and compliance problems? We wrote an **information security policy and compliance plan** focused on AI use across the company, with its HR director as our business advisor.
 
 ## How it was framed
 

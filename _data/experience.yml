@@ -1,10 +1,15 @@
 # Work history, shared by the Experience page (all bullets and the tools row) and the
 # home page (first 3 bullets of each role). Rendered by _includes/work-history.html.
+# logo_img: the company logo; without one, logo (the initials) shows as a monogram tile.
 
 - title: "Network Analyst"
   dates: "Apr 2024 – Jan 2025"
   org: "Way to Web Pvt. Ltd · Ahmedabad, India"
   logo: "W2W"
+  logo_img: "/assets/logos/way-to-web.png"
+  logo_alt: "Way to Web logo"
+  logo_w: 34
+  logo_h: 29
   bullets:
     - "Monitored network traffic with Wireshark and tcpdump and, under senior supervision, triaged 200+ firewall alerts a week to flag and contain suspicious activity."
     - "Ran monthly Nmap and Nessus scans across 3 internal subnets (50+ endpoints) with a senior engineer, flagged unpatched systems, and tracked remediation until fixes were confirmed."
@@ -21,6 +26,10 @@
   dates: "Feb 2023 – Apr 2024"
   org: "Way to Web Pvt. Ltd · Ahmedabad, India"
   logo: "W2W"
+  logo_img: "/assets/logos/way-to-web.png"
+  logo_alt: "Way to Web logo"
+  logo_w: 34
+  logo_h: 29
   bullets:
     - "Built and maintained backends and REST APIs for 4 client web apps in Python, Django, and Flask, paying attention to input validation and how sensitive data was handled."
     - "Built login and authentication features (sessions, JWT, password hashing) and, with a senior developer reviewing my work, fixed security bugs like SQL injection, XSS, and secrets left in code."
@@ -35,6 +44,10 @@
   dates: "Mar 2022 – Jan 2023"
   org: "Matangi Printing Press Pvt. Ltd. · Ahmedabad, India"
   logo: "MPP"
+  logo_img: "/assets/logos/matangi.png"
+  logo_alt: "Matangi Printing Press logo"
+  logo_w: 46
+  logo_h: 23
   bullets:
     - "Configured and deployed desktop workstations, network printers, and baseline firewall and router settings, and applied OS patches and security hotfixes to close known vulnerabilities on managed machines."
     - "Administered user accounts, service permissions, and email settings in Microsoft 365, including spam filtering and mailbox rules, and passed user phishing reports to a senior admin."

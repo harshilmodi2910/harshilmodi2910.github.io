@@ -2,7 +2,7 @@
   title: "Wazuh SOC Home Lab"
   domain: "github.com/harshilmodi2910"
   liveUrl: "https://github.com/harshilmodi2910/wazuh-soc-home-lab"
-  description: "An isolated VirtualBox detection lab: a Wazuh SIEM ingesting Sysmon telemetry from a Windows 11 endpoint, attacked with Atomic Red Team and Kali. Five MITRE ATT&CK scenarios, each written up with what fired, what was missed, and why."
+  description: "An isolated VirtualBox detection lab: a Wazuh SIEM ingesting Sysmon telemetry from a Windows 11 endpoint, attacked with Atomic Red Team and Kali. Five scenarios, each written up with what fired, what was missed, and why."
   techStack: ["Wazuh", "Sysmon", "Atomic Red Team", "MITRE ATT&CK", "Kali", "VirtualBox"]
   screenshots:
     - "/public/projects/soc-home-lab/cover.svg"
@@ -20,10 +20,9 @@
 
 - id: "ai-governance-policy"
   title: "Governing AI in Tourism: Security Policy and Compliance Plan"
-  description: "A graduate capstone with Collette Travel: an information security policy and compliance plan for using AI tools across the business, built with the company's HR director as our business advisor."
+  description: "A graduate capstone with a U.S.-based tour company: an information security policy and compliance plan for using AI tools across the business, built with the company's HR director as our business advisor."
   techStack: ["AI Governance", "Security Policy", "Risk Assessment", "Compliance Planning", "DCWF Work Roles"]
-  # PLACEHOLDER image: swap for a real 800 x 460 capstone image when there is one
   screenshots:
-    - "/public/projects/ai-governance-policy/cover-PLACEHOLDER.svg"
-  screenshot_alt: "Image placeholder for the AI governance capstone"
+    - "/public/projects/ai-governance-policy/ai-governance-capstone.webp"
+  screenshot_alt: "Cover graphic for the Governing AI in Tourism capstone: security policy and compliance plan"
   detailsUrl: "/projects/ai-governance-policy/"

@@ -10,11 +10,12 @@ layout: default
 
         <dl class="project-meta">
             {% if page.technologies %}
-            <div><dt>Built with</dt><dd>{{ page.technologies | join: ', ' }}</dd></div>
+            <div><dt>{{ page.tech_label | default: 'Built with' }}</dt><dd>{{ page.technologies | join: ', ' }}</dd></div>
             {% endif %}
             {% if page.categories %}
             <div><dt>Area</dt><dd>{{ page.categories | join: ', ' }}</dd></div>
             {% endif %}
+            {% if page.course %}<div><dt>Course</dt><dd>{{ page.course }}</dd></div>{% endif %}
             {% assign live_url = page.demo_url | default: page.deployment_url %}
             {% if page.github_url or live_url %}
             <div><dt>Links</dt><dd class="cv-links project-links">

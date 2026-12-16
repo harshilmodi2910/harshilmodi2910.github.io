@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460">
-<!-- PLACEHOLDER: replace with a real capstone image (800 x 460), then update card_image in _projects/ai-governance-policy.md -->
-<rect width="800" height="460" fill="#f2f2f0"/>
-<rect x="24" y="24" width="752" height="412" rx="12" fill="none" stroke="#a1a1aa" stroke-width="3" stroke-dasharray="14 10"/>
-<text x="400" y="215" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="30" font-weight="700" fill="#52525b">IMAGE PLACEHOLDER</text>
-<text x="400" y="260" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="18" fill="#71717a">AI governance capstone · 800 x 460</text>
-</svg>

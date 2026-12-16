@@ -4,7 +4,8 @@
 // - slow waves of light drift across it, with a violet gradient from the theme palette
 // - digits flip all the time; now and then a sweep runs along a row or a column
 // - near the pointer, digits light up and flip faster
-// - faint: CSS fades it further behind the reading column (see .binary-field)
+// - faint: CSS fades it further behind the reading column (see .binary-field), and
+//   the digits there, all but invisible, are not drawn at all
 // Drawn from a pre-rendered glyph atlas (drawImage is far cheaper than fillText per
 // cell), 24 redraws a second, paused in background tabs, still for reduced motion.
 // Scrolling stays cheap: the canvas is one row taller than the window and is slid
@@ -65,6 +66,12 @@
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round((h + CELL_H) * dpr); // one spare row to slide into
         canvas.style.height = (h + CELL_H) + 'px';
+        // style.css fades the canvas to 10% behind the middle 840px (wider screens
+        // only), which leaves those digits practically invisible: don't draw them
+        if (w > 760) {
+            skipA = Math.ceil((w / 2 - 400) / CELL_W);
+            skipB = Math.floor((w / 2 + 400) / CELL_W);
+        } else { skipA = skipB = -1; }
         var c = Math.ceil(w / CELL_W) + 1, r = Math.ceil(h / CELL_H) + 2;
         if (c !== cols || r !== rows) {
             cols = c; rows = r;
@@ -78,6 +85,7 @@
     }
 
     var t = 0, last = performance.now(), parity = 0, fullNext = true;
+    var skipA = -1, skipB = -1; // columns hidden behind the reading column (see resize)
     // dt > 0 is a shimmer step: it redraws every other row (alternating), which halves
     // the work and still refreshes each row 12 times a second. dt = 0 (a scroll or a
     // resize) redraws everything.
@@ -134,6 +142,7 @@
             var sy2 = cy + firstRow * CELL_H - sy;       // on screen, for the pointer
             var py = vr * CELL_H + CELL_H / 2;           // on the page: waves scroll with it
             for (var x = 0; x < cols; x++) {
+                if (x === skipA) { x = skipB - 1; continue; } // jump over the hidden middle
                 var i = ring * cols + x;
                 var cx = x * CELL_W + CELL_W / 2;
                 var wave = 0.5 + 0.5 * Math.sin(cx * 0.01 + py * 0.005 - t * 0.5);

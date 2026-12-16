@@ -5,7 +5,8 @@
 {% endcomment %}
 {% for job in site.data.experience %}
 <article class="cv-entry has-logo">
-    <div class="org-logo" aria-hidden="true"><span class="org-logo-mono">{{ job.logo | escape }}</span></div>
+    {% if job.logo_img %}<div class="org-logo"><img src="{{ job.logo_img | relative_url }}" alt="{{ job.logo_alt | escape }}" width="{{ job.logo_w }}" height="{{ job.logo_h }}"></div>
+    {% else %}<div class="org-logo org-logo--mono" aria-hidden="true"><span class="org-logo-mono">{{ job.logo | escape }}</span></div>{% endif %}
     <div>
         <div class="cv-entry-head">
             <h3>{{ job.title | escape }}</h3>

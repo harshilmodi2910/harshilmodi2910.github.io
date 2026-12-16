@@ -1,5 +1,5 @@
 ---
-title: "logsentry"
+title: "LogSentry"
 description: "Authentication log analysis and threat detection from the command line."
 rank: 2
 featured: true
