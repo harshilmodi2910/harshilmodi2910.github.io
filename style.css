@@ -522,12 +522,13 @@ a { color: inherit; }
   color: var(--color-text-secondary);
 }
 
-/* The two buttons side by side, and the GitHub / LinkedIn / Email row centred
-   under them (the block is only as wide as the buttons) */
+/* The View Resume button with the GitHub / LinkedIn / Email row centred under it
+   (the block is only as wide as that row) */
 .intro-links {
   display: grid;
-  grid-template-columns: auto auto;
+  grid-template-columns: auto;
   justify-content: start;
+  justify-items: center;
   align-items: center;
   gap: var(--s2) var(--s3);
   width: fit-content;
