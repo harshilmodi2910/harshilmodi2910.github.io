@@ -1717,48 +1717,6 @@ a { color: inherit; }
   .intro-photo { width: 246px; height: 246px; }
 }
 
-/* Homepage: a row of key numbers between the hero and About */
-.glance {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 0 0 var(--s5);
-  border: 1px solid var(--color-border);
-  border-radius: 14px;
-  background: var(--color-surface);
-  overflow: hidden;
-}
-.glance-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: var(--s4) var(--s3) var(--s4) var(--s4);
-  transition: background-color 0.25s ease;
-}
-.glance-item + .glance-item { border-left: 1px solid var(--color-border); }
-.glance-item:hover { background: color-mix(in srgb, #8b5cf6 6%, var(--color-surface)); }
-.glance-item { transition-timing-function: var(--ease-out); }
-.glance-num {
-  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  background: linear-gradient(120deg, var(--color-accent), #a78bfa);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.glance-label {
-  font-size: var(--text-small);
-  line-height: 1.4;
-  color: var(--color-text-secondary);
-}
-@media (max-width: 760px) {
-  .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .glance-item:nth-child(3) { border-left: 0; }
-  .glance-item:nth-child(n + 3) { border-top: 1px solid var(--color-border); }
-  .glance-item { padding: var(--s3); }
-}
-
 /* Featured projects: cover image beside the text */
 .feature {
   display: grid;
