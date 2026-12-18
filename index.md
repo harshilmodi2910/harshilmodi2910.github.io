@@ -15,9 +15,9 @@ scripts: |
                  framed by thin corner marks, with an education line along the bottom -->
             <div class="portrait-frame">
                 <span class="portrait-grid" aria-hidden="true"></span>
-                <img class="portrait-img" src="{{ '/photos/harshil-portrait.webp' | relative_url }}?v=6" alt="Harshil Modi" width="720" height="720" fetchpriority="high" decoding="async">
+                <img class="portrait-img" src="{{ '/photos/harshil-portrait.webp' | relative_url }}?v=7" alt="Harshil Modi" width="1100" height="1100" fetchpriority="high" decoding="async">
                 <span class="portrait-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                <span class="portrait-tag" aria-hidden="true">HM // SOC.ANALYST</span>
+                <span class="portrait-tag" aria-hidden="true">HM // PORTFOLIO</span>
             </div>
             <figcaption class="portrait-bar">
                 <span class="portrait-status"><svg class="portrait-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>M.S. Cybersecurity Mgmt, NSU &rsquo;26</span>

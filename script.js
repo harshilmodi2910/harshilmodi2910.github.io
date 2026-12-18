@@ -116,7 +116,10 @@
 
     // Role line: one letter at a time flips to 0, 1 or #, picked at random from
     // C, b (Cyber), s, r, y (security) and n, y (Analyst). Each flip shows for a
-    // moment, then the letter comes back as the next one flips. The real letter
+    // moment, then the letter comes back as the next one flips. A run is 4 flips,
+    // then the plain text comes back and the timer stops: once after the intro
+    // terminal has typed the line, and again on hover or focus of the role line
+    // (never two runs at once). The real letter
     // always stays in the HTML: the glyph is drawn over it by CSS on screen only
     // (.bit::after), so print, copy and screen readers get "Cybersecurity
     // Analyst". Off for reduced motion; the line is plain text without JS.
@@ -125,7 +128,10 @@
         var text = role.textContent;            // "Cybersecurity Analyst"
         var spots = [0, 2, 5, 9, 12, 15, 18];   // C b | s r y | n y
         var glyphs = ['0', '1', '#'];
+        var FLIPS = 4;
         var last = -1;
+        var left = 0;                           // flips still to show in this run
+        var timer = null;                       // set while a run is going
         var render = function (at, glyph) {
             role.textContent = '';
             role.appendChild(document.createTextNode(text.slice(0, at)));
@@ -138,14 +144,29 @@
         };
         var flip = function () {
             // wait until the intro terminal has typed this line out
-            if (role.closest('.is-pending, .is-typing')) { setTimeout(flip, 300); return; }
+            if (role.closest('.is-pending, .is-typing')) { timer = setTimeout(flip, 300); return; }
+            if (left === 0) {
+                // run over: put the plain text back and stop
+                role.textContent = text;
+                timer = null;
+                return;
+            }
+            left--;
             var at;
             do { at = spots[Math.floor(Math.random() * spots.length)]; } while (at === last);
             last = at;
             render(at, glyphs[Math.floor(Math.random() * glyphs.length)]);
-            setTimeout(flip, 450 + Math.random() * 450);
+            timer = setTimeout(flip, 450 + Math.random() * 450);
         };
-        setTimeout(flip, 600);
+        var run = function (delay) {
+            if (timer !== null) return;         // a run is already going
+            left = FLIPS;
+            timer = setTimeout(flip, delay);
+        };
+        run(600);
+        var line = role.closest('.cv-role') || role;
+        line.addEventListener('mouseenter', function () { run(0); });
+        line.addEventListener('focusin', function () { run(0); });
         window.addEventListener('beforeprint', function () { role.textContent = text; });
     }
 
