@@ -1,0 +1,14 @@
+# Home page skills (02 / Skills): three columns, rendered in index.md.
+# The full list with levels lives in _data/skills.yml (Skills page).
+
+- title: "Security Operations & Network"
+  icon: "radar"
+  items: ["Wazuh", "Splunk", "Sysmon", "Wireshark", "tcpdump", "Nmap", "Nessus"]
+
+- title: "GRC & Cloud"
+  icon: "shield"
+  items: ["NIST CSF / RMF", "ISO/IEC 27001", "PCI DSS", "AWS", "Active Directory", "IAM"]
+
+- title: "Automation & Code"
+  icon: "code"
+  items: ["Python", "PowerShell", "Django / Flask", "SQL", "Git / GitHub Actions"]

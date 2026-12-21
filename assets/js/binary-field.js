@@ -1,7 +1,7 @@
 // Binary grid behind the whole page: rows and columns of 0s and 1s.
 // - one fixed canvas the size of the window, behind everything (pointer-events off)
 // - the grid scrolls with the page, so it reads as the page's texture, not a screen
-// - slow waves of light drift across it, with a violet gradient from the theme palette
+// - slow waves of light drift across it, with an emerald-to-cyan gradient from the theme palette
 // - digits flip all the time; now and then a sweep runs along a row or a column
 // - near the pointer, digits light up and flip faster
 // - faint: CSS fades it further behind the reading column (see .binary-field), and
@@ -21,10 +21,9 @@
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    var PALETTE = {
-        dark: { a: [139, 92, 246], b: [196, 181, 253], max: 0.2, min: 0.035 },   // #8B5CF6 to #C4B5FD
-        light: { a: [112, 65, 166], b: [139, 92, 246], max: 0.16, min: 0.03 },  // #7041A6 to #8B5CF6
-    };
+    // Colours come from the theme tokens (--accent to --accent-secondary). Digits are
+    // drawn at full strength; the canvas's CSS opacity (--grid-opacity) sets the peak.
+    var FALLBACK = { dark: ['#10b981', '#06b6d4'], light: ['#115e59', '#2563eb'] };
     var CELL_W = 16, CELL_H = 22, FONT = 13;
     var GRADS = 8, ALPHAS = 12; // atlas: 2 digits x 8 colour steps x 12 alpha steps
     var cols = 0, rows = 0, digits, glow, dpr = 1, w = 0, h = 0;
@@ -32,8 +31,21 @@
     var mx = -1e4, my = -1e4, hover = 0, hovering = false;
     var sweep = null, nextSweep = 1.5;
 
+    function rgb(value, fallback) {
+        var m = /^#?([0-9a-f]{6})$/i.exec((value || '').trim()) || /^#?([0-9a-f]{6})$/i.exec(fallback);
+        var n = parseInt(m[1], 16);
+        return [n >> 16 & 255, n >> 8 & 255, n & 255];
+    }
     function theme() {
-        return document.documentElement.getAttribute('data-theme') === 'light' ? PALETTE.light : PALETTE.dark;
+        var root = document.documentElement;
+        var light = root.getAttribute('data-theme') === 'light' || root.classList.contains('light');
+        var css = getComputedStyle(root), fb = light ? FALLBACK.light : FALLBACK.dark;
+        return {
+            a: rgb(css.getPropertyValue('--accent'), fb[0]),
+            b: rgb(css.getPropertyValue('--accent-secondary'), fb[1]),
+            max: 1,
+            min: 0.2
+        };
     }
 
     // One sprite per (digit, colour step, alpha step), laid out in a grid
@@ -222,7 +234,15 @@
         queued = true;
         requestAnimationFrame(function () { queued = false; follow(); });
     }, { passive: true });
-    new MutationObserver(function () { buildAtlas(); draw(0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    // <html> classes change all the time (is-scrolling...), so rebuild only when the theme does
+    function isLight() { var r = document.documentElement; return r.getAttribute('data-theme') === 'light' || r.classList.contains('light'); }
+    var lastLight = isLight();
+    new MutationObserver(function () {
+        var l = isLight();
+        if (l === lastLight) return;
+        lastLight = l;
+        buildAtlas(); draw(0);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
     resize();
     if (!reduce) requestAnimationFrame(frame);
 })();

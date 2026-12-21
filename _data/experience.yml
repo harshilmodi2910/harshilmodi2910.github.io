@@ -1,5 +1,5 @@
 # Work history, shared by the Experience page (all bullets and the tools row) and the
-# home page (first 3 bullets of each role). Rendered by _includes/work-history.html.
+# home page timeline (the two short highlights of each role). Rendered by _includes/work-history.html.
 # logo_img: the company logo; without one, logo (the initials) shows as a monogram tile.
 
 - title: "Network Analyst"
@@ -10,6 +10,9 @@
   logo_alt: "Way to Web logo"
   logo_w: 34
   logo_h: 29
+  highlights:
+    - "Triaged 200+ firewall alerts a week and monitored traffic with Wireshark and tcpdump, under senior supervision."
+    - "Ran monthly Nmap and Nessus scans across 3 subnets (50+ endpoints) and tracked remediation until fixes were confirmed."
   bullets:
     - "Monitored network traffic with Wireshark and tcpdump and, under senior supervision, triaged 200+ firewall alerts a week to flag and contain suspicious activity."
     - "Ran monthly Nmap and Nessus scans across 3 internal subnets (50+ endpoints) with a senior engineer, flagged unpatched systems, and tracked remediation until fixes were confirmed."
@@ -30,6 +33,9 @@
   logo_alt: "Way to Web logo"
   logo_w: 34
   logo_h: 29
+  highlights:
+    - "Built backends and REST APIs for 4 client web apps in Python, Django, and Flask."
+    - "Built authentication (sessions, JWT, password hashing) and fixed SQL injection, XSS, and secrets in code, with senior review."
   bullets:
     - "Built and maintained backends and REST APIs for 4 client web apps in Python, Django, and Flask, paying attention to input validation and how sensitive data was handled."
     - "Built login and authentication features (sessions, JWT, password hashing) and, with a senior developer reviewing my work, fixed security bugs like SQL injection, XSS, and secrets left in code."
@@ -48,6 +54,9 @@
   logo_alt: "Matangi Printing Press logo"
   logo_w: 46
   logo_h: 23
+  highlights:
+    - "Deployed workstations and printers, set baseline firewall and router settings, and applied OS security patches."
+    - "Managed Microsoft 365 accounts and mail filtering, and passed user phishing reports to a senior admin."
   bullets:
     - "Configured and deployed desktop workstations, network printers, and baseline firewall and router settings, and applied OS patches and security hotfixes to close known vulnerabilities on managed machines."
     - "Administered user accounts, service permissions, and email settings in Microsoft 365, including spam filtering and mailbox rules, and passed user phishing reports to a senior admin."
