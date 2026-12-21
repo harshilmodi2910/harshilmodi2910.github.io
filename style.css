@@ -6,19 +6,49 @@
 
 /* ---------- Tokens ---------- */
 
+/* Theme tokens. These are the source of truth: dark is the default (no attribute
+   on <html>), light comes from data-theme="light" on <html> (or a .light class).
+   The --color-* names below are aliases the components read, so every card,
+   button, tag and the nav's network line follows these tokens. */
 :root {
-  --color-bg: #121212;
-  --color-surface: #18181b;  /* navigation, footer, larger panels */
-  --color-card: #202024;     /* cards and individual components */
-  --color-text: #ececec;
-  --color-text-secondary: #a3a3a3;
-  --color-text-muted: #929292;
-  --color-border: #2c2c31;
-  --color-border-hover: #3f3f46;
-  --color-accent: #a78bfa;         /* violet-400: links, highlights, focus */
-  --color-accent-strong: #7c3aed;  /* violet-600: solid buttons and fills */
-  --color-on-accent: #ffffff;
-  --color-tile: #ececea;
+  --bg: #0b0f19;
+  --surface: #111827;
+  --surface-elevated: #161f30;
+  --border: #1f2937;
+  --text-primary: #e5e7eb;
+  --text-secondary: #9ca3af;
+  --accent: #10b981;             /* 7.0:1 on cards */
+  --accent-hover: #059669;
+  --accent-secondary: #06b6d4;
+  --accent-text: #062118;        /* on the accent fill: 6.7:1, 4.5:1 on hover */
+  --nav-line-opacity: 0.55;
+  --grid-opacity: 0.06;
+
+  /* extras that have no token of their own */
+  --border-hover: #374151;
+  --accent-rgb: 16, 185, 129;    /* --accent as channels, for rgba() tints and glows */
+  --subtle: #9ca3af;             /* strokes and decoration */
+  --shadow-soft: 0 12px 28px -14px rgba(0, 0, 0, 0.45);
+  --shadow-soft-hover: 0 14px 30px -14px rgba(0, 0, 0, 0.5);
+
+  /* aliases read by the components */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);   /* navigation, footer, larger panels */
+  --color-card: var(--surface);      /* cards and individual components */
+  --color-elevated: var(--surface-elevated);
+  --color-text: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-secondary);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-2: var(--accent-secondary);
+  --color-accent-strong: var(--accent);
+  --color-accent-strong-hover: var(--accent-hover);
+  --color-on-accent: var(--accent-text);
+  --color-tile: var(--text-primary);
 
   /* Inter for all text, JetBrains Mono for code and the terminal (both from Google
      Fonts, so every system shows the same type) */
@@ -57,24 +87,52 @@
   color-scheme: dark;
 }
 
-[data-theme="light"] {
-  --color-bg: #f7f7f8;
-  --color-surface: #f7f7f8;
-  --color-card: #ffffff;
-  --color-text: #18181b;
-  --color-text-secondary: #52525b;
-  --color-text-muted: #63636b;
-  --color-border: #e4e4e7;
-  --color-border-hover: #d4d4d8;
-  --color-accent: #6d28d9;         /* violet-700 */
-  --color-accent-strong: #7c3aed;
-  --color-on-accent: #ffffff;
+/* Smooth light mode: a cool mist page, cards one gentle step lighter, hairline
+   borders and diffused shadows. Ratios are against the page. */
+:is([data-theme="light"], .light) {
+  --bg: #eaeff4;
+  --surface: #f4f7fa;
+  --surface-elevated: #ffffff;
+  --border: rgba(15, 23, 42, 0.1);
+  --text-primary: #1e293b;       /* 12.6:1 */
+  --text-secondary: #526071;     /* 5.6:1 */
+  --accent: #115e59;             /* 6.6:1; button fill with --accent-text 7.3:1 */
+  --accent-hover: #0f766e;       /* 4.7:1; button hover 5.2:1 */
+  --accent-secondary: #2563eb;
+  --accent-text: #f8fafc;
+  --nav-line-opacity: 0.45;
+  --grid-opacity: 0.03;
+
+  --border-hover: rgba(15, 23, 42, 0.18);
+  --accent-rgb: 17, 94, 89;
+  --subtle: #64748b;
+  --shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.05);
+  --shadow-soft-hover: 0 12px 32px rgba(15, 23, 42, 0.08);
   --color-tile: #ffffff;
 
   color-scheme: light;
 }
 
 /* ---------- Base ---------- */
+
+/* Theme switch. Where the browser has view transitions, script.js cross-fades the
+   whole page as one picture (html.theme-vt, below): every pixel blends, gradients
+   and canvas included, and nothing moves. Elsewhere plain colours fade for a moment
+   (.theme-switching). */
+html.theme-vt::view-transition-group(*) { animation-duration: 0.4s; }
+/* the old theme holds still underneath while the new one fades in over it, so the
+   page never dips or flashes halfway */
+html.theme-vt::view-transition-old(*) { animation: none; mix-blend-mode: normal; }
+html.theme-vt::view-transition-new(*) { animation: theme-in 0.42s cubic-bezier(0.4, 0, 0.2, 1) both; mix-blend-mode: normal; }
+@keyframes theme-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-switching,
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), fill 0.3s var(--ease-out), stroke 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out) !important;
+  }
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -147,7 +205,7 @@ a { color: inherit; }
 .link:hover,
 .prose a:hover,
 .cv-contact a:hover,
-.cv-aside a:hover { text-decoration-color: var(--color-accent); }
+.cv-aside a:hover { text-decoration-color: var(--color-accent-hover); }
 
 .link-muted { color: var(--color-text-muted); }
 .link-muted:hover { color: var(--color-text); }
@@ -235,8 +293,8 @@ a { color: inherit; }
 
 /* Show the moon in dark mode (click for light), the sun in light mode */
 .theme-toggle .icon-sun { display: none; }
-[data-theme="light"] .theme-toggle .icon-sun { display: block; }
-[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+:is([data-theme="light"], .light) .theme-toggle .icon-sun { display: block; }
+:is([data-theme="light"], .light) .theme-toggle .icon-moon { display: none; }
 
 .nav-toggle { display: none; }
 /* phone-menu parts: hidden in the desktop bar */
@@ -351,7 +409,7 @@ a { color: inherit; }
   .navbar .nav-menu .nav-link:hover .nav-chev,
   .navbar .nav-menu .nav-link:focus-visible .nav-chev { transform: translateX(3px); opacity: 1; color: var(--color-accent); }
   .navbar .nav-menu .nav-link:active { transform: scale(0.985); }
-  .navbar .nav-menu .nav-link[aria-current="page"] .nav-icon { color: #fff; background: var(--color-accent-strong); }
+  .navbar .nav-menu .nav-link[aria-current="page"] .nav-icon { color: var(--color-on-accent); background: var(--color-accent-strong); }
 
   /* last row: the theme switch with its name */
   .navbar .nav-menu .nav-theme {
@@ -484,7 +542,7 @@ a { color: inherit; }
   transition: border-color var(--transition), background var(--transition), color var(--transition), transform var(--dur) var(--ease-out);
 }
 .cv-btn:hover,
-.cv-btn:focus-visible { border-color: var(--color-accent); color: var(--color-accent); transform: translateY(-1px); }
+.cv-btn:focus-visible { border-color: var(--color-accent-hover); color: var(--color-accent-hover); transform: translateY(-1px); }
 .cv-btn:active { transform: translateY(0) scale(0.98); transition-duration: 80ms; }
 
 .cv-btn-solid {
@@ -493,7 +551,9 @@ a { color: inherit; }
   color: var(--color-on-accent);
 }
 .cv-btn-solid:hover,
-.cv-btn-solid:focus-visible { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
+.cv-btn-solid:focus-visible { background: var(--color-accent-strong-hover); border-color: var(--color-accent-strong-hover); color: var(--color-on-accent); }
+/* a clear ring, offset from the pill so it reads against both fill and page */
+.cv-btn:focus-visible { outline: 2px solid var(--color-accent-hover); outline-offset: 3px; }
 
 /* "All projects" under the home page project list: a button of its own, not a link in the sentence */
 .more-row { margin-top: var(--s4); }
@@ -655,7 +715,7 @@ a { color: inherit; }
 .cv-text strong { color: var(--color-text); font-weight: 600; }
 
 /* ---------- Skills, Experience and Contact pages: cards, stats, timeline ----------
-   Cards share the facts-card look (border, --color-card, violet icon tile). In a
+   Cards share the facts-card look (border, --color-card, accent icon tile). In a
    section that has scrolled in (.cv-block.in, script.js) they rise in one after
    another (--i, set in the markup); without that script they simply show. */
 .detail-cards,
@@ -848,25 +908,25 @@ a { color: inherit; }
 }
 .skill:hover {
   color: var(--color-accent);
-  border-color: rgba(167, 139, 250, 0.35);
-  background: linear-gradient(148deg, color-mix(in srgb, #8b5cf6 18%, var(--color-card)) 0%, color-mix(in srgb, #8b5cf6 7%, var(--color-card)) 100%);
-  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.15), 0 0 16px rgba(139, 92, 246, 0.14);
+  border-color: rgba(var(--accent-rgb), 0.35);
+  background: linear-gradient(148deg, color-mix(in srgb, var(--color-accent) 18%, var(--color-card)) 0%, color-mix(in srgb, var(--color-accent) 7%, var(--color-card)) 100%);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.15), 0 0 16px rgba(var(--accent-rgb), 0.14);
   transform: translateY(-2px);
 }
-[data-theme="light"] .skill {
+:is([data-theme="light"], .light) .skill {
   border-color: rgba(0, 0, 0, 0.08);
   background: linear-gradient(148deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.66) 100%);
   box-shadow: inset 0 0.5px 0 #fff, 0 1px 4px rgba(0, 0, 0, 0.05);
 }
-[data-theme="light"] .skill:hover {
-  border-color: rgba(109, 40, 217, 0.25);
-  background: linear-gradient(148deg, rgba(109, 40, 217, 0.1) 0%, rgba(109, 40, 217, 0.04) 100%);
-  box-shadow: inset 0 0.5px 0 #fff, 0 0 14px rgba(109, 40, 217, 0.1);
+:is([data-theme="light"], .light) .skill:hover {
+  border-color: rgba(var(--accent-rgb), 0.25);
+  background: linear-gradient(148deg, rgba(var(--accent-rgb), 0.1) 0%, rgba(var(--accent-rgb), 0.04) 100%);
+  box-shadow: inset 0 0.5px 0 #fff, 0 0 14px rgba(var(--accent-rgb), 0.1);
 }
 .skill-logo { width: 16px; height: 16px; object-fit: contain; flex: none; }
 /* logos drawn in dark colours (AWS, Django, Flask, MySQL, Bash) sit on a small white tile in dark mode */
 .skill-logo-tile { padding: 1px; border-radius: 3px; background: #fff; }
-[data-theme="light"] .skill-logo-tile { padding: 0; background: none; }
+:is([data-theme="light"], .light) .skill-logo-tile { padding: 0; background: none; }
 .skill-icon { width: 16px; height: 16px; flex: none; color: var(--color-accent); }
 
 /* two tiers inside each group: a small label over each row, and the coursework row
@@ -884,7 +944,7 @@ a { color: inherit; }
   border-color: color-mix(in srgb, var(--color-text-muted) 45%, transparent);
   box-shadow: none;
 }
-[data-theme="light"] .skill-chips-coursework .skill {
+:is([data-theme="light"], .light) .skill-chips-coursework .skill {
   background: transparent;
   border-color: color-mix(in srgb, var(--color-text-muted) 45%, transparent);
   box-shadow: none;
@@ -1134,23 +1194,23 @@ a { color: inherit; }
   background: none;
 }
 .org-logo--badge img { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18)); }
-/* organisations without a logo file: a violet monogram tile in the site's accent */
+/* organisations without a logo file: a monogram tile in the site's accent */
 .org-logo--mono {
-  border-color: rgba(139, 92, 246, 0.35);
-  background: linear-gradient(145deg, rgba(139, 92, 246, 0.22), rgba(139, 92, 246, 0.1));
+  border-color: rgba(var(--accent-rgb), 0.35);
+  background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.22), rgba(var(--accent-rgb), 0.1));
 }
 .org-logo--mono .org-logo-mono {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: #c4b5fd;
+  color: var(--color-accent);
 }
-[data-theme="light"] .org-logo--mono {
-  border-color: rgba(109, 40, 217, 0.25);
-  background: linear-gradient(145deg, rgba(139, 92, 246, 0.16), rgba(139, 92, 246, 0.06));
+:is([data-theme="light"], .light) .org-logo--mono {
+  border-color: rgba(var(--accent-rgb), 0.25);
+  background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.16), rgba(var(--accent-rgb), 0.06));
 }
-[data-theme="light"] .org-logo--mono .org-logo-mono { color: #5b21b6; }
+:is([data-theme="light"], .light) .org-logo--mono .org-logo-mono { color: var(--color-accent); }
 
 /* ---------- Skills ---------- */
 
@@ -1252,34 +1312,34 @@ a { color: inherit; }
 .prose pre {
   overflow-x: auto;
   padding: var(--s3) calc(var(--s3) + 0.25rem);
-  border: 1px solid #2e2a3d;
+  border: 1px solid #1f2937;
   border-radius: 12px;
   background:
-    radial-gradient(120% 80% at 0% 0%, rgba(139, 92, 246, 0.1), transparent 60%),
-    #0d0d12;
-  box-shadow: 0 18px 36px -24px rgba(8, 6, 13, 0.6);
+    radial-gradient(120% 80% at 0% 0%, rgba(var(--accent-rgb), 0.1), transparent 60%),
+    #0b0f19;
+  box-shadow: 0 18px 36px -24px rgba(2, 6, 23, 0.6);
   color: #d4d4d8;
   font-size: 0.85rem;
   line-height: 1.6;
 }
-[data-theme="light"] .prose pre { border-color: #1f1b2b; box-shadow: 0 18px 36px -24px rgba(42, 31, 64, 0.45); }
+:is([data-theme="light"], .light) .prose pre { border-color: #1f2937; box-shadow: 0 18px 36px -24px rgba(15, 23, 42, 0.45); }
 .prose pre code { padding: 0; background: none; color: inherit; }
 /* screenshots in a write-up: full column width, framed like the code blocks,
    with a small muted caption; clicking opens the full-size file */
 .prose figure.shot { margin: var(--s4) 0; }
 .prose figure.shot a {
   display: block;
-  border: 1px solid #2e2a3d;
+  border: 1px solid #1f2937;
   border-radius: 12px;
   overflow: hidden;
-  background: #0d0d12;
-  box-shadow: 0 18px 36px -24px rgba(8, 6, 13, 0.6);
+  background: #0b0f19;
+  box-shadow: 0 18px 36px -24px rgba(2, 6, 23, 0.6);
   cursor: zoom-in;
   transition: border-color var(--dur) var(--ease-out);
 }
-[data-theme="light"] .prose figure.shot a { border-color: #1f1b2b; box-shadow: 0 18px 36px -24px rgba(42, 31, 64, 0.45); }
+:is([data-theme="light"], .light) .prose figure.shot a { border-color: #1f2937; box-shadow: 0 18px 36px -24px rgba(15, 23, 42, 0.45); }
 .prose figure.shot a:hover,
-.prose figure.shot a:focus-visible { border-color: color-mix(in srgb, var(--color-accent) 60%, #2e2a3d); }
+.prose figure.shot a:focus-visible { border-color: color-mix(in srgb, var(--color-accent) 60%, #1f2937); }
 .prose figure.shot img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; }
 .prose figure.shot figcaption {
   margin-top: var(--s2);
@@ -1464,7 +1524,7 @@ a { color: inherit; }
    ========================================================== */
 
 /* Ambient light behind the main pages (front matter `ambient: true`): two very
-   large, very faint glows in the brand violet and indigo that drift slowly. CSS
+   large, very faint glows in the accent colours that drift slowly. CSS
    only, and only transform and opacity move, so it costs next to nothing. The
    binary grid draws on top of it. */
 .ambient {
@@ -1473,12 +1533,13 @@ a { color: inherit; }
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  --glow-a: rgba(124, 58, 237, 0.16);  /* violet */
-  --glow-b: rgba(109, 40, 217, 0.11);   /* indigo */
+  --glow-a: rgba(16, 185, 129, 0.09);  /* emerald */
+  --glow-b: rgba(6, 182, 212, 0.07);   /* cyan */
 }
-[data-theme="light"] .ambient {
-  --glow-a: rgba(124, 58, 237, 0.08);
-  --glow-b: rgba(109, 40, 217, 0.06);
+/* light: the off-white stays clean, only a trace of colour */
+:is([data-theme="light"], .light) .ambient {
+  --glow-a: rgba(15, 118, 110, 0.035);
+  --glow-b: rgba(37, 99, 235, 0.03);
 }
 .ambient::before,
 .ambient::after {
@@ -1527,48 +1588,66 @@ a { color: inherit; }
 }
 
 /* Profile portrait: a card that pairs with the terminal beside it. The cut-out
-   photo stands in a dark, softly lit violet panel (dark in both themes, like the
-   terminal), with thin corner marks, a faint grid and an education line below. */
+   photo stands in a softly lit panel with thin corner marks, a faint grid and an
+   education line below. Its colours are local tokens, so it is a navy panel in
+   dark mode and a crisp white card in light mode. */
 .portrait {
   --portrait-w: 340px;
+  --pf-bg: var(--surface);
+  --pf-top: var(--surface-elevated);
+  --pf-edge: var(--bg);
+  --pf-bar: var(--surface);
+  --pf-bar-rgb: 17, 24, 39;   /* --surface as channels, for the fade into the bar */
+  --pf-border: var(--border);
+  --pf-line: var(--border);
+  --pf-text: var(--text-primary);
+  --pf-tag: var(--text-secondary);
+  --pf-mark: rgba(var(--accent-rgb), 0.55);
+  --pf-grid: rgba(229, 231, 235, 0.05);
+  --pf-light: 0.3;  /* strength of the accent light behind the head */
+  --pf-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.75);
   position: relative;
   z-index: 2;
   flex-shrink: 0;
   width: var(--portrait-w);
   margin: 0;
-  border: 1px solid #2e2a3d;
+  border: 1px solid var(--pf-border);
   border-radius: 14px;
-  background: #0d0d12;
-  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  background: var(--pf-bg);
+  box-shadow: var(--pf-shadow);
   overflow: hidden;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease, background-color 0.3s ease;
 }
-[data-theme="light"] .portrait {
-  border-color: #1f1b2b;
-  box-shadow: 0 30px 56px -26px rgba(42, 31, 64, 0.5);
+:is([data-theme="light"], .light) .portrait {
+  --pf-top: #e6ecf2;
+  --pf-edge: var(--surface);
+  --pf-bar-rgb: 244, 247, 250;
+  --pf-mark: rgba(var(--accent-rgb), 0.5);
+  --pf-grid: rgba(15, 23, 42, 0.045);
+  --pf-light: 0.16;
+  --pf-shadow: var(--shadow-soft);
 }
 .portrait:hover {
   transform: translateY(-4px);
-  border-color: rgba(139, 92, 246, 0.55);
-  box-shadow: 0 36px 70px -28px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(139, 92, 246, 0.12), 0 18px 50px -20px rgba(139, 92, 246, 0.45);
+  border-color: rgba(var(--accent-rgb), 0.5);
+  box-shadow: var(--pf-shadow), 0 0 0 1px rgba(var(--accent-rgb), 0.1), 0 18px 50px -24px rgba(var(--accent-rgb), 0.4);
 }
 .portrait-frame {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  /* a soft studio light behind the head, falling off into ink at the edges */
+  /* a soft studio light behind the head, falling off toward the edges */
   background:
-    radial-gradient(60% 46% at 50% 36%, rgba(139, 92, 246, 0.55), rgba(139, 92, 246, 0.14) 55%, transparent 80%),
-    radial-gradient(90% 60% at 50% 110%, rgba(139, 92, 246, 0.28), transparent 70%),
-    linear-gradient(180deg, #17132a 0%, #0f0d1a 60%, #0b0a12 100%);
+    radial-gradient(60% 46% at 50% 36%, rgba(var(--accent-rgb), var(--pf-light)), rgba(var(--accent-rgb), calc(var(--pf-light) * 0.25)) 55%, transparent 80%),
+    linear-gradient(180deg, var(--pf-top) 0%, var(--pf-edge) 100%);
 }
 /* faint technical grid, fading out toward the edges */
 .portrait-grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(196, 181, 253, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(196, 181, 253, 0.07) 1px, transparent 1px);
+    linear-gradient(var(--pf-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pf-grid) 1px, transparent 1px);
   background-size: 24px 24px;
   background-position: center;
   -webkit-mask-image: radial-gradient(70% 60% at 50% 40%, #000 30%, transparent 85%);
@@ -1584,21 +1663,22 @@ a { color: inherit; }
   height: auto;
   translate: -50% 4%;
   /* a touch of grade so the cut-out sits in the light instead of on top of it */
-  /* plus a faint violet rim light along the cut-out's edge, so it sits in the panel */
-  filter: saturate(0.92) contrast(1.04) drop-shadow(0 10px 30px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 1px rgba(167, 139, 250, 0.4)) drop-shadow(0 0 12px rgba(124, 92, 255, 0.15));
+  filter: saturate(0.95) contrast(1.03) drop-shadow(0 10px 30px rgba(0, 0, 0, 0.35));
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   transform-origin: 50% 100%;
 }
+:is([data-theme="light"], .light) .portrait:hover { border-color: rgba(var(--accent-rgb), 0.3); box-shadow: var(--shadow-soft-hover); }
+:is([data-theme="light"], .light) .portrait-img { filter: saturate(0.98) contrast(1.02) drop-shadow(0 10px 24px rgba(15, 23, 42, 0.18)); }
 .portrait:hover .portrait-img { transform: scale(1.025); }
 /* the bottom of the photo melts into the bar below: a soft fade that ends in the
-   bar's own colour (#111018), so there is no line. It sits above the photo and
-   below the corner marks and the tag (both z-index 1). */
+   bar's own colour, so there is no line. It sits above the photo and below the
+   corner marks and the tag (both z-index 1). */
 .portrait-frame::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
   height: 32%;
-  background: linear-gradient(to bottom, rgba(17, 16, 24, 0) 0%, rgba(17, 16, 24, 0.35) 45%, rgba(17, 16, 24, 0.8) 75%, #111018 100%);
+  background: linear-gradient(to bottom, rgba(var(--pf-bar-rgb), 0) 0%, rgba(var(--pf-bar-rgb), 0.35) 45%, rgba(var(--pf-bar-rgb), 0.8) 75%, var(--pf-bar) 100%);
   pointer-events: none;
 }
 /* thin corner marks, like a camera viewfinder */
@@ -1607,14 +1687,14 @@ a { color: inherit; }
   z-index: 1;
   width: 16px;
   height: 16px;
-  border: 0 solid rgba(196, 181, 253, 0.55);
+  border: 0 solid var(--pf-mark);
   transition: border-color 0.4s ease, inset 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .portrait-corners i:nth-child(1) { top: 14px; left: 14px; border-top-width: 1.5px; border-left-width: 1.5px; }
 .portrait-corners i:nth-child(2) { top: 14px; right: 14px; border-top-width: 1.5px; border-right-width: 1.5px; }
 .portrait-corners i:nth-child(3) { bottom: 14px; left: 14px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
 .portrait-corners i:nth-child(4) { bottom: 14px; right: 14px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
-.portrait:hover .portrait-corners i { border-color: #c4b5fd; }
+.portrait:hover .portrait-corners i { border-color: var(--color-accent); }
 .portrait-tag {
   position: absolute;
   z-index: 1;
@@ -1624,7 +1704,7 @@ a { color: inherit; }
   font-family: var(--font-mono);
   font-size: 0.66rem;
   letter-spacing: 0.16em;
-  color: rgba(221, 214, 254, 0.6);
+  color: var(--pf-tag);
   white-space: nowrap;
 }
 .portrait-bar {
@@ -1634,8 +1714,8 @@ a { color: inherit; }
   gap: 0.75rem;
   padding: 0.95rem 1.1rem;
   white-space: nowrap;
-  border-top: 1px solid #1e1c2a;
-  background: #111018;
+  border-top: 1px solid var(--pf-line);
+  background: var(--pf-bar);
   line-height: 1.2;
 }
 .portrait-status {
@@ -1645,13 +1725,13 @@ a { color: inherit; }
   font-family: var(--font-mono);
   font-size: 0.74rem;
   letter-spacing: 0.02em;
-  color: #d4d4d8;
+  color: var(--pf-text);
 }
 .portrait-icon {
   width: 15px;
   height: 15px;
   flex-shrink: 0;
-  color: #c4b5fd;
+  color: var(--color-accent);
 }
 @media (prefers-reduced-motion: reduce) {
   .portrait, .portrait-img { transition: none; }
@@ -1666,7 +1746,7 @@ a { color: inherit; }
 
 .intro-name { font-size: clamp(2.75rem, 7.5vw, 4.75rem); }
 .intro-name .ital {
-  background: linear-gradient(120deg, var(--color-accent), #a78bfa);
+  background: linear-gradient(120deg, var(--color-accent), var(--color-accent-2));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1741,7 +1821,8 @@ a { color: inherit; }
   transition: transform var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
   --card-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
 }
-[data-theme="light"] .feature-media { --card-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.25); }
+:is([data-theme="light"], .light) .feature-media,
+:is([data-theme="light"], .light) .featured-card { --card-shadow: var(--shadow-soft-hover); }
 /* rounded here rather than clipped by the link, so the hover shadow isn't clipped */
 .feature-media img { display: block; width: 100%; height: auto; border-radius: 7px; }
 .feature:hover .feature-media {
@@ -1777,7 +1858,7 @@ a { color: inherit; }
   border-color: var(--color-border-hover);
 }
 /* Projects page: each project in a group as a compact card, with the group's icon
-   in a violet tile, the tools as small chips, and a lift on hover */
+   in an accent tile, the tools as small chips, and a lift on hover */
 .project-card {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
@@ -1787,28 +1868,31 @@ a { color: inherit; }
   border-radius: 12px;
   background: var(--color-surface);
   transition: transform var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
-  --card-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(139, 92, 246, 0.08);
+  --card-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(var(--accent-rgb), 0.08);
 }
-[data-theme="light"] .project-card { --card-shadow: 0 14px 30px -18px rgba(42, 31, 64, 0.3); }
+:is([data-theme="light"], .light) .project-card { --card-shadow: var(--shadow-soft-hover); }
+:is([data-theme="light"], .light) .featured-card,
+:is([data-theme="light"], .light) .project-card { box-shadow: var(--shadow-soft); }
+:is([data-theme="light"], .light) .project-card:hover { border-color: rgba(var(--accent-rgb), 0.3); }
 .project-card + .project-card { margin-top: var(--s3); }
 .project-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(139, 92, 246, 0.45);
+  border-color: rgba(var(--accent-rgb), 0.45);
 }
-[data-theme="light"] .project-card:hover { border-color: rgba(109, 40, 217, 0.35); }
+
 .project-card-icon {
   display: grid;
   place-items: center;
   width: 40px;
   height: 40px;
-  border: 1px solid rgba(139, 92, 246, 0.35);
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
   border-radius: 10px;
-  background: linear-gradient(145deg, rgba(139, 92, 246, 0.22), rgba(139, 92, 246, 0.08));
-  color: #c4b5fd;
+  background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.22), rgba(var(--accent-rgb), 0.08));
+  color: var(--color-accent);
   transition: transform var(--dur) var(--ease-out);
 }
 .project-card-icon svg { width: 20px; height: 20px; }
-[data-theme="light"] .project-card-icon { border-color: rgba(109, 40, 217, 0.25); background: linear-gradient(145deg, rgba(139, 92, 246, 0.16), rgba(139, 92, 246, 0.05)); color: #5b21b6; }
+:is([data-theme="light"], .light) .project-card-icon { border-color: rgba(var(--accent-rgb), 0.25); background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.16), rgba(var(--accent-rgb), 0.05)); color: var(--color-accent); }
 .project-card:hover .project-card-icon { transform: scale(1.06); }
 .project-card-body h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
 .project-card-body h3 a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; transition: text-decoration-color var(--transition), color var(--transition); }
@@ -1897,6 +1981,10 @@ a { color: inherit; }
   pointer-events: none;
   transition: opacity 0.25s ease;
 }
+/* softened by --nav-line-opacity so it never outweighs the nav links; full
+   strength while a device is hovered for its label */
+.net-progress { opacity: var(--nav-line-opacity); }
+.net-progress:hover { opacity: 1; }
 .navbar:has(.nav-menu.open) .net-progress { opacity: 0; }
 .net-track { position: relative; height: 100%; margin: 0 12px; }
 /* One length of wire per hop: grey until the packet passes, then filled with the
@@ -1919,7 +2007,7 @@ a { color: inherit; }
   position: absolute;
   inset: 0;
 }
-.net-cable::before { background: color-mix(in srgb, var(--color-text) 22%, transparent); }
+.net-cable::before { background: color-mix(in srgb, var(--color-subtle) 45%, transparent); }
 .net-cable::after {
   background:
     linear-gradient(90deg, transparent 0 40px, rgba(255, 255, 255, 0.8) 52px, transparent 64px) 0 0 / 64px 100%,
@@ -1947,10 +2035,10 @@ a { color: inherit; }
   width: 24px;
   height: 24px;
   margin: -12px 0 0 -12px;
-  border: 1.5px solid color-mix(in srgb, var(--color-text) 20%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--color-subtle) 45%, transparent);
   border-radius: 50%;
   background: var(--color-bg);
-  color: var(--color-text-muted);
+  color: var(--color-subtle);
   pointer-events: auto;
   transition: color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
@@ -2021,7 +2109,7 @@ a { color: inherit; }
   .net-node svg { width: 11px; height: 11px; }
 }
 
-/* Nav links: a soft violet pill fades in behind the hovered link; the current
+/* Nav links: a soft accent pill fades in behind the hovered link; the current
    page keeps a quieter one */
 .nav-menu .nav-link {
   position: relative;
@@ -2110,17 +2198,17 @@ a { color: inherit; }
   position: absolute;
   inset: 12% 10%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.2), rgba(139, 92, 246, 0.07) 55%, transparent 75%);
+  background: radial-gradient(closest-side, rgba(var(--accent-rgb), 0.2), rgba(var(--accent-rgb), 0.07) 55%, transparent 75%);
   filter: blur(20px);
   pointer-events: none;
   transition: opacity 0.4s ease, transform 0.6s ease;
 }
-/* hover: the violet halo behind the shield grows and brightens */
-.intro-3d.is-hover::before { transform: scale(1.12); background: radial-gradient(closest-side, rgba(139, 92, 246, 0.34), rgba(139, 92, 246, 0.12) 55%, transparent 75%); }
-[data-theme="light"] .intro-3d::before {
-  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.16), rgba(139, 92, 246, 0.05) 55%, transparent 75%);
+/* hover: the accent halo behind the shield grows and brightens */
+.intro-3d.is-hover::before { transform: scale(1.12); background: radial-gradient(closest-side, rgba(var(--accent-rgb), 0.34), rgba(var(--accent-rgb), 0.12) 55%, transparent 75%); }
+:is([data-theme="light"], .light) .intro-3d::before {
+  background: radial-gradient(closest-side, rgba(var(--accent-rgb), 0.16), rgba(var(--accent-rgb), 0.05) 55%, transparent 75%);
 }
-[data-theme="light"] .intro-3d.is-hover::before { background: radial-gradient(closest-side, rgba(139, 92, 246, 0.26), rgba(139, 92, 246, 0.09) 55%, transparent 75%); }
+:is([data-theme="light"], .light) .intro-3d.is-hover::before { background: radial-gradient(closest-side, rgba(var(--accent-rgb), 0.26), rgba(var(--accent-rgb), 0.09) 55%, transparent 75%); }
 /* soft shadow under the model */
 .intro-3d::after {
   content: "";
@@ -2130,11 +2218,11 @@ a { color: inherit; }
   bottom: 13%;
   height: 22px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(8, 6, 13, 0.9), transparent);
+  background: radial-gradient(closest-side, rgba(2, 6, 23, 0.9), transparent);
   filter: blur(6px);
   pointer-events: none;
 }
-[data-theme="light"] .intro-3d::after { background: radial-gradient(closest-side, rgba(42, 31, 64, 0.22), transparent); }
+:is([data-theme="light"], .light) .intro-3d::after { background: radial-gradient(closest-side, rgba(15, 23, 42, 0.22), transparent); }
 .intro-3d canvas {
   position: relative;
   display: block;
@@ -2185,15 +2273,27 @@ body > canvas.binary-field {
   width: 100%;
   height: calc(100% + 22px); /* one spare row (binary-field.js sets the exact height) */
   will-change: transform;
-  opacity: 1;
+  opacity: var(--grid-opacity); /* binary-field.js draws at full alpha; this sets the peak */
   pointer-events: none;
   /* full strength at the sides, almost gone behind the reading column so long text
      stays easy to read; a soft ramp between the two */
   -webkit-mask-image: linear-gradient(to right, #000, #000 calc(50% - 640px), rgba(0, 0, 0, 0.1) calc(50% - 420px), rgba(0, 0, 0, 0.1) calc(50% + 420px), #000 calc(50% + 640px), #000);
   mask-image: linear-gradient(to right, #000, #000 calc(50% - 640px), rgba(0, 0, 0, 0.1) calc(50% - 420px), rgba(0, 0, 0, 0.1) calc(50% + 420px), #000 calc(50% + 640px), #000);
 }
+/* light mode: the off-white stays clean, the texture is only a trace at the edges */
+/* light: feathered at the screen edges as well as behind the reading column */
+:is([data-theme="light"], .light) body > canvas.binary-field {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 8%, #000 calc(50% - 640px), rgba(0, 0, 0, 0.05) calc(50% - 420px), rgba(0, 0, 0, 0.05) calc(50% + 420px), #000 calc(50% + 640px), #000 92%, transparent),
+    linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 8%, #000 calc(50% - 640px), rgba(0, 0, 0, 0.05) calc(50% - 420px), rgba(0, 0, 0, 0.05) calc(50% + 420px), #000 calc(50% + 640px), #000 92%, transparent),
+    linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+  mask-composite: intersect;
+}
 @media (max-width: 760px) {
-  body > canvas.binary-field { -webkit-mask-image: none; mask-image: none; opacity: 0.22; }
+  body > canvas.binary-field { -webkit-mask-image: none; mask-image: none; opacity: calc(var(--grid-opacity) * 0.6); }
 }
 @media print {
   body > canvas.binary-field { display: none; }
@@ -2214,7 +2314,7 @@ body > canvas.binary-field {
     --color-text: #111;
     --color-text-secondary: #333;
     --color-text-muted: #555;
-    --color-accent: #6d28d9;
+    --color-accent: #0f766e;
     --term-green: #15803d;
     background: none;
     box-shadow: none;
@@ -2223,42 +2323,73 @@ body > canvas.binary-field {
   html .term .intro-name,
   html .term-cmd { color: #111; }
   html .intro-name .ital,
-  html .term .intro-name .ital { background: none; color: #6d28d9; -webkit-text-fill-color: currentColor; }
+  html .term .intro-name .ital { background: none; color: #0f766e; -webkit-text-fill-color: currentColor; }
   html .cv-btn-solid { background: none; color: #111; border-color: #111; }
 }
 
 /* ---------- Intro: the text lives in a terminal window (typed out by assets/js/terminal.js) ---------- */
 .intro-text { flex: 1 1 auto; min-width: 0; }
 .term {
-  /* always a dark console, in both themes: re-scope the palette inside it */
-  --color-text: #ececec;
-  --color-text-secondary: #b4b4bb;
-  --color-text-muted: #9a9aa3;
-  --color-bg: #0d0d12;
-  --color-border: #2e2a3d;
-  --color-accent: #c4b5fd;
-  --term-green: #4ade80;
-  --term-glow: rgba(139, 92, 246, 0.45);
+  /* the console re-reads the theme tokens on itself (so .terminal-always-dark can
+     swap them): a navy console in dark mode, a soft card in light mode */
+  --color-text: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-secondary);
+  --color-bg: var(--surface);
+  --color-border: var(--border);
+  --color-accent: var(--accent);       /* role line */
+  --term-green: var(--accent);         /* user, status, caret */
+  --term-path: var(--accent-secondary);
+  --term-ink: var(--text-primary);     /* typed commands and the name */
+  --term-panel: var(--surface);
+  --term-bar: var(--surface-elevated);
+  --term-dot: var(--border-hover);
+  --term-scan: rgba(255, 255, 255, 0.02);
+  --term-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+  --term-glow: rgba(var(--accent-rgb), 0.35);
   position: relative;
   max-width: 44rem;
-  border: 1px solid #2e2a3d;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   background:
-    radial-gradient(120% 80% at 0% 0%, rgba(139, 92, 246, 0.09), transparent 60%),
-    rgba(12, 11, 17, 0.96);
+    radial-gradient(120% 80% at 0% 0%, rgba(var(--accent-rgb), 0.06), transparent 60%),
+    var(--term-panel);
   color: var(--color-text);
-  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  box-shadow: var(--term-shadow);
   overflow: hidden;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease, background-color 0.3s ease;
 }
-[data-theme="light"] .term { box-shadow: 0 24px 48px -22px rgba(42, 31, 64, 0.45); border-color: #1f1b2b; }
+:is([data-theme="light"], .light) .term {
+  --term-scan: transparent;
+  --term-shadow: var(--shadow-soft);
+  --term-glow: rgba(var(--accent-rgb), 0.12);
+}
+/* Optional: <div class="term terminal-always-dark"> keeps the console on the dark
+   tokens in light mode too (all of its text pairs pass AA on #111827) */
+:is([data-theme="light"], .light) .term.terminal-always-dark {
+  --surface: #111827;
+  --surface-elevated: #161f30;
+  --border: #1f2937;
+  --border-hover: #374151;
+  --text-primary: #e5e7eb;
+  --text-secondary: #9ca3af;
+  --accent: #10b981;
+  --accent-hover: #059669;
+  --accent-secondary: #06b6d4;
+  --accent-text: #062118;
+  --accent-rgb: 16, 185, 129;
+  --term-scan: rgba(255, 255, 255, 0.02);
+  --term-shadow: 0 24px 48px -24px rgba(15, 23, 42, 0.4);
+  --term-glow: rgba(16, 185, 129, 0.3);
+  color-scheme: dark;
+}
 /* faint CRT scanlines, a touch stronger on hover */
 .term::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(to bottom, var(--term-scan) 0 1px, transparent 1px 3px);
   opacity: 0.6;
   transition: opacity 0.45s ease;
 }
@@ -2271,16 +2402,17 @@ body > canvas.binary-field {
   top: -30%;
   height: 30%;
   pointer-events: none;
-  background: linear-gradient(to bottom, transparent, rgba(196, 181, 253, 0.07), transparent);
+  background: linear-gradient(to bottom, transparent, rgba(var(--accent-rgb), 0.07), transparent);
   opacity: 0;
   z-index: 1;
 }
 .term:hover {
   transform: translateY(-4px);
-  border-color: rgba(139, 92, 246, 0.6);
-  box-shadow: 0 30px 60px -26px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(139, 92, 246, 0.25), 0 0 42px -6px var(--term-glow);
+  border-color: rgba(var(--accent-rgb), 0.5);
+  box-shadow: var(--term-shadow), 0 0 0 1px rgba(var(--accent-rgb), 0.15), 0 0 42px -10px var(--term-glow);
 }
 .term:hover::after { opacity: 1; }
+:is([data-theme="light"], .light) .term:hover { border-color: rgba(var(--accent-rgb), 0.3); box-shadow: var(--shadow-soft-hover); }
 @media (prefers-reduced-motion: no-preference) {
   .term:hover::before { animation: term-sweep 1.6s ease-out; }
 }
@@ -2295,8 +2427,8 @@ body > canvas.binary-field {
   align-items: center;
   gap: var(--s3);
   padding: 0.65rem 1rem;
-  border-bottom: 1px solid #25222f;
-  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--term-bar);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--color-text-muted);
@@ -2307,7 +2439,7 @@ body > canvas.binary-field {
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #3a3646;
+  background: var(--term-dot);
   transition: background-color 0.3s ease;
 }
 .term:hover .term-dots i:nth-child(1) { background: #ff5f57; }
@@ -2342,8 +2474,8 @@ body > canvas.binary-field {
 .term-line + .term-in { margin-top: 0.85rem; }
 .term-prompt { color: var(--color-text-muted); }
 .term-user { color: var(--term-green); font-weight: 600; }
-.term-path { color: var(--color-accent); }
-.term-cmd { color: #f4f4f5; }
+.term-path { color: var(--term-path); }
+.term-cmd { color: var(--term-ink); }
 
 /* outputs */
 .term .intro-name {
@@ -2352,9 +2484,9 @@ body > canvas.binary-field {
   line-height: 1.1;
   font-weight: 700;
   letter-spacing: -0.035em;
-  color: #f5f5f7;
+  color: var(--term-ink);
 }
-.term .intro-name .ital { background: linear-gradient(120deg, #a78bfa, #c4b5fd); -webkit-background-clip: text; background-clip: text; }
+.term .intro-name .ital { background: linear-gradient(120deg, var(--term-green), var(--term-path)); -webkit-background-clip: text; background-clip: text; }
 .term .cv-role {
   margin-top: 0.15rem;
   font-family: var(--font-mono);
@@ -2381,7 +2513,7 @@ body > canvas.binary-field {
   margin-left: 0.1em;
   vertical-align: -0.15em;
   background: var(--term-green);
-  box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.45);
 }
 .term .intro-name .term-caret { height: 0.85em; vertical-align: -0.05em; }
 @media (prefers-reduced-motion: no-preference) {
@@ -2390,7 +2522,8 @@ body > canvas.binary-field {
 @keyframes term-blink { 50% { opacity: 0; } }
 
 /* links sit under the terminal window, in the page's own style */
-.intro-text > .intro-links { margin-top: var(--s4); }
+.intro-text > .intro-cta { margin-top: var(--s4); }
+.intro-cta > .intro-links { margin-top: 0; }
 
 /* typing states (set by terminal.js; without JS everything shows) */
 .term-line.is-pending { visibility: hidden; }
@@ -2427,7 +2560,7 @@ html.is-loading .page-loader {
   justify-content: center;
   gap: var(--s3);
   background:
-    radial-gradient(60% 50% at 50% 45%, rgba(139, 92, 246, 0.12), transparent 70%),
+    radial-gradient(60% 50% at 50% 45%, rgba(var(--accent-rgb), 0.12), transparent 70%),
     var(--color-bg);
   transition: opacity 0.4s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 0.4s;
   /* if loader.js never runs, the cover still goes away */
@@ -2447,7 +2580,7 @@ html.is-loading .page-loader {
   transform: scale(1.06) translateY(-8px);
   filter: blur(4px);
 }
-[data-theme="light"] .page-loader { background: radial-gradient(60% 50% at 50% 45%, rgba(139, 92, 246, 0.1), transparent 70%), var(--color-bg); }
+:is([data-theme="light"], .light) .page-loader { background: radial-gradient(60% 50% at 50% 45%, rgba(var(--accent-rgb), 0.1), transparent 70%), var(--color-bg); }
 .page-loader.is-leaving { opacity: 0; visibility: hidden; }
 @keyframes loader-failsafe { to { opacity: 0; visibility: hidden; } }
 
@@ -2484,8 +2617,8 @@ html.is-revealing .navbar {
   letter-spacing: 0.04em;
   color: var(--color-text-muted);
 }
-.loader-prompt { color: #4ade80; margin-right: 0.4em; }
-[data-theme="light"] .loader-prompt { color: #15803d; }
+.loader-prompt { color: #34d399; margin-right: 0.4em; }
+:is([data-theme="light"], .light) .loader-prompt { color: #047857; }
 /* the dots span keeps its width, so the line does not shift as they appear */
 .loader-dots { display: inline-block; width: 1.8em; text-align: left; vertical-align: bottom; }
 .loader-dots::after { content: "..."; display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; }
@@ -2496,18 +2629,227 @@ html.is-revealing .navbar {
 
 /* Crosshair mouse pointer (mouse and trackpad only; touch screens have none).
    A scope: two rings, four ticks, a small plus in the centre. Over anything
-   clickable the same scope is drawn in an indigo-violet-pink gradient. One
+   clickable the same scope is drawn in an emerald-to-cyan gradient. One
    colour set per theme, 32px, hotspot in the middle. The
    browser's own crosshair and hand are the fallbacks. */
 @media (pointer: fine) {
   :root {
-    --cursor: url("/assets/cursor/cursor-light.svg?v=3") 16 16, crosshair;
-    --cursor-hit: url("/assets/cursor/cursor-light-hit.svg?v=3") 16 16, pointer;
+    --cursor: url("/assets/cursor/cursor-dark.svg?v=4") 16 16, crosshair;
+    --cursor-hit: url("/assets/cursor/cursor-dark-hit.svg?v=4") 16 16, pointer;
     cursor: var(--cursor);
   }
-  [data-theme="dark"] {
-    --cursor: url("/assets/cursor/cursor-dark.svg?v=3") 16 16, crosshair;
-    --cursor-hit: url("/assets/cursor/cursor-dark-hit.svg?v=3") 16 16, pointer;
+  :is([data-theme="light"], .light) {
+    --cursor: url("/assets/cursor/cursor-light.svg?v=4") 16 16, crosshair;
+    --cursor-hit: url("/assets/cursor/cursor-light-hit.svg?v=4") 16 16, pointer;
   }
   a, button, summary, label[for], select, [role="button"] { cursor: var(--cursor-hit); }
 }
+
+
+/* ==========================================================
+   Home page, recruiter-first order: certification strip,
+   featured work cards, skill columns, timeline, contact line
+   ========================================================== */
+
+/* Certification strip under the hero buttons: small monochrome pills */
+.cert-strip {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: var(--s3) 0 0;
+  padding: 0;
+}
+.cert-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.01em;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--transition), border-color var(--transition);
+}
+.cert-pill .icon { width: 14px; height: 14px; }
+a.cert-pill:hover,
+a.cert-pill:focus-visible { color: var(--color-accent); border-color: rgba(var(--accent-rgb), 0.45); }
+@media (max-width: 560px) {
+  .cert-pill { white-space: normal; }
+}
+
+/* Featured work: one card per area, stacked, each scannable in a few seconds */
+.work-grid { display: grid; gap: var(--s4); }
+.work-card {
+  position: relative;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-card);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: transform var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+.work-card:hover { transform: translateY(-3px); border-color: rgba(var(--accent-rgb), 0.35); box-shadow: var(--shadow-soft-hover); }
+.work-card.has-thumb { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+/* the picture slot: shown whole (contain) on the dark of the lab art, so a
+   screenshot or GIF of any shape fits without cropping */
+.work-thumb { display: grid; place-items: center; min-height: 100%; background: #080b12; border-right: 1px solid var(--color-border); overflow: hidden; }
+.work-thumb img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.6s var(--ease-out); }
+.work-card:hover .work-thumb img { transform: scale(1.03); }
+.work-main { padding: var(--s4); min-width: 0; }
+.work-area {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.work-card h3 { font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+.work-card h3 a,
+.work-tools h4 a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; transition: text-decoration-color var(--transition); }
+.work-card h3 a:hover,
+.work-tools h4 a:hover { text-decoration-color: var(--color-accent); }
+.work-summary { margin-top: var(--s2); font-size: var(--text-small); line-height: 1.55; color: var(--color-text-secondary); }
+.work-links { display: flex; gap: var(--s3); margin-top: var(--s3); font-size: var(--text-small); }
+.work-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+.work-links a::after { content: "\2192"; transition: transform var(--dur) var(--ease-out); }
+.work-links a:hover { color: var(--color-accent-hover); text-decoration-color: currentColor; }
+.work-links a:hover::after { transform: translateX(2px); }
+/* the tooling card: three tools side by side, each with its own links */
+.work-tools {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s3);
+  margin: var(--s3) 0 var(--s1);
+  padding: 0;
+}
+.work-tools li {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s3);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-bg) 55%, transparent);
+}
+.work-tools h4 { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 600; }
+.work-tools li > p:not(.work-links) { flex: 1; margin-top: 0.35rem; font-size: 0.875rem; line-height: 1.5; color: var(--color-text-secondary); }
+.work-tools .work-links { margin-top: var(--s2); font-size: 0.85rem; }
+@media (max-width: 760px) {
+  .work-card.has-thumb { grid-template-columns: minmax(0, 1fr); }
+  .work-thumb { border-right: 0; border-bottom: 1px solid var(--color-border); aspect-ratio: 16 / 9; }
+  .work-tools { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-card, .work-thumb img { transition: none; }
+  .work-card:hover, .work-card:hover .work-thumb img { transform: none; }
+}
+
+/* Skills: three structured columns, not a tag cloud */
+.skill-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+.skill-col {
+  padding: var(--s4) var(--s3) var(--s3);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-card);
+  box-shadow: var(--shadow-soft);
+}
+.skill-col h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.skill-col-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  border-radius: 8px;
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--color-accent);
+}
+.skill-col-icon svg { width: 16px; height: 16px; }
+.skill-col ul { list-style: none; margin: var(--s3) 0 0; padding: 0; }
+.skill-col li {
+  padding: 0.42rem 0;
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+.skill-col li::before { content: "\203A"; margin-right: 0.55rem; color: var(--color-accent); }
+/* side by side, the titles share one height so the three lists start level */
+@media (min-width: 901px) {
+  .skill-col h3 { min-height: 3.9em; }
+}
+@media (max-width: 900px) {
+  .skill-cols { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Experience & education: a compact vertical timeline */
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 5px;
+  width: 1px;
+  background: var(--color-border);
+}
+.timeline-item { position: relative; padding-left: 2rem; }
+.timeline-item + .timeline-item { margin-top: var(--s4); }
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+.timeline-item.is-edu::before { border-color: var(--color-subtle); }
+.timeline-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem var(--s3); }
+.timeline-head h3 { font-size: 1.05rem; font-weight: 600; }
+.timeline-head h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-border-hover); text-underline-offset: 0.2em; }
+.timeline-head h3 a:hover { text-decoration-color: var(--color-accent); }
+.timeline .cv-org { margin-top: 0.15rem; }
+.timeline-points { margin: var(--s2) 0 0; padding-left: 1.1rem; font-size: var(--text-small); line-height: 1.55; color: var(--color-text-secondary); }
+.timeline-points li + li { margin-top: 0.3rem; }
+.timeline-points li::marker { color: var(--color-accent); }
+
+/* Contact: one line */
+.contact-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s4); font-size: var(--text-body); }
+.contact-line-lead { color: var(--color-text); font-weight: 500; }
+.contact-line a {
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+.contact-line a:hover { color: var(--color-accent-hover); text-decoration-color: currentColor; }

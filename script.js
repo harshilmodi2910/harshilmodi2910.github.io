@@ -2,18 +2,57 @@
 (function () {
     var root = document.documentElement;
 
+    // Theme: dark is the default and has no attribute; light is data-theme="light"
+    // on <html> (a .light class is honoured too). The same rule runs before first
+    // paint in _layouts/default.html, so reloads never flash the wrong theme.
     var toggle = document.getElementById('theme-toggle');
-    function label() {
-        var light = root.getAttribute('data-theme') === 'light';
-        toggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    function isLight() {
+        return root.getAttribute('data-theme') === 'light' || root.classList.contains('light');
     }
+    function setTheme(light) {
+        if (light) root.setAttribute('data-theme', 'light');
+        else { root.removeAttribute('data-theme'); root.classList.remove('light'); }
+        if (toggle) label();
+    }
+    function storedLight() {
+        try { return localStorage.getItem('portfolio-theme') === 'light'; } catch (e) { return isLight(); }
+    }
+    function label() {
+        toggle.setAttribute('aria-label', isLight() ? 'Switch to dark theme' : 'Switch to light theme');
+    }
+    // another tab changed the theme, or the page came back from the back/forward
+    // cache: follow the stored choice
+    window.addEventListener('storage', function (e) {
+        if (e.key === 'portfolio-theme') setTheme(e.newValue === 'light');
+    });
+    window.addEventListener('pageshow', function (e) {
+        if (e.persisted && storedLight() !== isLight()) setTheme(storedLight());
+    });
     if (toggle) {
         label();
         toggle.addEventListener('click', function () {
-            var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-            root.setAttribute('data-theme', next);
-            try { localStorage.setItem('portfolio-theme', next); } catch (e) {}
-            label();
+            // decided when the switch happens, not on click, so quick repeated clicks
+            // still alternate while a cross-fade is pending
+            function apply() {
+                var next = !isLight();
+                setTheme(next);
+                try { localStorage.setItem('portfolio-theme', next ? 'light' : 'dark'); } catch (e) {}
+            }
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduce) { apply(); return; }
+            if (document.startViewTransition) {
+                // the whole page cross-fades as one picture, so gradients, glows and
+                // the binary canvas blend too (see html.theme-vt in style.css)
+                root.classList.add('theme-vt');
+                var vt = document.startViewTransition(apply);
+                vt.finished.finally(function () { root.classList.remove('theme-vt'); });
+            } else {
+                // older browsers: plain colours fade (see .theme-switching)
+                root.classList.add('theme-switching');
+                clearTimeout(toggle._fade);
+                toggle._fade = setTimeout(function () { root.classList.remove('theme-switching'); }, 360);
+                apply();
+            }
         });
     }
 
