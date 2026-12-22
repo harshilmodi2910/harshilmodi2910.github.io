@@ -2,9 +2,10 @@
 (function () {
     var root = document.documentElement;
 
-    // Theme: dark is the default and has no attribute; light is data-theme="light" on
-    // <html> (a .light class is honoured too). The visitor's choice is remembered, and
-    // set before first paint in _layouts/default.html, so reloads never flash.
+    // Theme: dark has no attribute; light is data-theme="light" on <html> (a .light
+    // class is honoured too). A visitor's own choice wins; until they make one the site
+    // follows their system. The same rule runs before first paint in
+    // _layouts/default.html, so reloads never flash the wrong theme.
     var toggle = document.getElementById('theme-toggle');
     function isLight() {
         return root.getAttribute('data-theme') === 'light' || root.classList.contains('light');
@@ -13,27 +14,33 @@
         if (light) root.setAttribute('data-theme', 'light');
         else { root.removeAttribute('data-theme'); root.classList.remove('light'); }
         if (toggle) label();
-        barColour();
     }
-    // the phone browser's own bar takes the page colour
-    function barColour() {
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+    var system = window.matchMedia('(prefers-color-scheme: light)');
+    function stored() {
+        try { return localStorage.getItem('portfolio-theme'); } catch (e) { return null; }
     }
-    barColour();
     function wantLight() {
-        try { return localStorage.getItem('portfolio-theme') === 'light'; } catch (e) { return isLight(); }
+        var t = stored();
+        return t ? t === 'light' : system.matches;
     }
     function label() {
         toggle.setAttribute('aria-label', isLight() ? 'Switch to dark theme' : 'Switch to light theme');
     }
     // another tab changed the theme, or the page came back from the back/forward
-    // cache: follow the stored choice
+    // cache: follow the stored choice (or the system)
     window.addEventListener('storage', function (e) {
         if (e.key === 'portfolio-theme') setTheme(wantLight());
     });
     window.addEventListener('pageshow', function (e) {
         if (e.persisted && wantLight() !== isLight()) setTheme(wantLight());
+    });
+    // the system switches (say, at sunset) while the page is open: fade along with it,
+    // unless the visitor has picked a theme here
+    if (system.addEventListener) system.addEventListener('change', function () {
+        if (stored() || wantLight() === isLight()) return;
+        root.classList.add('theme-switching');
+        setTheme(wantLight());
+        setTimeout(function () { root.classList.remove('theme-switching'); }, 360);
     });
     if (toggle) {
         label();
@@ -103,7 +110,7 @@
     // Network scroll progress: --scroll (0 at the top, 1 at the bottom) drives the wire
     // and its packet; each device lights up once the packet reaches it, and the last
     // one reached is marked current.
-    var bar = document.querySelector('.net-progress, .scroll-line');
+    var bar = document.querySelector('.net-progress');
     if (bar) {
         var nodes = bar.querySelectorAll('.net-node');
         var cables = bar.querySelectorAll('.net-cable');
@@ -136,19 +143,6 @@
     if (sections.length) {
         // the layout marks the first one before the page is drawn
         var current = document.querySelector('.cv-block.is-current'), pending = false;
-        // home sidebar: the link of the section being read is marked too
-        var strip = document.querySelector('.side-nav ul');
-        var mark = function () {
-            if (!strip) return;
-            strip.querySelectorAll('a').forEach(function (a) {
-                var on = !!current && a.getAttribute('href') === '#' + current.id;
-                if (!on) { a.removeAttribute('aria-current'); return; }
-                a.setAttribute('aria-current', 'true');
-                // narrow phones: keep it in view in the sideways-scrolling strip
-                if (strip.scrollWidth > strip.clientWidth) strip.scrollLeft = a.offsetLeft - strip.offsetLeft - 16;
-            });
-        };
-        mark();
         var pick = function () {
             pending = false;
             var line = window.innerHeight * 0.4, found = null;
@@ -165,7 +159,6 @@
                 if (current) current.classList.remove('is-current');
                 if (found) found.classList.add('is-current');
                 current = found;
-                mark();
             }
         };
         var queue = function () { if (!pending) { pending = true; requestAnimationFrame(pick); } };
