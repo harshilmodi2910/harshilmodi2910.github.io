@@ -1,0 +1,37 @@
+# Featured work on the home page (01 / Featured Projects), rendered in index.md.
+# One card per area. Keep each summary to one line: the problem and what came of it.
+# thumb: the card's picture slot. Drop a Wazuh dashboard screenshot or a short GIF
+#   into /public/projects/soc-home-lab/ and point thumb at it (any ratio near 16:10).
+
+- area: "SOC Lab"
+  title: "Wazuh SOC Home Lab"
+  summary: "Attacked a Windows 11 endpoint with Atomic Red Team and Kali, then wrote up what Wazuh caught, what it missed, and why, across five scenarios."
+  tags: ["Wazuh", "Sysmon", "Atomic Red Team", "MITRE ATT&CK", "Kali", "VirtualBox"]
+  thumb: "/public/projects/soc-home-lab/cover.svg"
+  thumb_alt: "The lab: an Atomic Red Team test running against the Windows 11 endpoint"
+  repo: "https://github.com/harshilmodi2910/wazuh-soc-home-lab"
+  writeup: "/projects/soc-home-lab/"
+
+- area: "GRC / Compliance"
+  title: "Compliance Checklist Automation"
+  summary: "Audits a Linux host against 12 checks based on the CIS Ubuntu 22.04 LTS benchmark, with fix guidance and JSON reports, backed by 37 pytest tests in CI."
+  tags: ["Python", "CIS Benchmarks", "pytest", "GitHub Actions"]
+  repo: "https://github.com/harshilmodi2910/Compliance-Checklist-Automation"
+  writeup: "/projects/compliance-checklist-automation/"
+
+- area: "Security Tooling"
+  title: "Detection and recon tools"
+  tags: ["Python", "Log Analysis", "SPF / DKIM / DMARC", "Sockets", "pytest"]
+  tools:
+    - name: "LogSentry"
+      summary: "Flags SSH brute force, logins after repeated failures, web scanning, and off-hours logins from auth and web server logs."
+      repo: "https://github.com/harshilmodi2910/logsentry"
+      writeup: "/projects/logsentry/"
+    - name: "Phishing Analyzer"
+      summary: "Scores raw .eml files 0–100 for phishing risk from SPF/DKIM/DMARC results, links, and display-name spoofing."
+      repo: "https://github.com/harshilmodi2910/Phishing-Analyzer"
+      writeup: "/projects/phishing-analyzer/"
+    - name: "ReconPy"
+      summary: "Concurrent TCP scanning with banner-based service detection, so SSH on port 8080 is still reported as SSH."
+      repo: "https://github.com/harshilmodi2910/reconpy"
+      writeup: "/projects/reconpy/"
