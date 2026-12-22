@@ -2,10 +2,9 @@
 (function () {
     var root = document.documentElement;
 
-    // Theme: dark has no attribute; light is data-theme="light" on <html> (a .light
-    // class is honoured too). A visitor's own choice wins; until they make one the site
-    // follows their system. The same rule runs before first paint in
-    // _layouts/default.html, so reloads never flash the wrong theme.
+    // Theme: dark is the default and has no attribute; light is data-theme="light" on
+    // <html> (a .light class is honoured too). The visitor's choice is remembered, and
+    // set before first paint in _layouts/default.html, so reloads never flash.
     var toggle = document.getElementById('theme-toggle');
     function isLight() {
         return root.getAttribute('data-theme') === 'light' || root.classList.contains('light');
@@ -14,33 +13,27 @@
         if (light) root.setAttribute('data-theme', 'light');
         else { root.removeAttribute('data-theme'); root.classList.remove('light'); }
         if (toggle) label();
+        barColour();
     }
-    var system = window.matchMedia('(prefers-color-scheme: light)');
-    function stored() {
-        try { return localStorage.getItem('portfolio-theme'); } catch (e) { return null; }
+    // the phone browser's own bar takes the page colour
+    function barColour() {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
     }
+    barColour();
     function wantLight() {
-        var t = stored();
-        return t ? t === 'light' : system.matches;
+        try { return localStorage.getItem('portfolio-theme') === 'light'; } catch (e) { return isLight(); }
     }
     function label() {
         toggle.setAttribute('aria-label', isLight() ? 'Switch to dark theme' : 'Switch to light theme');
     }
     // another tab changed the theme, or the page came back from the back/forward
-    // cache: follow the stored choice (or the system)
+    // cache: follow the stored choice
     window.addEventListener('storage', function (e) {
         if (e.key === 'portfolio-theme') setTheme(wantLight());
     });
     window.addEventListener('pageshow', function (e) {
         if (e.persisted && wantLight() !== isLight()) setTheme(wantLight());
-    });
-    // the system switches (say, at sunset) while the page is open: fade along with it,
-    // unless the visitor has picked a theme here
-    if (system.addEventListener) system.addEventListener('change', function () {
-        if (stored() || wantLight() === isLight()) return;
-        root.classList.add('theme-switching');
-        setTheme(wantLight());
-        setTimeout(function () { root.classList.remove('theme-switching'); }, 360);
     });
     if (toggle) {
         label();

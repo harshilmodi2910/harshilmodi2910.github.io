@@ -36,15 +36,13 @@
     <!-- Canonical URL -->
     <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
 
-    <!-- Theme before first paint, so there is no flash of the wrong theme. A visitor's
-         own choice is remembered; until they make one, the site follows their system.
-         Dark has no attribute; light is data-theme="light" on <html> (script.js keeps
-         it in step). -->
+    <!-- Theme before first paint, so there is no flash of the wrong theme. Dark is the
+         default (no attribute); a visitor who picks light gets data-theme="light" on
+         <html> and is remembered (script.js keeps it in step). -->
     <script>
         (function () {
             var root = document.documentElement, t = null;
             try { t = localStorage.getItem('portfolio-theme'); } catch (e) {}
-            if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
             if (t === 'light') root.setAttribute('data-theme', 'light');
             else root.removeAttribute('data-theme');
         })();
@@ -103,15 +101,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=149">
+    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=152">
 
     <!-- Favicon -->
     <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=3" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32.png' | relative_url }}?v=3" />
     <link rel="icon" type="image/png" sizes="192x192" href="{{ '/favicon-192.png' | relative_url }}?v=3" />
     <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}?v=3" />
-    <meta name="theme-color" content="#0b0f19" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#dde3ea" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b0f19">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -247,7 +244,7 @@
         </div>
     </footer>
 
-    <script src="{{ '/script.js' | relative_url }}?v=29" defer></script>
+    <script src="{{ '/script.js' | relative_url }}?v=33" defer></script>
     <!-- the 0/1 grid behind every page; a page can opt out with `binary: false` -->
     {% unless page.binary == false %}<script src="{{ '/assets/js/binary-field.js' | relative_url }}?v=9" defer></script>{% endunless %}
     {% if page.scripts %}{{ page.scripts }}{% endif %}
