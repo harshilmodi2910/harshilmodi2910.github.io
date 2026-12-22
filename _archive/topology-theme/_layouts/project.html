@@ -1,0 +1,32 @@
+---
+layout: default
+---
+
+<article class="cv">
+    <header class="project-head">
+        <a class="project-back link-muted" href="{{ '/projects/' | relative_url }}">All projects</a>
+        <h1 class="project-title">{{ page.title }}</h1>
+        {% if page.description %}<p class="project-summary">{{ page.description }}</p>{% endif %}
+
+        <dl class="project-meta">
+            {% if page.technologies %}
+            <div><dt>{{ page.tech_label | default: 'Built with' }}</dt><dd>{{ page.technologies | join: ', ' }}</dd></div>
+            {% endif %}
+            {% if page.categories %}
+            <div><dt>Area</dt><dd>{{ page.categories | join: ', ' }}</dd></div>
+            {% endif %}
+            {% if page.course %}<div><dt>Course</dt><dd>{{ page.course }}</dd></div>{% endif %}
+            {% assign live_url = page.demo_url | default: page.deployment_url %}
+            {% if page.github_url or live_url %}
+            <div><dt>Links</dt><dd class="cv-links project-links">
+                {% if page.github_url %}<a class="link" href="{{ page.github_url }}" target="_blank" rel="noopener noreferrer">Source on GitHub</a>{% endif %}
+                {% if live_url %}<a class="link" href="{{ live_url }}" target="_blank" rel="noopener noreferrer">Live project</a>{% endif %}
+            </dd></div>
+            {% endif %}
+        </dl>
+    </header>
+
+    <div class="project-body prose">
+        {{ content }}
+    </div>
+</article>

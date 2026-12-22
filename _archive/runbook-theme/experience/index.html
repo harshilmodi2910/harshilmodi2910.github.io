@@ -1,0 +1,38 @@
+---
+layout: default
+title: "Experience"
+description: "Harshil Modi's experience as a network analyst, Python developer, and IT support intern, with education at Nova Southeastern University and Gujarat Technological University."
+---
+
+{% comment %}
+  The full experience page: every bullet and tools row from _data/experience.yml (the home page
+  shows the first 3 bullets of each role from the same file), and education (shared with the home page, _includes/education.html).
+{% endcomment %}
+<div class="cv">
+    <header class="cv-head">
+        <div>
+            <h1 class="cv-name">Experience</h1>
+            <p class="cv-role">Network operations, secure backend development, and IT support</p>
+        </div>
+        <div class="cv-actions">
+            <a href="{{ '/Harshil_Modi_Resume.pdf' | relative_url }}" class="cv-btn cv-btn-solid" target="_blank" rel="noopener">View Resume</a>
+        </div>
+    </header>
+
+    <section class="cv-block" id="work" aria-labelledby="h-work">
+        <h2 id="h-work">Work</h2>
+        <div class="cv-body timeline">
+            {% include work-history.html tools=true %}
+        </div>
+    </section>
+
+    <section class="cv-block" id="education" aria-labelledby="h-education">
+        <h2 id="h-education">Education</h2>
+        <div class="cv-body">
+            {% include education.html %}
+            <p class="cv-aside">
+                Certifications and the full toolbox are on the <a href="{{ '/skills/' | relative_url }}">skills page</a>.
+            </p>
+        </div>
+    </section>
+</div>
