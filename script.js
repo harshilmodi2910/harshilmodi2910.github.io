@@ -2,9 +2,9 @@
 (function () {
     var root = document.documentElement;
 
-    // Theme: dark is the default and has no attribute; light is data-theme="light"
-    // on <html> (a .light class is honoured too). The same rule runs before first
-    // paint in _layouts/default.html, so reloads never flash the wrong theme.
+    // Theme: dark is the default and has no attribute; light is data-theme="light" on
+    // <html> (a .light class is honoured too). The visitor's choice is remembered, and
+    // set before first paint in _layouts/default.html, so reloads never flash.
     var toggle = document.getElementById('theme-toggle');
     function isLight() {
         return root.getAttribute('data-theme') === 'light' || root.classList.contains('light');
@@ -13,8 +13,15 @@
         if (light) root.setAttribute('data-theme', 'light');
         else { root.removeAttribute('data-theme'); root.classList.remove('light'); }
         if (toggle) label();
+        barColour();
     }
-    function storedLight() {
+    // the phone browser's own bar takes the page colour
+    function barColour() {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+    }
+    barColour();
+    function wantLight() {
         try { return localStorage.getItem('portfolio-theme') === 'light'; } catch (e) { return isLight(); }
     }
     function label() {
@@ -23,10 +30,10 @@
     // another tab changed the theme, or the page came back from the back/forward
     // cache: follow the stored choice
     window.addEventListener('storage', function (e) {
-        if (e.key === 'portfolio-theme') setTheme(e.newValue === 'light');
+        if (e.key === 'portfolio-theme') setTheme(wantLight());
     });
     window.addEventListener('pageshow', function (e) {
-        if (e.persisted && storedLight() !== isLight()) setTheme(storedLight());
+        if (e.persisted && wantLight() !== isLight()) setTheme(wantLight());
     });
     if (toggle) {
         label();
@@ -41,8 +48,8 @@
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (reduce) { apply(); return; }
             if (document.startViewTransition) {
-                // the whole page cross-fades as one picture, so gradients, glows and
-                // the binary canvas blend too (see html.theme-vt in style.css)
+                // the whole page cross-fades as one picture, so every
+                // colour changes together (see html.theme-vt in style.css)
                 root.classList.add('theme-vt');
                 var vt = document.startViewTransition(apply);
                 vt.finished.finally(function () { root.classList.remove('theme-vt'); });
@@ -96,7 +103,7 @@
     // Network scroll progress: --scroll (0 at the top, 1 at the bottom) drives the wire
     // and its packet; each device lights up once the packet reaches it, and the last
     // one reached is marked current.
-    var bar = document.querySelector('.net-progress');
+    var bar = document.querySelector('.net-progress, .scroll-line');
     if (bar) {
         var nodes = bar.querySelectorAll('.net-node');
         var cables = bar.querySelectorAll('.net-cable');
@@ -129,6 +136,19 @@
     if (sections.length) {
         // the layout marks the first one before the page is drawn
         var current = document.querySelector('.cv-block.is-current'), pending = false;
+        // home sidebar: the link of the section being read is marked too
+        var strip = document.querySelector('.side-nav ul');
+        var mark = function () {
+            if (!strip) return;
+            strip.querySelectorAll('a').forEach(function (a) {
+                var on = !!current && a.getAttribute('href') === '#' + current.id;
+                if (!on) { a.removeAttribute('aria-current'); return; }
+                a.setAttribute('aria-current', 'true');
+                // narrow phones: keep it in view in the sideways-scrolling strip
+                if (strip.scrollWidth > strip.clientWidth) strip.scrollLeft = a.offsetLeft - strip.offsetLeft - 16;
+            });
+        };
+        mark();
         var pick = function () {
             pending = false;
             var line = window.innerHeight * 0.4, found = null;
@@ -145,68 +165,13 @@
                 if (current) current.classList.remove('is-current');
                 if (found) found.classList.add('is-current');
                 current = found;
+                mark();
             }
         };
         var queue = function () { if (!pending) { pending = true; requestAnimationFrame(pick); } };
         window.addEventListener('scroll', queue, { passive: true });
         window.addEventListener('resize', queue);
         pick();
-    }
-
-    // Role line: one letter at a time flips to 0, 1 or #, picked at random from
-    // C, b (Cyber), s, r, y (security) and n, y (Analyst). Each flip shows for a
-    // moment, then the letter comes back as the next one flips. A run is 4 flips,
-    // then the plain text comes back and the timer stops: once after the intro
-    // terminal has typed the line, and again on hover or focus of the role line
-    // (never two runs at once). The real letter
-    // always stays in the HTML: the glyph is drawn over it by CSS on screen only
-    // (.bit::after), so print, copy and screen readers get "Cybersecurity
-    // Analyst". Off for reduced motion; the line is plain text without JS.
-    var role = document.querySelector('.role-glitch');
-    if (role && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var text = role.textContent;            // "Cybersecurity Analyst"
-        var spots = [0, 2, 5, 9, 12, 15, 18];   // C b | s r y | n y
-        var glyphs = ['0', '1', '#'];
-        var FLIPS = 4;
-        var last = -1;
-        var left = 0;                           // flips still to show in this run
-        var timer = null;                       // set while a run is going
-        var render = function (at, glyph) {
-            role.textContent = '';
-            role.appendChild(document.createTextNode(text.slice(0, at)));
-            var b = document.createElement('span');
-            b.className = 'bit';
-            b.textContent = text.charAt(at);
-            b.setAttribute('data-glyph', glyph);
-            role.appendChild(b);
-            role.appendChild(document.createTextNode(text.slice(at + 1)));
-        };
-        var flip = function () {
-            // wait until the intro terminal has typed this line out
-            if (role.closest('.is-pending, .is-typing')) { timer = setTimeout(flip, 300); return; }
-            if (left === 0) {
-                // run over: put the plain text back and stop
-                role.textContent = text;
-                timer = null;
-                return;
-            }
-            left--;
-            var at;
-            do { at = spots[Math.floor(Math.random() * spots.length)]; } while (at === last);
-            last = at;
-            render(at, glyphs[Math.floor(Math.random() * glyphs.length)]);
-            timer = setTimeout(flip, 450 + Math.random() * 450);
-        };
-        var run = function (delay) {
-            if (timer !== null) return;         // a run is already going
-            left = FLIPS;
-            timer = setTimeout(flip, delay);
-        };
-        run(600);
-        var line = role.closest('.cv-role') || role;
-        line.addEventListener('mouseenter', function () { run(0); });
-        line.addEventListener('focusin', function () { run(0); });
-        window.addEventListener('beforeprint', function () { role.textContent = text; });
     }
 
     // Clicking an email link still opens the mail app; it also copies the address.

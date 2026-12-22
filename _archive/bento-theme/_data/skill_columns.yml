@@ -1,0 +1,24 @@
+# Home page skills (02): one tile per domain, rendered in index.md.
+# evidence: where the tools were used. Only facts already on the Experience, Skills or
+# project pages. The full list with levels lives in _data/skills.yml (Skills page).
+
+- title: "SOC & Network"
+  items: ["Wazuh", "Splunk", "Sysmon", "Wireshark", "tcpdump", "Nmap", "Nessus"]
+  evidence:
+    - "Triaged 200+ firewall alerts a week as a network analyst, under senior supervision."
+    - "Ran monthly Nmap and Nessus scans across 3 subnets."
+    - "Built the Wazuh and Sysmon home lab."
+
+- title: "GRC & Cloud"
+  items: ["NIST CSF / RMF", "ISO/IEC 27001", "PCI DSS", "AWS", "Active Directory", "IAM"]
+  evidence:
+    - "Wrote an AI security policy for a tour company and a security operations assessment citing NIST SP 800-61."
+    - "Handled Active Directory accounts and access for about 50 employees."
+    - "ISO/IEC 27001 and PCI DSS through coursework; AWS through coursework and certification."
+
+- title: "Automation & Code"
+  items: ["Python", "PowerShell", "Django / Flask", "SQL", "Git / GitHub Actions"]
+  evidence:
+    - "Built backends and REST APIs for 4 client web apps."
+    - "Automated weekly switch and router config backups with Python."
+    - "Set up GitHub Actions to run the compliance checker's 37 tests."

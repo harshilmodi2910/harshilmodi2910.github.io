@@ -1,0 +1,75 @@
+---
+layout: default
+title: "Contact"
+description: "Get in touch with Harshil Modi: email, LinkedIn, GitHub, and resume. Open to SOC, GRC, and security analyst roles."
+---
+
+{% comment %}
+  Contact page: one card per way to reach me (an email link also copies the address, see
+  script.js), then what I'm looking for. Everything here comes from _config.yml and the home page.
+{% endcomment %}
+<div class="cv">
+    <header class="cv-head">
+        <div>
+            <h1 class="cv-name">Contact</h1>
+            <p class="cv-role">Open to SOC, GRC, and security analyst roles</p>
+        </div>
+    </header>
+
+    <section class="cv-block" id="reach" aria-labelledby="h-reach">
+        <h2 id="h-reach">Get in touch</h2>
+        <div class="cv-body">
+            <p class="cv-lead">
+                Email is the quickest way to reach me. I'm based in Northern Virginia and open to roles in the DMV area or to relocating.
+            </p>
+            <ul class="contact-cards">
+                <li style="--i:0">
+                    <a class="contact-card" href="mailto:{{ site.email }}">
+                        <span class="fact-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+                        <span class="contact-text"><span class="contact-label">Email</span><span class="contact-value">{{ site.email }}</span></span>
+                        <span class="sr-only">(also copies the address)</span><svg class="contact-arrow contact-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+                    </a>
+                </li>
+                <li style="--i:1">
+                    <a class="contact-card" href="{{ site.linkedin_url }}" target="_blank" rel="noopener noreferrer">
+                        <span class="fact-icon"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>
+                        <span class="contact-text"><span class="contact-label">LinkedIn</span><span class="contact-value">in/harshilmodi2910</span></span>
+                        <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                    </a>
+                </li>
+                <li style="--i:2">
+                    <a class="contact-card" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">
+                        <span class="fact-icon"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.3-1.69-1.3-1.69-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+                        <span class="contact-text"><span class="contact-label">GitHub</span><span class="contact-value">{{ site.github_username }}</span></span>
+                        <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                    </a>
+                </li>
+                <li style="--i:3">
+                    <a class="contact-card" href="{{ '/Harshil_Modi_Resume.pdf' | relative_url }}" download>
+                        <span class="fact-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/></svg></span>
+                        <span class="contact-text"><span class="contact-label">Resume</span><span class="contact-value">Download PDF</span></span>
+                        <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="cv-block" id="looking-for" aria-labelledby="h-looking-for">
+        <h2 id="h-looking-for">Looking for</h2>
+        <div class="cv-body">
+            <aside class="facts">
+                <ul>
+                    <li><span class="fact-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span>SOC, GRC, and security analyst roles</span></li>
+                    <li><span class="fact-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Northern Virginia (DMV area), or open to relocation</span></li>
+                    <li><span class="fact-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span>Long term: where cloud security, GRC, and AI security overlap</span></li>
+                    <li><span class="fact-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>CompTIA Security+ · AWS Cloud Practitioner · M.S. Cybersecurity Management (Dec 2026)</span></li>
+                </ul>
+            </aside>
+            <p class="cv-aside">
+                Want the background first? See my <a href="{{ '/experience/' | relative_url }}">experience</a>,
+                <a href="{{ '/skills/' | relative_url }}">skills</a>, and <a href="{{ '/projects/' | relative_url }}">projects</a>.
+            </p>
+        </div>
+    </section>
+</div>

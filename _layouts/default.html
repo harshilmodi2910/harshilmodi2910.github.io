@@ -36,9 +36,9 @@
     <!-- Canonical URL -->
     <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
 
-    <!-- Theme before first paint, so there is no flash of the wrong theme. Dark is
-         the default and has no attribute; light is data-theme="light" on <html>.
-         A visitor's own choice is remembered (script.js keeps it in step). -->
+    <!-- Theme before first paint, so there is no flash of the wrong theme. Dark is the
+         default (no attribute); a visitor who picks light gets data-theme="light" on
+         <html> and is remembered (script.js keeps it in step). -->
     <script>
         (function () {
             var root = document.documentElement, t = null;
@@ -63,26 +63,10 @@
             window.addEventListener('load', function () { top(); requestAnimationFrame(top); });
         })();
     </script>
-    {% if page.loader %}
-    <!-- Page loader: shown once per browser session (per tab), decided before first
-         paint. Later loads in the session, visitors who ask for reduced motion, and
-         browsers with storage blocked skip it: .page-loader stays display:none and
-         loader.js / terminal.js see no "is-loading" and carry on at once. -->
-    <script>
-        (function () {
-            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            try {
-                if (sessionStorage.getItem('hm_loader_seen')) return;
-                sessionStorage.setItem('hm_loader_seen', '1');
-            } catch (e) { return; }
-            document.documentElement.classList.add('is-loading');
-        })();
-    </script>
-    {% endif %}
     <!-- Smooth page entry. Moving between pages uses the browser's own page transition
          (style.css, @view-transition). A refresh gets no transition from the browser,
          so the content fades up instead ("page-enter"); also used by browsers without
-         view transitions. Not while the loader shows, nor with reduced motion. -->
+         view transitions. Not with reduced motion. -->
     <!-- Sections fade up as they scroll into view (watched by the inline script after
          </main>). The
          switch is made here, before the first paint, so a section is never drawn,
@@ -101,7 +85,6 @@
     <script>
         (function () {
             var root = document.documentElement;
-            if (root.classList.contains('is-loading')) return;
             if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             root.classList.add('page-enter');
             // a view transition is already animating this page in: no second fade
@@ -118,15 +101,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=141">
+    <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=151">
 
     <!-- Favicon -->
     <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=3" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32.png' | relative_url }}?v=3" />
     <link rel="icon" type="image/png" sizes="192x192" href="{{ '/favicon-192.png' | relative_url }}?v=3" />
     <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}?v=3" />
-    <meta name="theme-color" content="#0b0f19" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#eaeff4" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b0f19">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -167,14 +149,10 @@
     {% if page.head %}{{ page.head }}{% endif %}
 </head>
 <body>
-    {% if page.ambient %}<div class="ambient" aria-hidden="true"></div>{% endif %}
-    {% if page.loader %}
-    <div class="page-loader" aria-hidden="true">
-        <p class="loader-text"><span class="loader-prompt">$</span> establishing secure session<span class="loader-dots"></span></p>
-    </div>
-    {% endif %}
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="{% if page.split %}#about{% else %}#main{% endif %}">Skip to content</a>
 
+    {% if page.split %}<div class="scroll-line" aria-hidden="true"></div>
+    {% else %}<!-- pages with `split: true` (home) carry their own sidebar instead of this bar -->
     <nav class="navbar" aria-label="Main">
         {% include net-progress.html %}
         <div class="nav-container">
@@ -187,7 +165,7 @@
                 <li style="--i:1"><a class="nav-link" href="{{ '/' | relative_url }}#projects"{% if page.url == '/projects/' or page.layout == 'project' %} aria-current="page"{% endif %}><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m10 11-2 2 2 2M14 11l2 2-2 2"/></svg><span class="nav-label">Projects</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
                 <li style="--i:2"><a class="nav-link" href="{{ '/' | relative_url }}#skills"{% if page.url == '/skills/' %} aria-current="page"{% endif %}><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span class="nav-label">Skills</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
                 <li style="--i:3"><a class="nav-link" href="{{ '/' | relative_url }}#experience"{% if page.url == '/experience/' %} aria-current="page"{% endif %}><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span class="nav-label">Experience</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
-                <li style="--i:4"><a class="nav-link" href="{{ '/' | relative_url }}#contact"{% if page.url == '/contact/' %} aria-current="page"{% endif %}><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="nav-label">Contact</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                <li style="--i:4"><a class="nav-link" href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} aria-current="page"{% endif %}><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="nav-label">Contact</span><svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
                 <li class="nav-theme" style="--i:5">
                     <span class="nav-theme-label" aria-hidden="true">Appearance</span>
                     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
@@ -201,6 +179,7 @@
     <!-- dims the page under the open phone menu; outside the bar, whose backdrop blur
          would otherwise make it the box this fixed layer is placed in -->
     <div class="nav-scrim" id="nav-scrim" aria-hidden="true"></div>
+    {% endif %}
 
     <main id="main">
         {{ content }}
@@ -240,7 +219,7 @@
         })();
     </script>
 
-    <footer class="footer" id="site-footer">
+    {% unless page.split %}<footer class="footer" id="site-footer">
         <div class="footer-inner">
             <div class="footer-brand">
                 <a class="footer-logo" href="{{ '/' | relative_url }}" aria-label="Harshil Modi, home">
@@ -255,23 +234,22 @@
             </div>
             <nav class="footer-nav" aria-label="Sections">
                 <ul>
-                    <li><a href="{{ '/' | relative_url }}#about">About</a></li>
                     <li><a href="{{ '/projects/' | relative_url }}">Projects</a></li>
                     <li><a href="{{ '/skills/' | relative_url }}">Skills</a></li>
                     <li><a href="{{ '/skills/' | relative_url }}#certifications">Certifications</a></li>
                     <li><a href="{{ '/experience/' | relative_url }}">Experience</a></li>
                     <li><a href="{{ '/experience/' | relative_url }}#education">Education</a></li>
+                    <li><a href="{{ '/' | relative_url }}#about">About</a></li>
                     <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
                 </ul>
             </nav>
             <p class="footer-copy">&copy; {{ 'now' | date: "%Y" }} Harshil Modi</p>
         </div>
-    </footer>
+    </footer>{% endunless %}
 
-    {% if page.loader %}<script src="{{ '/assets/js/loader.js' | relative_url }}?v=7" defer></script>{% endif %}
-    <script src="{{ '/script.js' | relative_url }}?v=27" defer></script>
+    <script src="{{ '/script.js' | relative_url }}?v=31" defer></script>
     <!-- the 0/1 grid behind every page; a page can opt out with `binary: false` -->
-    {% unless page.binary == false %}<script src="{{ '/assets/js/binary-field.js' | relative_url }}?v=8" defer></script>{% endunless %}
+    {% unless page.binary == false %}<script src="{{ '/assets/js/binary-field.js' | relative_url }}?v=9" defer></script>{% endunless %}
     {% if page.scripts %}{{ page.scripts }}{% endif %}
 </body>
 </html>

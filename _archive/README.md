@@ -9,3 +9,22 @@ with `_`, so nothing in here is built or published.
   nav and footer of `_layouts/default.html` and the entry in `sitemap.xml`.
 - `ribbons.js`: the multicolour ribbon background that ran on the main pages until
   2026-12-15, replaced by the CSS ambient glow (`.ambient` in `style.css`).
+- `terminal-theme/`: the theme used until 2026-12-21: the typed terminal hero, the
+  "secure session" loader, the 0/1 grid, the crosshair cursor and the emerald cards.
+  Holds the old `index.md`, `style.css`, `script.js`, `default.html` (from `_layouts/`),
+  `net-progress.html` (from `_includes/`), `home_featured.yml` (from `_data/`), the three
+  scripts from `assets/js/`, and `cursor/` (from `assets/`). To bring it back, copy each
+  file to where it came from and put `ambient: true` back in the inner pages' front matter.
+- `ledger-theme/`: the "Audit Ledger" editorial theme tried on 2026-12-21 and 22, before the
+  bento grid. Holds its `index.md`, `style.css`, `default.html` (from `_layouts/`),
+  `net-progress.html` (from `_includes/`), and `home_featured.yml` and `skill_columns.yml`
+  (from `_data/`). To bring it back, copy each file to where it came from.
+  The newer typed intro (`terminal.js`) is in `bento-theme/`; the 0/1 grid is on the site.
+- `bento-theme/`: the bento grid theme, saved 2026-12-22 while trying out others: emerald
+  dark mode, low-glare slate light mode, typed intro terminal, 0/1 grid. A full snapshot
+  laid out like the repo. To bring it back, run `cp -r _archive/bento-theme/. .` from the
+  repo root, then raise the `?v=` numbers in `_layouts/default.html`. The `_data` files
+  come back as they were too, so keep any newer text from them first.
+- `split-theme/`: the split-screen theme, saved and put live 2026-12-22: sticky sidebar with
+  intro and numbered section links, scrolling column on the right, dark by default, low-glare
+  light mode, 0/1 grid. A full snapshot; restore it the same way as `bento-theme/`.
