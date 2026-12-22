@@ -1,0 +1,100 @@
+---
+layout: default
+title: "Skills"
+description: "Harshil Modi's security toolbox: security operations, identity and access, cloud and networking, GRC, development and AI, plus certifications."
+---
+
+{% comment %}
+  The full skills page. The chips are shared with the home page (_includes/skill-groups.html);
+  the cards below hold the detail that does not fit there (taken from the resume).
+{% endcomment %}
+<div class="cv">
+    <header class="cv-head">
+        <div>
+            <h1 class="cv-name">Skills</h1>
+            <p class="cv-role">The tools, frameworks, and habits I work with</p>
+        </div>
+    </header>
+
+    <section class="cv-block" id="toolbox" aria-labelledby="h-toolbox">
+        <h2 id="h-toolbox">Toolbox</h2>
+        <div class="cv-body">
+            {% include skill-groups.html %}
+        </div>
+    </section>
+
+    <section class="cv-block" id="depth" aria-labelledby="h-depth">
+        <h2 id="h-depth">In practice</h2>
+        <div class="cv-body">
+            <p class="cv-text depth-intro">Where each area has actually come up, at work or in my own projects. The full list of tools is in the toolbox above.</p>
+            <div class="detail-cards">
+                <article class="detail-card" style="--i:0">
+                    <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-pulse"/></svg></span>
+                    <h3>Security operations &amp; AppSec</h3>
+                    <p>Triaged 200+ firewall alerts a week as a network analyst, under senior supervision. Built a Wazuh home lab with Sysmon and Atomic Red Team to see what an alert catches and what it misses.</p>
+                </article>
+                <article class="detail-card" style="--i:1">
+                    <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-key"/></svg></span>
+                    <h3>Identity &amp; access management</h3>
+                    <p>Handled onboarding and offboarding for about 50 employees in Active Directory: accounts, security groups, MFA, and removing access when people left. Helped with access reviews to keep permissions close to least privilege.</p>
+                </article>
+                <article class="detail-card" style="--i:2">
+                    <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-network"/></svg></span>
+                    <h3>Cloud &amp; networking</h3>
+                    <p>Supported DNS, DHCP, file shares, and VPN access on Windows Server. Ran monthly Nmap and Nessus scans across 3 internal subnets (50+ endpoints) with a senior engineer.</p>
+                </article>
+                <article class="detail-card" style="--i:3">
+                    <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-scale"/></svg></span>
+                    <h3>Governance, risk &amp; compliance</h3>
+                    <p>Wrote an AI security policy and compliance plan for a real travel company in my capstone. Built a Python tool that checks 12 CIS Ubuntu Benchmark controls and assessed a firm against NIST CSF.</p>
+                </article>
+                <article class="detail-card" style="--i:4">
+                    <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-terminal"/></svg></span>
+                    <h3>Development &amp; automation</h3>
+                    <p>Built backends and REST APIs for 4 client web apps in Django and Flask, including login and session security. Automated weekly switch and router config backups with Python.</p>
+                </article>
+                <article class="detail-card" style="--i:5">
+                    <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-cpu"/></svg></span>
+                    <h3>AI</h3>
+                    <p>Basic, hands-on level. I've used LLM APIs in my own Python tools, used AI coding assistants for development, and studied AI governance through my capstone. Still learning the security side of ML systems.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="cv-block" id="working-style" aria-labelledby="h-working-style">
+        <h2 id="h-working-style">Working style</h2>
+        <div class="cv-body">
+            <ul class="skill-chips">
+                <li class="skill" style="--i:0"><svg class="skill-icon" aria-hidden="true"><use href="#si-pulse"/></svg>Incident Triage &amp; Prioritization</li>
+                <li class="skill" style="--i:1"><svg class="skill-icon" aria-hidden="true"><use href="#si-bug"/></svg>Root Cause Analysis</li>
+                <li class="skill" style="--i:2"><svg class="skill-icon" aria-hidden="true"><use href="#si-fileshield"/></svg>Technical Documentation</li>
+                <li class="skill" style="--i:3"><svg class="skill-icon" aria-hidden="true"><use href="#si-users"/></svg>Cross-Functional Communication</li>
+                <li class="skill" style="--i:4"><svg class="skill-icon" aria-hidden="true"><use href="#si-scale"/></svg>Risk Assessment</li>
+                <li class="skill" style="--i:5"><svg class="skill-icon" aria-hidden="true"><use href="#si-handshake"/></svg>End-User Support</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="cv-block" id="languages" aria-labelledby="h-languages">
+        <h2 id="h-languages">Languages</h2>
+        <div class="cv-body">
+            <ul class="lang-list">
+                <li><span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-globe"/></svg></span><span><strong>English</strong> Fluent</span></li>
+                <li><span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-globe"/></svg></span><span><strong>Gujarati</strong> Native</span></li>
+                <li><span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#si-globe"/></svg></span><span><strong>Hindi</strong> Fluent</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="cv-block" id="certifications" aria-labelledby="h-certifications">
+        <h2 id="h-certifications">Certifications &amp; training</h2>
+        <div class="cv-body">
+            {% include certifications.html %}
+            <p class="cv-aside">
+                See them put to use in <a href="{{ '/projects/' | relative_url }}">my projects</a> and
+                <a href="{{ '/experience/' | relative_url }}">experience</a>.
+            </p>
+        </div>
+    </section>
+</div>

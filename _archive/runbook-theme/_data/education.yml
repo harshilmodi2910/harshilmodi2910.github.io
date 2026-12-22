@@ -1,0 +1,16 @@
+# Education on the home page timeline (03 / Experience & Education).
+# The full entries live in _includes/education.html (Experience page).
+
+- title: "M.S. Cybersecurity Management"
+  org: "Nova Southeastern University · Fort Lauderdale, FL"
+  dates: "Completed Dec 2026"
+  highlights:
+    - "GPA 3.67 at an NSA-designated Center of Academic Excellence in Cyber Defense (CAE‑CD) and Cyber Research (CAE‑R)."
+    - "Capstone: an AI security policy and compliance plan for a U.S.-based tour company, built with a real business advisor."
+  link: "/projects/ai-governance-policy/"
+
+- title: "B.E. Computer Engineering"
+  org: "Gujarat Technological University, India"
+  dates: "2020 – 2024"
+  highlights:
+    - "Foundation in programming, networking, operating systems, and databases."
