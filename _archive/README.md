@@ -25,6 +25,6 @@ with `_`, so nothing in here is built or published.
   laid out like the repo. To bring it back, run `cp -r _archive/bento-theme/. .` from the
   repo root, then raise the `?v=` numbers in `_layouts/default.html`. The `_data` files
   come back as they were too, so keep any newer text from them first.
-- `split-theme/`: the split-screen theme, saved and put live 2026-12-22: sticky sidebar with
+- `split-theme/`: the split-screen theme, saved 2026-12-22: sticky sidebar with
   intro and numbered section links, scrolling column on the right, dark by default, low-glare
   light mode, 0/1 grid. A full snapshot; restore it the same way as `bento-theme/`.
